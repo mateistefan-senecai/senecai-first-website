@@ -625,12 +625,12 @@ PAGES = {
     "The SenecAI cybersecurity scoping questionnaire: the questions we use to scope a penetration test or AI red-teaming engagement.": "Chestionarul SenecAI de evaluare pentru securitate cibernetică: întrebările pe care le folosim pentru a stabili perimetrul unui test de penetrare sau al unui exercițiu de AI red teaming.",
 
     # ---- governance-hub.html ----
+    "SenecAI Governance Hub · EU AI Act": "SenecAI Governance Hub · AI Act",
+    "AI Act compliance,": "Conformitate cu AI Act,",
+    "reviewed": "verificată",
+    "and on record": "și documentată",
+    "Inventory every AI system, classify it on rules you can check, and turn the gaps into a roadmap a named reviewer signs off.": "Inventariați toate sistemele de IA, clasificați riscul pe baza unor reguli verificabile și transformați lacunele în foaia de parcurs pe care o validează un reviewer desemnat nominal.",
     "Governance Hub — SenecAI": "Governance Hub — SenecAI",
-    "Built for the EU AI Act": "Construit pentru AI Act",
-    "From “does the AI Act apply?” to a": "De la „Se aplică AI Act?” la o",
-    "reviewed roadmap": "foaie de parcurs verificată",
-    "Inventory every AI system, classify it, map its obligations and turn the gaps into a plan, all in one workspace.": "Inventariați toate sistemele de IA, clasificați riscul, stabiliți obligațiile și transformați lacunele într-un plan, totul într-un singur spațiu de lucru.",
-    "The Governance Hub is the delivery tool for AI Act engagements, for the lawyers and consultants who run them and the companies they advise. Nothing reaches a client as approved until a named reviewer has signed it off.": "Governance Hub este instrumentul de lucru pentru proiectele de conformitate cu AI Act, pentru avocații și consultanții care le conduc și pentru companiile pe care le consiliază. Nimic nu ajunge la client ca aprobat până nu este validat de un reviewer desemnat nominal.",
     "Request a demo": "Solicitați un demo",
     "See how it works": "Vedeți cum funcționează",
     "Already using the Hub? Sign in": "Folosiți deja Hub-ul? Autentificare",
