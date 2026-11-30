@@ -625,6 +625,15 @@ PAGES = {
     "The SenecAI cybersecurity scoping questionnaire: the questions we use to scope a penetration test or AI red-teaming engagement.": "Chestionarul SenecAI de evaluare pentru securitate cibernetică: întrebările pe care le folosim pentru a stabili perimetrul unui test de penetrare sau al unui exercițiu de AI red teaming.",
 
     # ---- governance-hub.html ----
+    "by SenecAI": "by SenecAI",
+    "Sign in": "Autentificare",
+    "For lawyers and the companies they advise": "Pentru avocați și companiile pe care le consiliază",
+    "In the video": "În video",
+    "Documents": "Documente",
+    "Governance Hub · sample client": "Governance Hub · client exemplu",
+    "Recorded in the Hub with a sample client. Click a step on the left to jump to it.": "Înregistrat în Hub cu un client exemplu. Dați clic pe un pas din stânga pentru a sări la el.",
+    "Main": "Principal",
+    "Footer": "Subsol",
     "SenecAI Governance Hub · EU AI Act": "SenecAI Governance Hub · AI Act",
     "AI Act compliance,": "Conformitate cu AI Act,",
     "reviewed": "verificată",
