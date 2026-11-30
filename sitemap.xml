@@ -21,6 +21,16 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/regulations-covered"/>
   </url>
   <url>
+    <loc>https://www.senecai.eu/governance-hub</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/governance-hub"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/governance-hub"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/ro/governance-hub</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/governance-hub"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/governance-hub"/>
+  </url>
+  <url>
     <loc>https://www.senecai.eu/resources</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/resources"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/resources"/>
