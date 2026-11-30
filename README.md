@@ -15,12 +15,13 @@ Plain static HTML. No build step, no framework; the only dependencies are `nodem
 - `regulations-covered.html` / `resources.html` — standalone pages (same nav/footer shell)
   for the two sections that intentionally sit off the main scroll. Linked from the top nav.
   The Regulations page has its own regulation-specific FAQ at the bottom.
-- `governance-hub.html` — unlisted (not in the nav or sitemap; still indexable) landing page of the Governance Hub (the EU AI Act platform, a Next.js
-  app at https://senecai-governance-hub.vercel.app, repo `senecai-governance-hub`). The app's `/`
-  redirects signed-out visitors here; "Request a demo" and "Sign in" link back to the app. The
-  walkthrough video (`assets/hub-walkthrough.v1.{webm,mp4}` and its poster) is a recording of the
-  app's demo data; it plays muted while on screen and has a Pause button. The six steps animate in
-  turn (paused on hover or focus, static with reduced motion). Rename the video files (v2, …) when
+- `governance-hub.html` — unlisted (not in the nav or sitemap; still indexable) landing page of the
+  Governance Hub (the EU AI Act platform, a Next.js app at https://senecai-governance-hub.vercel.app,
+  repo `senecai-governance-hub`). The app's `/` redirects signed-out visitors here; "Request a demo"
+  and "Sign in" link back to the app. The hero is the walkthrough video full-bleed behind the
+  headline (`assets/hub-walkthrough.v2.{webm,mp4}` and its poster), a recording of the app's demo
+  data; it plays muted while on screen and has a Pause button. The six steps animate in turn
+  (paused on hover or focus, static with reduced motion). Rename the video files (v3, …) when
   re-recording, since `/assets/*` is cached as immutable.
 - Compliance checkers — three rules-based decision trees: general applicability (AI Act,
   GDPR, NIS2, DORA, CRA), AI Act risk class & role (AI systems only; GPAI models are
