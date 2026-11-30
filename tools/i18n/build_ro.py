@@ -19,7 +19,7 @@ from ro_pages import PAGES as T            # noqa: E402
 from ro_checkers import CHECKERS as TJS, RAW, REF_START, ref    # noqa: E402
 from ro_quote import QUOTE as TQ        # noqa: E402
 
-PAGE_FILES = ["index.html", "regulations-covered.html", "resources.html",
+PAGE_FILES = ["index.html", "regulations-covered.html", "governance-hub.html", "resources.html",
               "legal-notice.html", "privacy-policy.html", "terms-of-use.html",
               "global-ai-policy-map.html", "eu-compliance-checker.html", "ai-act-checker.html",
               "nis2-checker.html", "get-a-quote.html", "discovery.html", "scoping-ai-act.html", "scoping-gdpr.html", "scoping-cyber.html"]
@@ -35,7 +35,7 @@ QUOTE_EN = "assets/quote.v7.js"
 QUOTE_RO = "assets/quote.ro.v7.js"
 ATTRS = ("alt", "aria-label", "title", "content")
 # Text that is the same in both languages (brands, names, symbols, codes).
-KEEP_WORDS = {"EN", "RO", "Academy", "SenecAI", "SenecAI Compliance", "AI Act", "GDPR", "NIS2", "DORA", "CRA",
+KEEP_WORDS = {"EN", "RO", "Academy", "Governance Hub", "SenecAI", "SenecAI Compliance", "AI Act", "GDPR", "NIS2", "DORA", "CRA",
               "ISO 27001", "ISO 42001", "AIVERGENT", "hello@senecai.eu", "LinkedIn", "Sapio.ai", "SoCyber",
               "Tales of Security", "AI Advy", "AI Leaders Romania", "Institute for Applied AI",
               "Institutul de Cercetare Informatică (ICI)", "WebHunt.io", "Matei Ștefan", "Vlad Tudor",
@@ -83,6 +83,8 @@ def relink(s, name):
     s = re.sub(r'(src|href)="(assets/|favicon)', r'\1="../\2', s)
     s = s.replace('src="../assets/checkers.v4.js"', 'src="../assets/checkers.ro.v3.js"')
     s = s.replace('src="../assets/quote.v7.js"', 'src="../assets/quote.ro.v7.js"')
+    # Romanian nav labels are longer: drop the links to their own row a little earlier.
+    s = s.replace("@media (max-width: 1500px) { [data-nav-links]", "@media (max-width: 1620px) { [data-nav-links]")
     if name == "index.html":
         s = re.sub(r'(<h1 class="ink-h1"[^>]*>)\s*Conformitate <span style="color: #d5aa4b;">digitală UE</span><br class="hero-break"> pentru startup-uri și IMM-uri',
                    r'\1\n        <span style="color: #d5aa4b;">Conformitate</span> digitală UE<br class="hero-break"> pentru startup-uri și <span style="white-space: nowrap;">IMM-uri</span>', s)
