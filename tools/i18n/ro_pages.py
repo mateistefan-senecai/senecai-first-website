@@ -764,7 +764,7 @@ PAGES = {
     "We'll take you through the Hub with a sample client, from the applicability check to a reviewed roadmap and its PDFs.": "Vă prezentăm Hub-ul cu un client exemplu, de la verificarea aplicabilității până la foaia de parcurs verificată și PDF-urile ei.",
     "EU AI Act compliance, from the applicability check to a reviewed roadmap, for law firms, consultancies and the companies they advise.": "Conformitate cu AI Act, de la verificarea aplicabilității la o foaie de parcurs verificată, pentru case de avocatură, firme de consultanță și companiile pe care le consiliază.",
     # Homepage: Actum section, right after the hero
-    "Actum by SenecAI:": "Actum by SenecAI:",
+    "Actum:": "Actum:",
     "Your AI Compliance Workspace": "spațiul dumneavoastră de lucru pentru conformitatea IA",
     "For lawyers and compliance professionals, or for companies in the scope of the AI Act.": "Pentru avocați și profesioniști în conformitate, sau pentru companiile care intră sub incidența AI Act.",
     "Discover Actum": "Descoperiți Actum",
