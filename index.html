@@ -79,10 +79,6 @@
   /* Actum (our product), right after the hero: copy left, a real screen right. */
   .actum-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 4.5vw, 72px); align-items: center; max-width: 1400px; margin: 0 auto; }
   @media (max-width: 980px) { .actum-grid { grid-template-columns: minmax(0, 1fr); } }
-  .actum-points { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; max-width: 54ch; }
-  .actum-points li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 16px; padding-top: 14px; border-top: 1px solid rgba(250,243,227,.16); font: 400 15.5px/1.5 Archivo, sans-serif; color: rgba(250,243,227,.75); }
-  .actum-points b { font: 800 13px/1.6 Archivo, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #d5aa4b; }
-  @media (max-width: 520px) { .actum-points li { grid-template-columns: 1fr; } }
   .actum-shot { display: block; border: 1px solid rgba(213,170,75,.45); border-radius: 12px; overflow: hidden; background: #17160f; box-shadow: 0 0 0 6px rgba(213,170,75,.07), 0 30px 80px rgba(213,170,75,.14); transition: border-color .18s ease; }
   .actum-shot:hover { border-color: #d5aa4b; }
   .actum-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #201e1d; border-bottom: 1px solid rgba(250,243,227,.08); font: 400 12px/1 Archivo, sans-serif; color: rgba(250,243,227,.55); }
@@ -362,19 +358,13 @@
   <div id="actum" class="bg-black" data-screen-label="Actum" style="border-top: 1px solid rgba(250,243,227,.12); padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 64px);">
     <div class="actum-grid">
       <div style="min-width: 0; display: flex; flex-direction: column; gap: 22px;">
-        <div style="display: inline-flex; align-self: flex-start; max-width: 100%; align-items: center; gap: 10px; border: 1px solid rgba(213,170,75,.45); padding: 5px 14px 5px 5px; font: 600 13px/1.3 Archivo, sans-serif; color: rgba(250,243,227,.82);">
-          <span style="flex: none; padding: 4px 10px; background: #d5aa4b; color: #17160f; font: 800 11.5px/1 Archivo, sans-serif; letter-spacing: .1em; text-transform: uppercase;">New</span>
-          <span>Actum by SenecAI · Your AI Act compliance workspace</span>
-        </div>
-        <h2 style="margin: 0; max-width: 16ch; font: 800 clamp(34px, 4.6vw, 58px)/1.06 Archivo, sans-serif; letter-spacing: -.03em; color: #faf3e3;">AI Act compliance, <span style="color: #d5aa4b;">reviewed and on record</span></h2>
+        <h2 style="margin: 0; max-width: 18ch; font: 800 clamp(36px, 5vw, 64px)/1.04 Archivo, sans-serif; letter-spacing: -.03em; color: #faf3e3;">Actum by SenecAI: <span style="color: #d5aa4b;">Your AI Compliance Workspace</span></h2>
         <p style="margin: 0; max-width: 50ch; font: 400 19px/1.6 Archivo, sans-serif; color: rgba(250,243,227,.8);">
           Classify every AI system, evaluate its risk, map the applicable obligations, and outline a compliance roadmap. All signed off by a consultant.
         </p>
-        <ul class="actum-points">
-          <li><b>Deterministic</b><span>Role, risk class, obligations and dates come from versioned legal content. AI does not decide.</span></li>
-          <li><b>Reviewed</b><span>Only a named reviewer can approve a document, and every change is in the audit log.</span></li>
-          <li><b>Isolated</b><span>A firm's clients are never visible to another firm, or to SenecAI.</span></li>
-        </ul>
+        <p style="margin: 0; max-width: 50ch; padding-top: 18px; border-top: 1px solid rgba(250,243,227,.16); font: 700 17px/1.55 Archivo, sans-serif; color: #faf3e3;">
+          For lawyers and compliance professionals, or for companies in the scope of the AI&nbsp;Act.
+        </p>
         <div class="hero-ctas" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px;">
           <a href="https://actum.senecai.eu/" class="ink-cta ink-focus" style="box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 14px; padding: 17px 26px; border: 2px solid transparent; background: #d5aa4b; color: #17160f; font: 800 13px/1.3 Archivo, sans-serif; letter-spacing: .1em; text-transform: uppercase;">
             <span>Discover Actum</span>
@@ -391,7 +381,6 @@
           <span class="actum-bar" aria-hidden="true"><i></i><i></i><i></i><span>Actum · sample client</span></span>
           <img src="/assets/hub-step-2-classification.v2.jpg" width="2160" height="1350" loading="lazy" decoding="async" alt="Actum showing an AI system's risk classification: high-risk, provider and deployer, with the legal reasoning and its articles">
         </a>
-        <figcaption style="margin-top: 12px; font: 400 13px/1.5 Archivo, sans-serif; color: rgba(250,243,227,.55);">Real screens from Actum with a sample client.</figcaption>
       </figure>
     </div>
   </div>
