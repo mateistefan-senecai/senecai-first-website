@@ -20,6 +20,50 @@
   ],
   "redirects": [
     {
+      "source": "/governance-hub",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.senecai.eu"
+        }
+      ],
+      "destination": "https://actum.senecai.eu/",
+      "permanent": true
+    },
+    {
+      "source": "/ro/governance-hub",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.senecai.eu"
+        }
+      ],
+      "destination": "https://actum.senecai.eu/ro",
+      "permanent": true
+    },
+    {
+      "source": "/governance-hub",
+      "has": [
+        {
+          "type": "host",
+          "value": "senecai.eu"
+        }
+      ],
+      "destination": "https://actum.senecai.eu/",
+      "permanent": true
+    },
+    {
+      "source": "/ro/governance-hub",
+      "has": [
+        {
+          "type": "host",
+          "value": "senecai.eu"
+        }
+      ],
+      "destination": "https://actum.senecai.eu/ro",
+      "permanent": true
+    },
+    {
       "source": "/research",
       "destination": "/resources",
       "permanent": true
