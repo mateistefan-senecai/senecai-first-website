@@ -639,6 +639,8 @@ PAGES = {
     "A walkthrough of Actum with a sample client: applicability check, AI inventory, a system's risk classification and obligations, evidence, gap assessment, compliance roadmap and documents": "Prezentare a Actum cu un client exemplu: verificarea aplicabilității, inventarul de sisteme de IA, clasificarea riscului și obligațiile unui sistem, dovezile, evaluarea lacunelor, foaia de parcurs și documentele",
     "Real screens from Actum with a sample client. Click a step on the left to jump to it.": "Ecrane reale din Actum, cu un client exemplu. Dați clic pe un pas din stânga pentru a sări la el.",
     "Actum in 30 seconds with a sample client: applicability check, AI inventory, risk classification, obligation mapping, evidence, gap assessment and compliance roadmap": "Actum în 30 de secunde, cu un client exemplu: verificarea aplicabilității, inventarul de sisteme de IA, clasificarea riscului, identificarea obligațiilor, dovezile, evaluarea lacunelor și foaia de parcurs pentru conformitate",
+    "Your AI Act Compliance Workspace": "Spațiul dumneavoastră de lucru pentru conformitatea cu AI Act",
+    "Real screens from Actum with a sample client.": "Ecrane reale din Actum, cu un client exemplu.",
     "For lawyers and for companies in scope": "Pentru avocați și pentru companiile vizate de AI Act",
     "Classify every AI system, evaluate its risk, map the applicable obligations, and outline a compliance roadmap. All signed off by a consultant.": "Clasificați fiecare sistem de IA, evaluați-i riscul, identificați obligațiile aplicabile și schițați foaia de parcurs pentru conformitate. Totul validat de un consultant.",
     "See the screen →": "Vedeți ecranul →",

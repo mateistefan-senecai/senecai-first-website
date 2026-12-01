@@ -64,15 +64,20 @@
   .logo { display: flex; align-items: center; gap: 10px; font: 700 17px/1 "Space Grotesk", sans-serif; letter-spacing: -.01em; white-space: nowrap; }
   .logo img { width: 30px; height: auto; display: block; }
   .logo small { font: 500 12.5px/1 Inter, sans-serif; color: rgba(250,243,227,.55); }
+  .logo-hd { gap: 12px; font-size: 24px; }
+  .logo-hd img { width: 40px; }
+  .logo-hd .lg { display: flex; flex-direction: column; gap: 5px; }
+  .logo-hd .lg-n small { font-size: 14px; margin-left: 4px; }
+  .logo-hd .lg-s { font: 500 13px/1 Inter, sans-serif; letter-spacing: .01em; color: var(--gold); }
   .hd nav { display: flex; gap: 22px; flex: 1; font-size: 14px; font-weight: 500; color: rgba(250,243,227,.75); }
   .hd nav a:hover, .hd .signin:hover { color: var(--gold); }
   .hd-r { display: flex; align-items: center; gap: 16px; margin-left: auto; font-size: 14px; font-weight: 600; }
   .hd .btn { padding: 10px 16px; font-size: 14px; }
   .lang { display: flex; border: 1px solid rgba(250,243,227,.35); font: 700 11.5px/1 Inter, sans-serif; letter-spacing: .06em; }
   @media (max-width: 980px) { .hd nav { display: none; } }
-  @media (max-width: 560px) { .hd .signin { display: none; } .logo small { display: none; } .hd-r { gap: 10px; } .hd .btn { padding: 9px 12px; font-size: 13px; } }
+  @media (max-width: 560px) { .hd .signin { display: none; } .logo small { display: none; } .logo-hd { font-size: 20px; white-space: normal; } .logo-hd img { width: 32px; } .logo-hd .lg-s { font-size: 11px; line-height: 1.25; max-width: 230px; } .hd-r { gap: 10px; } .hd .btn { padding: 9px 12px; font-size: 13px; } }
 
-  /* ---- Hero: concise copy and the walkthrough's chapters left, the video framed right ---- */
+  /* ---- Hero: concise copy left, the 30-second spot framed right ---- */
   .hero { position: relative; overflow: hidden; }
   .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(213,170,75,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(213,170,75,.07) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse 60% 70% at 72% 40%, #000 15%, transparent 75%); mask-image: radial-gradient(ellipse 60% 70% at 72% 40%, #000 15%, transparent 75%); }
   .hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 88px); align-items: start; }
@@ -82,15 +87,6 @@
   .hero h1 { margin: 20px 0 0; font-weight: 700; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.02; letter-spacing: -.035em; color: var(--cream); }
   .hero .lead { margin: 18px 0 0; max-width: 42ch; font-size: clamp(16.5px, 1.35vw, 18.5px); color: rgba(250,243,227,.78); }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .chap { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid rgba(250,243,227,.12); }
-  .chap button { all: unset; box-sizing: border-box; position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 10px 4px; border-bottom: 1px solid rgba(250,243,227,.08); cursor: pointer; font-size: 15px; color: rgba(250,243,227,.62); transition: color .2s ease; }
-  .chap button:hover { color: var(--cream); }
-  .chap button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-  .chap .n { font: 600 13px/1 "Space Grotesk", sans-serif; color: rgba(213,170,75,.7); }
-  .chap .t { font-size: 12px; color: rgba(250,243,227,.4); font-variant-numeric: tabular-nums; }
-  .chap .fill { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--gold); }
-  .chap button.on { color: var(--cream); font-weight: 600; }
-  .chap button.on .n { color: var(--gold); }
   .vf { position: relative; border: 1px solid rgba(213,170,75,.45); border-radius: 14px; overflow: hidden; background: var(--night); box-shadow: 0 0 0 6px rgba(213,170,75,.07), 0 30px 80px rgba(213,170,75,.14); }
   .vf-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--ink); border-bottom: 1px solid rgba(250,243,227,.08); font-size: 12px; color: rgba(250,243,227,.55); }
   .vf-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); opacity: .55; flex: none; }
@@ -209,7 +205,7 @@
   <!-- ================= HEADER (Actum's own, not the consultancy site's) ================= -->
   <header class="hd">
     <div class="hd-in wrap pad">
-      <a href="governance-hub.html" class="logo focus"><img src="assets/hub-mark.v1.png" alt="" width="30" height="31">Actum <small>by SenecAI</small></a>
+      <a href="governance-hub.html" class="logo logo-hd focus"><img src="assets/hub-mark.v1.png" alt="" width="30" height="31"><span class="lg"><span class="lg-n">Actum <small>by SenecAI</small></span><span class="lg-s">Your AI Act Compliance Workspace</span></span></a>
       <nav aria-label="Main">
         <a class="focus" href="#workflow">How it works</a>
         <a class="focus" href="#who">Who it's for</a>
@@ -237,25 +233,16 @@
         <div class="ctas">
           <a class="btn btn-gold focus" href="https://senecai-governance-hub.vercel.app/request-demo">Request a demo <span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <ol class="chap" id="chap" aria-label="Chapters of the walkthrough video">
-          <li><button type="button" data-t="3"><span class="n">0</span><span>Applicability check</span><span class="t">0:03</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="5.2"><span class="n">1</span><span>AI inventory</span><span class="t">0:05</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="8"><span class="n">2</span><span>Risk classification</span><span class="t">0:08</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="11"><span class="n">3</span><span>Obligation mapping</span><span class="t">0:11</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="14"><span class="n">4</span><span>Evidence</span><span class="t">0:14</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="17"><span class="n">5</span><span>Gap assessment</span><span class="t">0:17</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="20"><span class="n">6</span><span>Compliance roadmap</span><span class="t">0:20</span><i class="fill"></i></button></li>
-        </ol>
       </div>
       <div class="vstick">
         <div class="vf">
           <div class="vf-bar" aria-hidden="true"><i></i><i></i><i></i><span>Actum · sample client</span><b id="chap-now"></b></div>
-          <video id="hub-video" muted loop playsinline preload="metadata" poster="/assets/actum-seven-steps-poster.v1.jpg" aria-label="Actum in 30 seconds with a sample client: applicability check, AI inventory, risk classification, obligation mapping, evidence, gap assessment and compliance roadmap">
-            <source src="assets/actum-seven-steps.v1.mp4" type="video/mp4">
+          <video id="hub-video" muted loop playsinline preload="metadata" poster="/assets/actum-seven-steps-poster.v2.jpg" aria-label="Actum in 30 seconds with a sample client: applicability check, AI inventory, risk classification, obligation mapping, evidence, gap assessment and compliance roadmap">
+            <source src="assets/actum-seven-steps.v2.mp4" type="video/mp4">
           </video>
           <button type="button" id="hub-video-toggle" class="vbtn" aria-pressed="false"><span data-s="pause">Pause</span><span data-s="play" hidden>Play</span></button>
         </div>
-        <p class="vnote">Real screens from Actum with a sample client. Click a step on the left to jump to it.</p>
+        <p class="vnote">Real screens from Actum with a sample client.</p>
       </div>
     </div>
   </section>
@@ -387,7 +374,7 @@
   </footer>
 
 <script>
-  /* The walkthrough video and its chapters, the animated steps and the audience tabs. */
+  /* The hero spot (and the step it shows), the animated steps and the audience tabs. */
   (function () {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -403,24 +390,16 @@
     } else if (!userPaused) play();
     label();
 
-    // Chapters: the step on screen lights up and fills; a click jumps the video there.
-    var chaps = [].slice.call(document.querySelectorAll("#chap button")), now = document.getElementById("chap-now");
-    var starts = chaps.map(function (b) { return parseFloat(b.getAttribute("data-t")); });
-    var LAST_END = 23; // the last step ends here; then the overview and the end card
+    // The bar above the video names the step on screen, taken from the step titles further down
+    // the page (so the Romanian page shows Romanian names). Start times of steps 0–6 in the spot.
+    var now = document.getElementById("chap-now");
+    var STARTS = [3, 5.2, 8, 11, 14, 17, 20], LAST_END = 23;
+    var titles = [].slice.call(document.querySelectorAll("#steps .step h3")).map(function (h) { return h.textContent; });
     var tick = function () {
-      var t = video.currentTime, d = video.duration || 30, cur = 0, any = false;
-      chaps.forEach(function (b, i) {
-        var s = starts[i], e = i < starts.length - 1 ? starts[i + 1] : Math.min(d, LAST_END), on = t >= s && t < e;
-        if (on) { cur = i; any = true; }
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-current", on ? "step" : "false");
-        b.querySelector(".fill").style.width = (on ? Math.min(100, (t - s) / (e - s) * 100) : 0) + "%";
-      });
-      now.textContent = any ? chaps[cur].children[1].textContent : "";
+      var t = video.currentTime, label = "";
+      STARTS.forEach(function (s, i) { var e = i < STARTS.length - 1 ? STARTS[i + 1] : LAST_END; if (t >= s && t < e) label = titles[i] || ""; });
+      now.textContent = label;
     };
-    chaps.forEach(function (b, i) {
-      b.addEventListener("click", function () { video.currentTime = starts[i] + 0.05; userPaused = false; play(); tick(); });
-    });
     video.addEventListener("timeupdate", tick); tick();
 
     // Steps: the gold line advances one station at a time and loops; hover or focus holds it.
