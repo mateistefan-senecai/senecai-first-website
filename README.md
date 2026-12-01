@@ -15,7 +15,7 @@ Plain static HTML. No build step, no framework; the only dependencies are `nodem
 - `regulations-covered.html` / `resources.html` — standalone pages (same nav/footer shell)
   for the two sections that intentionally sit off the main scroll. Linked from the top nav.
   The Regulations page has its own regulation-specific FAQ at the bottom.
-- `governance-hub.html` — landing page of the Governance Hub (the EU AI Act platform, a Next.js app at
+- `governance-hub.html` — landing page of Actum by SenecAI, "Your AI Act compliance workspace" (the EU AI Act platform, called the Governance Hub until Dec 2026; a Next.js app at
   https://senecai-governance-hub.vercel.app, repo `senecai-governance-hub`). Deliberately independent
   of the consultancy site: its own header and footer (no site nav, band or dot wave), Space Grotesk
   and Inter (self-hosted in `assets/fonts/`, like Archivo) in the SenecAI colours, and the Hub's mark
