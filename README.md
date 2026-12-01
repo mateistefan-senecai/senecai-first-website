@@ -15,17 +15,20 @@ Plain static HTML. No build step, no framework; the only dependencies are `nodem
 - `regulations-covered.html` / `resources.html` — standalone pages (same nav/footer shell)
   for the two sections that intentionally sit off the main scroll. Linked from the top nav.
   The Regulations page has its own regulation-specific FAQ at the bottom.
-- `governance-hub.html` — landing page of the Governance Hub (the EU AI Act platform, a Next.js app at
+- `governance-hub.html` — landing page of Actum by SenecAI, "Your AI Act compliance workspace" (the EU AI Act platform, called the Governance Hub until Dec 2026; a Next.js app at
   https://senecai-governance-hub.vercel.app, repo `senecai-governance-hub`). Deliberately independent
   of the consultancy site: its own header and footer (no site nav, band or dot wave), Space Grotesk
   and Inter (self-hosted in `assets/fonts/`, like Archivo) in the SenecAI colours, and the Hub's mark
   (`assets/hub-mark.v1.png`). Unlisted: not in the site nav or sitemap, but indexable. The app's `/`
-  redirects signed-out visitors here; "Request a demo" and "Sign in" link back to the app. Hero:
+  redirects signed-out visitors here; "Request a demo" and "Sign in" (header) link back to the app. Hero:
   concise copy left, the walkthrough video framed right (`assets/hub-walkthrough.v2.{webm,mp4}` and
   poster, a recording of the app's demo data), with its chapters listed under the copy: the step on
   screen lights up and a click jumps the video there (start times in the buttons' `data-t`; update
   them when re-recording, and rename the files v3, …, since `/assets/*` is cached as immutable).
-  Below: the six steps animated in turn, audiences, deliverables, principles, closing call.
+  Below: the six steps animated in turn; clicking a step (its number, card or "See the screen")
+  opens a screenshot of it in the Hub (`assets/hub-step-*.v1.jpg`, the app's demo data, taken at
+  1440×900; paths in each step's `data-shot` are absolute so the Romanian page finds them too).
+  Then audiences, deliverables ("evidence reports"), principles, closing call.
 - Compliance checkers — three rules-based decision trees: general applicability (AI Act,
   GDPR, NIS2, DORA, CRA), AI Act risk class & role (AI systems only; GPAI models are
   deliberately out of scope), and NIS2 essential / important. Trees, rules and the UI engine
