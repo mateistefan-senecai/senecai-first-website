@@ -15,16 +15,19 @@ Plain static HTML. No build step, no framework; the only dependencies are `nodem
 - `regulations-covered.html` / `resources.html` — standalone pages (same nav/footer shell)
   for the two sections that intentionally sit off the main scroll. Linked from the top nav.
   The Regulations page has its own regulation-specific FAQ at the bottom.
-- `governance-hub.html` — landing page of Actum by SenecAI, "Your AI Act compliance workspace" (the EU AI Act platform, called the Governance Hub until Dec 2026; a Next.js app at
+- `governance-hub.html` — landing page of Actum by SenecAI, served at https://actum.senecai.eu (a
+  host rewrite in `vercel.json`; `/ro` there is the Romanian page), "Your AI Act compliance workspace" (the EU AI Act platform, called the Governance Hub until Dec 2026; a Next.js app at
   https://senecai-governance-hub.vercel.app, repo `senecai-governance-hub`). Deliberately independent
   of the consultancy site: its own header and footer (no site nav, band or dot wave), Space Grotesk
   and Inter (self-hosted in `assets/fonts/`, like Archivo) in the SenecAI colours, and the Hub's mark
   (`assets/hub-mark.v1.png`). Unlisted: not in the site nav or sitemap, but indexable. The app's `/`
   redirects signed-out visitors here; "Request a demo" and "Sign in" (header) link back to the app. Hero:
-  concise copy left, the walkthrough video framed right (`assets/hub-walkthrough.v2.{webm,mp4}` and
-  poster, a recording of the app's demo data), with its chapters listed under the copy: the step on
-  screen lights up and a click jumps the video there (start times in the buttons' `data-t`; update
-  them when re-recording, and rename the files v3, …, since `/assets/*` is cached as immutable).
+  concise copy left, the 30-second product spot framed right (`assets/actum-seven-steps.v1.mp4` and
+  poster: real screens from the app's demo data, made with the spot renderer kept in the
+  `senecai-governance-hub` repo under `marketing/spots/`), with its chapters listed under the copy:
+  the step on screen lights up and a click jumps the video there (start times in the buttons'
+  `data-t`, the last step ends at `LAST_END`; update them when the spot changes, and rename the
+  files v2, …, since `/assets/*` is cached as immutable).
   Below: the six steps animated in turn; clicking a step (its number, card or "See the screen")
   opens a screenshot of it in the Hub (`assets/hub-step-*.v1.jpg`, the app's demo data, taken at
   1440×900; paths in each step's `data-shot` are absolute so the Romanian page finds them too).

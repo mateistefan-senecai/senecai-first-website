@@ -238,26 +238,24 @@
           <a class="btn btn-gold focus" href="https://senecai-governance-hub.vercel.app/request-demo">Request a demo <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <ol class="chap" id="chap" aria-label="Chapters of the walkthrough video">
-          <li><button type="button" data-t="0"><span class="n">0</span><span>Applicability check</span><span class="t">0:00</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="9.7"><span class="n">1</span><span>AI inventory</span><span class="t">0:09</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="14.25"><span class="n">2</span><span>Risk classification</span><span class="t">0:14</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="20.1"><span class="n">3</span><span>Obligation mapping</span><span class="t">0:20</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="29"><span class="n">4</span><span>Evidence</span><span class="t">0:29</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="35"><span class="n">5</span><span>Gap assessment</span><span class="t">0:35</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="42"><span class="n">6</span><span>Compliance roadmap</span><span class="t">0:42</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="52.5"><span class="n">↓</span><span>Documents</span><span class="t">0:52</span><i class="fill"></i></button></li>
+          <li><button type="button" data-t="3"><span class="n">0</span><span>Applicability check</span><span class="t">0:03</span><i class="fill"></i></button></li>
+          <li><button type="button" data-t="5.2"><span class="n">1</span><span>AI inventory</span><span class="t">0:05</span><i class="fill"></i></button></li>
+          <li><button type="button" data-t="8"><span class="n">2</span><span>Risk classification</span><span class="t">0:08</span><i class="fill"></i></button></li>
+          <li><button type="button" data-t="11"><span class="n">3</span><span>Obligation mapping</span><span class="t">0:11</span><i class="fill"></i></button></li>
+          <li><button type="button" data-t="14"><span class="n">4</span><span>Evidence</span><span class="t">0:14</span><i class="fill"></i></button></li>
+          <li><button type="button" data-t="17"><span class="n">5</span><span>Gap assessment</span><span class="t">0:17</span><i class="fill"></i></button></li>
+          <li><button type="button" data-t="20"><span class="n">6</span><span>Compliance roadmap</span><span class="t">0:20</span><i class="fill"></i></button></li>
         </ol>
       </div>
       <div class="vstick">
         <div class="vf">
           <div class="vf-bar" aria-hidden="true"><i></i><i></i><i></i><span>Actum · sample client</span><b id="chap-now"></b></div>
-          <video id="hub-video" muted loop playsinline preload="metadata" poster="/assets/hub-walkthrough-poster.v2.jpg" aria-label="A walkthrough of Actum with a sample client: applicability check, AI inventory, a system's risk classification and obligations, evidence, gap assessment, compliance roadmap and documents">
-            <source src="assets/hub-walkthrough.v2.webm" type="video/webm">
-            <source src="assets/hub-walkthrough.v2.mp4" type="video/mp4">
+          <video id="hub-video" muted loop playsinline preload="metadata" poster="/assets/actum-seven-steps-poster.v1.jpg" aria-label="Actum in 30 seconds with a sample client: applicability check, AI inventory, risk classification, obligation mapping, evidence, gap assessment and compliance roadmap">
+            <source src="assets/actum-seven-steps.v1.mp4" type="video/mp4">
           </video>
           <button type="button" id="hub-video-toggle" class="vbtn" aria-pressed="false"><span data-s="pause">Pause</span><span data-s="play" hidden>Play</span></button>
         </div>
-        <p class="vnote">Recorded in Actum with a sample client. Click a step on the left to jump to it.</p>
+        <p class="vnote">Real screens from Actum with a sample client. Click a step on the left to jump to it.</p>
       </div>
     </div>
   </section>
@@ -408,16 +406,17 @@
     // Chapters: the step on screen lights up and fills; a click jumps the video there.
     var chaps = [].slice.call(document.querySelectorAll("#chap button")), now = document.getElementById("chap-now");
     var starts = chaps.map(function (b) { return parseFloat(b.getAttribute("data-t")); });
+    var LAST_END = 23; // the last step ends here; then the overview and the end card
     var tick = function () {
-      var t = video.currentTime, d = video.duration || 60, cur = 0;
+      var t = video.currentTime, d = video.duration || 30, cur = 0, any = false;
       chaps.forEach(function (b, i) {
-        var s = starts[i], e = i < starts.length - 1 ? starts[i + 1] : d, on = t >= s && t < e;
-        if (on) cur = i;
+        var s = starts[i], e = i < starts.length - 1 ? starts[i + 1] : Math.min(d, LAST_END), on = t >= s && t < e;
+        if (on) { cur = i; any = true; }
         b.classList.toggle("on", on);
         b.setAttribute("aria-current", on ? "step" : "false");
         b.querySelector(".fill").style.width = (on ? Math.min(100, (t - s) / (e - s) * 100) : 0) + "%";
       });
-      now.textContent = chaps[cur].children[1].textContent;
+      now.textContent = any ? chaps[cur].children[1].textContent : "";
     };
     chaps.forEach(function (b, i) {
       b.addEventListener("click", function () { video.currentTime = starts[i] + 0.05; userPaused = false; play(); tick(); });
