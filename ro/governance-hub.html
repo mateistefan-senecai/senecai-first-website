@@ -64,15 +64,20 @@
   .logo { display: flex; align-items: center; gap: 10px; font: 700 17px/1 "Space Grotesk", sans-serif; letter-spacing: -.01em; white-space: nowrap; }
   .logo img { width: 30px; height: auto; display: block; }
   .logo small { font: 500 12.5px/1 Inter, sans-serif; color: rgba(250,243,227,.55); }
+  .logo-hd { gap: 12px; font-size: 24px; }
+  .logo-hd img { width: 40px; }
+  .logo-hd .lg { display: flex; flex-direction: column; gap: 5px; }
+  .logo-hd .lg-n small { font-size: 14px; margin-left: 4px; }
+  .logo-hd .lg-s { font: 500 13px/1 Inter, sans-serif; letter-spacing: .01em; color: var(--gold); }
   .hd nav { display: flex; gap: 22px; flex: 1; font-size: 14px; font-weight: 500; color: rgba(250,243,227,.75); }
   .hd nav a:hover, .hd .signin:hover { color: var(--gold); }
   .hd-r { display: flex; align-items: center; gap: 16px; margin-left: auto; font-size: 14px; font-weight: 600; }
   .hd .btn { padding: 10px 16px; font-size: 14px; }
   .lang { display: flex; border: 1px solid rgba(250,243,227,.35); font: 700 11.5px/1 Inter, sans-serif; letter-spacing: .06em; }
   @media (max-width: 980px) { .hd nav { display: none; } }
-  @media (max-width: 560px) { .hd .signin { display: none; } .logo small { display: none; } .hd-r { gap: 10px; } .hd .btn { padding: 9px 12px; font-size: 13px; } }
+  @media (max-width: 560px) { .hd .signin { display: none; } .logo small { display: none; } .logo-hd { font-size: 20px; white-space: normal; } .logo-hd img { width: 32px; } .logo-hd .lg-s { font-size: 11px; line-height: 1.25; max-width: 230px; } .hd-r { gap: 10px; } .hd .btn { padding: 9px 12px; font-size: 13px; } }
 
-  /* ---- Hero: concise copy and the walkthrough's chapters left, the video framed right ---- */
+  /* ---- Hero: concise copy left, the 30-second spot framed right ---- */
   .hero { position: relative; overflow: hidden; }
   .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(213,170,75,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(213,170,75,.07) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse 60% 70% at 72% 40%, #000 15%, transparent 75%); mask-image: radial-gradient(ellipse 60% 70% at 72% 40%, #000 15%, transparent 75%); }
   .hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 88px); align-items: start; }
@@ -82,15 +87,6 @@
   .hero h1 { margin: 20px 0 0; font-weight: 700; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.02; letter-spacing: -.035em; color: var(--cream); }
   .hero .lead { margin: 18px 0 0; max-width: 42ch; font-size: clamp(16.5px, 1.35vw, 18.5px); color: rgba(250,243,227,.78); }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .chap { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid rgba(250,243,227,.12); }
-  .chap button { all: unset; box-sizing: border-box; position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 10px 4px; border-bottom: 1px solid rgba(250,243,227,.08); cursor: pointer; font-size: 15px; color: rgba(250,243,227,.62); transition: color .2s ease; }
-  .chap button:hover { color: var(--cream); }
-  .chap button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-  .chap .n { font: 600 13px/1 "Space Grotesk", sans-serif; color: rgba(213,170,75,.7); }
-  .chap .t { font-size: 12px; color: rgba(250,243,227,.4); font-variant-numeric: tabular-nums; }
-  .chap .fill { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--gold); }
-  .chap button.on { color: var(--cream); font-weight: 600; }
-  .chap button.on .n { color: var(--gold); }
   .vf { position: relative; border: 1px solid rgba(213,170,75,.45); border-radius: 14px; overflow: hidden; background: var(--night); box-shadow: 0 0 0 6px rgba(213,170,75,.07), 0 30px 80px rgba(213,170,75,.14); }
   .vf-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--ink); border-bottom: 1px solid rgba(250,243,227,.08); font-size: 12px; color: rgba(250,243,227,.55); }
   .vf-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); opacity: .55; flex: none; }
@@ -209,7 +205,7 @@
   <!-- ================= HEADER (Actum's own, not the consultancy site's) ================= -->
   <header class="hd">
     <div class="hd-in wrap pad">
-      <a href="governance-hub.html" class="logo focus"><img src="../assets/hub-mark.v1.png" alt="" width="30" height="31">Actum <small>by SenecAI</small></a>
+      <a href="governance-hub.html" class="logo logo-hd focus"><img src="../assets/hub-mark.v1.png" alt="" width="30" height="31"><span class="lg"><span class="lg-n">Actum <small>by SenecAI</small></span><span class="lg-s">Spațiul dumneavoastră de lucru pentru conformitatea cu AI Act</span></span></a>
       <nav aria-label="Principal">
         <a class="focus" href="#workflow">Cum funcționează</a>
         <a class="focus" href="#who">Pentru cine este</a>
@@ -237,25 +233,16 @@
         <div class="ctas">
           <a class="btn btn-gold focus" href="https://senecai-governance-hub.vercel.app/request-demo">Solicitați un demo <span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <ol class="chap" id="chap" aria-label="Capitolele videoclipului de prezentare">
-          <li><button type="button" data-t="3"><span class="n">0</span><span>Verificarea aplicabilității</span><span class="t">0:03</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="5.2"><span class="n">1</span><span>Inventarul de sisteme de IA</span><span class="t">0:05</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="8"><span class="n">2</span><span>Clasificarea riscului</span><span class="t">0:08</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="11"><span class="n">3</span><span>Stabilirea obligațiilor</span><span class="t">0:11</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="14"><span class="n">4</span><span>Dovezi</span><span class="t">0:14</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="17"><span class="n">5</span><span>Evaluarea lacunelor</span><span class="t">0:17</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="20"><span class="n">6</span><span>Foaia de parcurs pentru conformitate</span><span class="t">0:20</span><i class="fill"></i></button></li>
-        </ol>
       </div>
       <div class="vstick">
         <div class="vf">
           <div class="vf-bar" aria-hidden="true"><i></i><i></i><i></i><span>Actum · client exemplu</span><b id="chap-now"></b></div>
-          <video id="hub-video" muted loop playsinline preload="metadata" poster="/assets/actum-seven-steps-poster.v1.jpg" aria-label="Actum în 30 de secunde, cu un client exemplu: verificarea aplicabilității, inventarul de sisteme de IA, clasificarea riscului, identificarea obligațiilor, dovezile, evaluarea lacunelor și foaia de parcurs pentru conformitate">
-            <source src="../assets/actum-seven-steps.v1.mp4" type="video/mp4">
+          <video id="hub-video" muted loop playsinline preload="metadata" poster="/assets/actum-seven-steps-poster.v2.jpg" aria-label="Actum în 30 de secunde, cu un client exemplu: verificarea aplicabilității, inventarul de sisteme de IA, clasificarea riscului, identificarea obligațiilor, dovezile, evaluarea lacunelor și foaia de parcurs pentru conformitate">
+            <source src="../assets/actum-seven-steps.v2.mp4" type="video/mp4">
           </video>
           <button type="button" id="hub-video-toggle" class="vbtn" aria-pressed="false"><span data-s="pause">Pauză</span><span data-s="play" hidden>Redare</span></button>
         </div>
-        <p class="vnote">Ecrane reale din Actum, cu un client exemplu. Dați clic pe un pas din stânga pentru a sări la el.</p>
+        <p class="vnote">Ecrane reale din Actum, cu un client exemplu.</p>
       </div>
     </div>
   </section>
@@ -327,15 +314,15 @@
     <div class="split wrap pad">
       <div>
         <div class="kicker">Livrabile</div>
-        <h2>Cinci rapoarte de evidență pe care clientul le poate păstra, arhiva sau trimite unui auditor</h2>
-        <p class="body">Fiecare este generat din datele înregistrate, deci corespunde mereu cu ce vedeți pe ecran. Este o captură datată și versionată, care arată stadiul, reviewerul și versiunea conținutului juridic pe care se bazează. Când datele se schimbă, raportul este marcat ca depășit și se generează o versiune nouă. Nimeni nu modifică o versiune veche. Toate cinci sunt disponibile și ca un singur pachet.</p>
+        <h2>Cinci rapoarte de evidență, gata pentru un auditor</h2>
+        <p class="body">Generate din datele înregistrate, datate, versionate și semnate de reviewer. Când datele se schimbă, o versiune nouă o înlocuiește pe cea depășită.</p>
       </div>
       <ul class="deliv">
-        <li><b>Inventarul de sisteme de IA</b><span>Fiecare sistem de IA, cu responsabil, furnizor, scop, date, mod de utilizare și rolul companiei.</span><small>Art. 3, 4, 26</small></li>
-        <li><b>Clasificarea riscului</b><span>Rolul, verificarea practicilor interzise, testul de risc ridicat și obligațiile de transparență, cu raționamentul.</span><small>Art. 5, 6, 50 · Anexele I, III</small></li>
-        <li><b>Stabilirea obligațiilor</b><span>Obligațiile care decurg pentru fiecare sistem, cine le poartă și data de la care se aplică fiecare.</span><small>Art. 8–27, 43, 47–49, 72, 73</small></li>
-        <li><b>Evaluarea lacunelor</b><span>Fiecare obligație evaluată ca fiind conformă, parțială sau lacună, cu un scor de pregătire și motivele.</span><small>Aceleași, pe fiecare obligație</small></li>
-        <li><b>Foaia de parcurs pentru conformitate</b><span>Acțiuni prioritizate, etapizate, marcate ca juridice sau tehnice, cu responsabil, termen și stadiu.</span><small>Fiecare lacună din evaluare</small></li>
+        <li><b>Inventarul de sisteme de IA</b><span>Fiecare sistem de IA, responsabilul său și rolul companiei.</span><small>Art. 3, 4, 26</small></li>
+        <li><b>Clasificarea riscului</b><span>Clasa de risc și rolul, cu motivarea.</span><small>Art. 5, 6, 50 · Anexele I, III</small></li>
+        <li><b>Stabilirea obligațiilor</b><span>Cine ce trebuie să facă și de când.</span><small>Art. 8–27, 43, 47–49, 72, 73</small></li>
+        <li><b>Evaluarea lacunelor</b><span>Conform, parțial sau lacună, cu un scor de pregătire.</span><small>Pe fiecare obligație</small></li>
+        <li><b>Foaia de parcurs pentru conformitate</b><span>Acțiuni cu responsabili și termene.</span><small>Fiecare lacună</small></li>
       </ul>
     </div>
   </section>
@@ -387,7 +374,7 @@
   </footer>
 
 <script>
-  /* The walkthrough video and its chapters, the animated steps and the audience tabs. */
+  /* The hero spot (and the step it shows), the animated steps and the audience tabs. */
   (function () {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -403,24 +390,16 @@
     } else if (!userPaused) play();
     label();
 
-    // Chapters: the step on screen lights up and fills; a click jumps the video there.
-    var chaps = [].slice.call(document.querySelectorAll("#chap button")), now = document.getElementById("chap-now");
-    var starts = chaps.map(function (b) { return parseFloat(b.getAttribute("data-t")); });
-    var LAST_END = 23; // the last step ends here; then the overview and the end card
+    // The bar above the video names the step on screen, taken from the step titles further down
+    // the page (so the Romanian page shows Romanian names). Start times of steps 0–6 in the spot.
+    var now = document.getElementById("chap-now");
+    var STARTS = [3, 5.2, 8, 11, 14, 17, 20], LAST_END = 23;
+    var titles = [].slice.call(document.querySelectorAll("#steps .step h3")).map(function (h) { return h.textContent; });
     var tick = function () {
-      var t = video.currentTime, d = video.duration || 30, cur = 0, any = false;
-      chaps.forEach(function (b, i) {
-        var s = starts[i], e = i < starts.length - 1 ? starts[i + 1] : Math.min(d, LAST_END), on = t >= s && t < e;
-        if (on) { cur = i; any = true; }
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-current", on ? "step" : "false");
-        b.querySelector(".fill").style.width = (on ? Math.min(100, (t - s) / (e - s) * 100) : 0) + "%";
-      });
-      now.textContent = any ? chaps[cur].children[1].textContent : "";
+      var t = video.currentTime, label = "";
+      STARTS.forEach(function (s, i) { var e = i < STARTS.length - 1 ? STARTS[i + 1] : LAST_END; if (t >= s && t < e) label = titles[i] || ""; });
+      now.textContent = label;
     };
-    chaps.forEach(function (b, i) {
-      b.addEventListener("click", function () { video.currentTime = starts[i] + 0.05; userPaused = false; play(); tick(); });
-    });
     video.addEventListener("timeupdate", tick); tick();
 
     // Steps: the gold line advances one station at a time and loops; hover or focus holds it.
