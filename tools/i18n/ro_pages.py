@@ -765,7 +765,6 @@ PAGES = {
     "EU AI Act compliance, from the applicability check to a reviewed roadmap, for law firms, consultancies and the companies they advise.": "Conformitate cu AI Act, de la verificarea aplicabilității la o foaie de parcurs verificată, pentru case de avocatură, firme de consultanță și companiile pe care le consiliază.",
     # Homepage: Actum section, right after the hero
     "Introducing": "Vă prezentăm",
-    ": Your AI Act Compliance Workspace": ": spațiul dumneavoastră de lucru pentru conformitatea cu AI Act",
     "Actum is a platform for running AI Act compliance projects: it automates the AI system inventory, risk classification, obligation mapping and gap assessment, and outlines a compliance roadmap. All signed off by a consultant.": "Actum este o platformă pentru proiectele de conformitate cu AI Act: automatizează inventarul sistemelor de IA, clasificarea riscului, identificarea obligațiilor și analiza decalajelor, și schițează foaia de parcurs pentru conformitate. Totul validat de un consultant.",
     "For lawyers and compliance professionals, or for companies in the scope of the AI Act.": "Pentru avocați și profesioniști în conformitate, sau pentru companiile care intră sub incidența AI Act.",
     "Discover Actum": "Descoperiți Actum",
