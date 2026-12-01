@@ -108,50 +108,36 @@
   .band .intro { margin: 16px 0 0; max-width: 62ch; font-size: 17px; color: rgba(250,243,227,.75); }
   .light .intro, .light-2 .intro { color: var(--text); }
 
-  /* ---- Animated steps: a gold line runs through the stations, one lights up at a time ---- */
-  .steps { list-style: none; margin: 48px 0 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; --p: 0; }
-  /* The script sets --t0 and --len from the first and last node centres. */
-  .steps::before, .steps::after { content: ""; position: absolute; top: 25px; left: var(--t0, 27px); height: 3px; }
-  .steps::before { width: var(--len, 0); background: #ddd2b6; }
-  .steps::after { width: calc(var(--len, 0px) * var(--p)); background: var(--gold-2); transition: width .9s cubic-bezier(.4,0,.2,1); }
-  .step { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-  .node { all: unset; box-sizing: border-box; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; border: 3px solid var(--gold-2); background: var(--cream); color: var(--gold-deep); font: 700 20px/1 "Space Grotesk", sans-serif; cursor: pointer; transition: background .4s ease, color .4s ease, transform .4s ease, box-shadow .4s ease; }
-  .step.done .node { background: var(--gold-2); color: var(--night); }
-  .step.on .node { background: var(--night); color: var(--gold); border-color: var(--night); transform: scale(1.12); box-shadow: 0 0 0 7px rgba(201,162,39,.28); }
-  .card { flex: 1; padding: 18px 16px 20px; border: 1px solid #e3d8bd; border-top: 3px solid #e3d8bd; border-radius: 10px; background: #fffcf3; transition: border-color .4s ease, background .4s ease, transform .4s ease, box-shadow .4s ease; }
-  .step.done .card { border-top-color: var(--gold-2); }
-  .step.on .card { background: var(--night); border-color: var(--night); border-top-color: var(--gold); transform: translateY(-6px); box-shadow: 0 16px 30px rgba(23,22,15,.18); }
-  .card .k { font: 600 11.5px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-deep); transition: color .4s ease; }
-  .card h3 { margin: 10px 0 8px; font-size: 17px; line-height: 1.2; letter-spacing: -.01em; color: var(--ink); transition: color .4s ease; }
-  .card p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text); transition: color .4s ease; }
-  .step.on .card .k { color: var(--gold); }
-  .step.on .card h3 { color: var(--cream); }
-  .step.on .card p { color: rgba(250,243,227,.8); }
-  @media (max-width: 1100px) {
-    .steps { grid-template-columns: 1fr; gap: 12px; }
-    .steps::before, .steps::after { top: var(--t0, 27px); left: 25px; width: 3px; }
-    .steps::before { height: var(--len, 0); }
-    .steps::after { height: calc(var(--len, 0px) * var(--p)); transition: height .9s cubic-bezier(.4,0,.2,1); }
-    .step { flex-direction: row; align-items: flex-start; gap: 18px; }
-    .node { flex: none; }
-    .step.on .card { transform: translateX(6px); }
+  /* ---- How it works: step tabs left, the step's title, line and screen right ---- */
+  .flow { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; margin-top: 48px; align-items: start; }
+  .flow-tabs { display: flex; flex-direction: column; gap: 6px; }
+  .flow-tabs button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 18px; border-radius: 14px; border: 1px solid transparent; cursor: pointer; transition: background .2s, border-color .2s; }
+  .flow-tabs button:hover { background: rgba(201,162,39,.08); }
+  .flow-tabs button:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+  .flow-tabs .n { font: 700 17px/1 "Space Grotesk", sans-serif; color: var(--gold-deep); width: 24px; }
+  .flow-tabs .t { font: 600 22px/1.2 "Space Grotesk", sans-serif; letter-spacing: -.02em; color: #7a7366; }
+  .flow-tabs [aria-selected="true"] { background: #fffaee; border-color: rgba(201,162,39,.55); box-shadow: 0 14px 30px -20px rgba(23,22,15,.35); }
+  .flow-tabs [aria-selected="true"] .n { color: var(--gold-2); }
+  .flow-tabs [aria-selected="true"] .t { color: var(--ink); }
+  .flow-cap .k { font: 600 13px/1 Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep); }
+  .flow-cap h3 { margin: 10px 0 0; font-size: 34px; line-height: 1.1; color: var(--ink); }
+  .flow-cap p { margin: 10px 0 0; font-size: 19px; line-height: 1.5; color: var(--text); max-width: 56ch; }
+  .flow-frame { margin-top: 24px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(23,22,15,.08), 0 30px 70px -30px rgba(23,22,15,.45); }
+  .flow-bar { display: flex; align-items: center; gap: 7px; padding: 11px 16px; background: var(--ink); color: rgba(250,243,227,.7); font-size: 13px; }
+  .flow-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(213,170,75,.6); }
+  .flow-bar span { margin-left: 6px; }
+  .flow-frame img { display: block; width: 100%; height: auto; }
+  .flow-dots { display: flex; gap: 6px; margin-top: 16px; }
+  .flow-dots i { height: 4px; flex: 1; border-radius: 2px; background: #e3d6b4; transition: background .2s; }
+  .flow-dots i.on { background: var(--gold-2); }
+  @media (max-width: 979px) {
+    .flow { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .flow-tabs { flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 6px; scrollbar-width: none; }
+    .flow-tabs button { width: auto; flex: none; padding: 12px 14px; }
+    .flow-tabs .t { font-size: 17px; white-space: nowrap; }
+    .flow-cap h3 { font-size: 27px; }
+    .flow-cap p { font-size: 17px; }
   }
-  @media (prefers-reduced-motion: reduce) { .steps *, .steps::after { transition: none !important; } }
-  /* ---- Each step opens a screenshot of it in Actum ---- */
-  .step .card { cursor: pointer; }
-  .peek { margin-top: 12px; padding: 0; border: 0; background: none; font: 600 13px/1.3 Inter, system-ui, sans-serif; color: var(--gold-deep); cursor: pointer; text-align: left; }
-  .peek:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .step.on .peek { color: var(--gold); }
-  .shot { width: min(1180px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 1px solid rgba(213,170,75,.35); border-radius: 16px; background: var(--night); color: var(--cream); box-shadow: 0 30px 80px rgba(0,0,0,.55); overflow: auto; }
-  .shot::backdrop { background: rgba(10,9,6,.72); backdrop-filter: blur(3px); }
-  .shot-bar { position: sticky; top: 0; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--night); border-bottom: 1px solid rgba(250,243,227,.1); flex-wrap: wrap; }
-  .shot-k { font: 600 11px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
-  .shot-t { margin: 0; font-size: 18px; font-weight: 600; color: var(--cream); flex: 1; min-width: 10ch; }
-  .shot-nav { display: flex; gap: 6px; }
-  .shot-nav button { border: 1px solid rgba(250,243,227,.2); background: transparent; color: var(--cream); border-radius: 10px; padding: 7px 12px; font: 600 13px/1 Inter, system-ui, sans-serif; cursor: pointer; }
-  .shot-nav button:hover { border-color: var(--gold); }
-  .shot img { display: block; width: 100%; height: auto; }
-  .shot-note { margin: 0; padding: 10px 16px 14px; font-size: 13px; color: rgba(250,243,227,.6); }
 
   /* ---- Who it's for ---- */
   .seg { display: inline-flex; flex-wrap: wrap; margin-top: 30px; border: 1px solid rgba(250,243,227,.35); border-radius: 10px; padding: 4px; gap: 4px; }
@@ -252,29 +238,34 @@
     <div class="wrap pad">
       <div class="kicker">How it works</div>
       <h2>An applicability check, then six steps in order</h2>
-      <p class="intro">Each step builds on the one before. Classification and obligation mapping feel like one step, because the obligations follow from the classification automatically.</p>
-      <ol class="steps" id="steps">
-        <li class="step" data-shot="/assets/hub-step-0-applicability.v1.jpg"><button type="button" class="node" aria-label="First: Applicability check">0</button><div class="card"><div class="k">First</div><h3>Applicability check</h3><p>Where the company is established, its size and sector, how it builds or uses AI. It says whether the AI Act applies, and on which provision.</p><button type="button" class="peek">See the screen →</button></div></li>
-        <li class="step" data-shot="/assets/hub-step-1-inventory.v1.jpg"><button type="button" class="node" aria-label="Step 1: AI inventory">1</button><div class="card"><div class="k">Step 1</div><h3>AI inventory</h3><p>Every system built, bought or embedded, with its owner, supplier, purpose and data, and a vendor register of the documents to request.</p><button type="button" class="peek">See the screen →</button></div></li>
-        <li class="step" data-shot="/assets/hub-step-2-classification.v1.jpg"><button type="button" class="node" aria-label="Step 2: Risk classification">2</button><div class="card"><div class="k">Step 2</div><h3>Risk classification</h3><p>The company's role, the Article 5 screen, the Article 6 high-risk test and Article 50 duties, with the reasoning behind each answer.</p><button type="button" class="peek">See the screen →</button></div></li>
-        <li class="step" data-shot="/assets/hub-step-3-obligations.v1.jpg"><button type="button" class="node" aria-label="Step 3: Obligation mapping">3</button><div class="card"><div class="k">Step 3</div><h3>Obligation mapping</h3><p>The duties that follow, split between provider and deployer, each with its article and the date from which it applies.</p><button type="button" class="peek">See the screen →</button></div></li>
-        <li class="step" data-shot="/assets/hub-step-4-evidence.v1.jpg"><button type="button" class="node" aria-label="Step 4: Evidence">4</button><div class="card"><div class="k">Step 4</div><h3>Evidence</h3><p>What would show each obligation is met.</p><button type="button" class="peek">See the screen →</button></div></li>
-        <li class="step" data-shot="/assets/hub-step-5-gap-assessment.v1.jpg"><button type="button" class="node" aria-label="Step 5: Gap assessment">5</button><div class="card"><div class="k">Step 5</div><h3>Gap assessment</h3><p>Compliant, partial or gap for every obligation, with the reviewer's rationale and a readiness score per system.</p><button type="button" class="peek">See the screen →</button></div></li>
-        <li class="step" data-shot="/assets/hub-step-6-roadmap.v1.jpg"><button type="button" class="node" aria-label="Step 6: Compliance roadmap">6</button><div class="card"><div class="k">Step 6</div><h3>Compliance roadmap</h3><p>Gaps become actions in phases, each with an owner and a deadline, and a way to request help with implementation.</p><button type="button" class="peek">See the screen →</button></div></li>
-      </ol>
-      <dialog class="shot" id="shot" aria-labelledby="shot-t">
-        <div class="shot-bar">
-          <span class="shot-k" id="shot-k"></span>
-          <h3 class="shot-t" id="shot-t"></h3>
-          <span class="shot-nav">
-            <button type="button" id="shot-prev" aria-label="Previous step">←</button>
-            <button type="button" id="shot-next" aria-label="Next step">→</button>
-            <button type="button" id="shot-x" class="shot-x">Close</button>
-          </span>
+      <p class="intro">Each step builds on the one before. Click a step to see it in Actum.</p>
+      <div class="flow" id="flow">
+        <div class="flow-tabs" role="tablist" aria-label="The steps">
+          <button type="button" role="tab" id="flow-tab-0" aria-controls="flow-panel" aria-selected="true" tabindex="0" data-shot="/assets/hub-step-0-applicability.v2.jpg"><span class="n">0</span><span class="t">Applicability check</span></button>
+          <button type="button" role="tab" id="flow-tab-1" aria-controls="flow-panel" aria-selected="false" tabindex="-1" data-shot="/assets/hub-step-1-inventory.v2.jpg"><span class="n">1</span><span class="t">AI inventory</span></button>
+          <button type="button" role="tab" id="flow-tab-2" aria-controls="flow-panel" aria-selected="false" tabindex="-1" data-shot="/assets/hub-step-2-classification.v2.jpg"><span class="n">2</span><span class="t">Risk classification</span></button>
+          <button type="button" role="tab" id="flow-tab-3" aria-controls="flow-panel" aria-selected="false" tabindex="-1" data-shot="/assets/hub-step-3-obligations.v2.jpg"><span class="n">3</span><span class="t">Obligation mapping</span></button>
+          <button type="button" role="tab" id="flow-tab-4" aria-controls="flow-panel" aria-selected="false" tabindex="-1" data-shot="/assets/hub-step-4-evidence.v2.jpg"><span class="n">4</span><span class="t">Evidence</span></button>
+          <button type="button" role="tab" id="flow-tab-5" aria-controls="flow-panel" aria-selected="false" tabindex="-1" data-shot="/assets/hub-step-5-gap-assessment.v2.jpg"><span class="n">5</span><span class="t">Gap assessment</span></button>
+          <button type="button" role="tab" id="flow-tab-6" aria-controls="flow-panel" aria-selected="false" tabindex="-1" data-shot="/assets/hub-step-6-roadmap.v2.jpg"><span class="n">6</span><span class="t">Compliance roadmap</span></button>
         </div>
-        <img id="shot-img" alt="" width="2160" height="1350" decoding="async">
-        <p class="shot-note">Actum with a sample client.</p>
-      </dialog>
+        <div class="flow-stage" id="flow-panel" role="tabpanel" aria-labelledby="flow-tab-0">
+          <div class="flow-caps">
+            <div class="flow-cap"><div class="k">First</div><h3>Applicability check</h3><p>Does the AI Act apply to the company, and on which provision.</p></div>
+            <div class="flow-cap" hidden><div class="k">Step 1</div><h3>AI inventory</h3><p>Every AI system built, bought or embedded, with its owner and supplier.</p></div>
+            <div class="flow-cap" hidden><div class="k">Step 2</div><h3>Risk classification</h3><p>The company's role and each system's risk class, with the reasoning.</p></div>
+            <div class="flow-cap" hidden><div class="k">Step 3</div><h3>Obligation mapping</h3><p>The duties that follow, each with its article and the date it applies.</p></div>
+            <div class="flow-cap" hidden><div class="k">Step 4</div><h3>Evidence</h3><p>What proves each obligation is met, rated by a reviewer.</p></div>
+            <div class="flow-cap" hidden><div class="k">Step 5</div><h3>Gap assessment</h3><p>Compliant, partial or gap, with a readiness score per system.</p></div>
+            <div class="flow-cap" hidden><div class="k">Step 6</div><h3>Compliance roadmap</h3><p>Gaps become actions, with owners and deadlines.</p></div>
+          </div>
+          <div class="flow-frame">
+            <div class="flow-bar" aria-hidden="true"><i></i><i></i><i></i><span>Actum · sample client</span></div>
+            <img id="flow-img" src="/assets/hub-step-0-applicability.v2.jpg" alt="Applicability check" width="2160" height="1350" decoding="async">
+          </div>
+          <div class="flow-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -374,7 +365,7 @@
   </footer>
 
 <script>
-  /* The hero spot (and the step it shows), the animated steps and the audience tabs. */
+  /* The hero spot (and the step it shows), the How it works tabs and the audience tabs. */
   (function () {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -394,7 +385,7 @@
     // the page (so the Romanian page shows Romanian names). Start times of steps 0–6 in the spot.
     var now = document.getElementById("chap-now");
     var STARTS = [3, 5.2, 8, 11, 14, 17, 20], LAST_END = 23;
-    var titles = [].slice.call(document.querySelectorAll("#steps .step h3")).map(function (h) { return h.textContent; });
+    var titles = [].slice.call(document.querySelectorAll("#flow .flow-cap h3")).map(function (h) { return h.textContent; });
     var tick = function () {
       var t = video.currentTime, label = "";
       STARTS.forEach(function (s, i) { var e = i < STARTS.length - 1 ? STARTS[i + 1] : LAST_END; if (t >= s && t < e) label = titles[i] || ""; });
@@ -402,66 +393,32 @@
     };
     video.addEventListener("timeupdate", tick); tick();
 
-    // Steps: the gold line advances one station at a time and loops; hover or focus holds it.
-    var list = document.getElementById("steps");
-    var steps = [].slice.call(list.querySelectorAll(".step")), n = steps.length, cur = -1, timer = 0, held = false, seen = false;
-    var measure = function () {
-      var box = list.getBoundingClientRect(), a = steps[0].querySelector(".node").getBoundingClientRect(), z = steps[n - 1].querySelector(".node").getBoundingClientRect();
-      var vertical = Math.abs(z.left - a.left) < 2;
-      list.style.setProperty("--t0", (vertical ? a.top + a.height / 2 - box.top : a.left + a.width / 2 - box.left) + "px");
-      list.style.setProperty("--len", (vertical ? z.top - a.top : z.left - a.left) + "px");
+    // How it works: a step tab shows its title, line and screen; arrow keys move between tabs.
+    var flowTabs = [].slice.call(document.querySelectorAll("#flow .flow-tabs [role=tab]"));
+    var flowCaps = [].slice.call(document.querySelectorAll("#flow .flow-cap"));
+    var flowDots = [].slice.call(document.querySelectorAll("#flow .flow-dots i"));
+    var flowImg = document.getElementById("flow-img"), flowPanel = document.getElementById("flow-panel");
+    var showStep = function (k, focus) {
+      flowTabs.forEach(function (b, j) { var on = j === k; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
+      flowCaps.forEach(function (c, j) { c.hidden = j !== k; });
+      flowDots.forEach(function (d, j) { d.classList.toggle("on", j === k); });
+      flowImg.src = flowTabs[k].getAttribute("data-shot");
+      flowImg.alt = flowCaps[k].querySelector("h3").textContent;
+      flowPanel.setAttribute("aria-labelledby", flowTabs[k].id);
+      if (focus) flowTabs[k].focus();
     };
-    measure();
-    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(list); else window.addEventListener("resize", measure);
-    var set = function (i) {
-      cur = i;
-      list.style.setProperty("--p", Math.max(0, i) / (n - 1));
-      steps.forEach(function (s, k) { s.classList.toggle("done", k < i); s.classList.toggle("on", k === i); s.querySelector(".node").setAttribute("aria-current", k === i ? "step" : "false"); });
-    };
-    var tickSteps = function () {
-      clearTimeout(timer);
-      if (held || !seen) return;
-      var next = cur + 1;
-      if (next >= n) { timer = setTimeout(function () { set(-1); timer = setTimeout(tickSteps, 700); }, 2600); return; }
-      set(next); timer = setTimeout(tickSteps, 2600);
-    };
-    if (reduce) { steps.forEach(function (s) { s.classList.add("done"); }); list.style.setProperty("--p", 1); }
-    else {
-      set(-1);
-      steps.forEach(function (s, k) { s.querySelector(".node").addEventListener("click", function () { clearTimeout(timer); set(k); timer = setTimeout(tickSteps, 5200); }); });
-      list.addEventListener("mouseenter", function () { held = true; clearTimeout(timer); });
-      list.addEventListener("mouseleave", function () { held = false; timer = setTimeout(tickSteps, 1400); });
-      list.addEventListener("focusin", function () { held = true; clearTimeout(timer); });
-      list.addEventListener("focusout", function () { held = false; timer = setTimeout(tickSteps, 1400); });
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (es) { es.forEach(function (e) { var was = seen; seen = e.isIntersecting; if (seen && !was) { clearTimeout(timer); timer = setTimeout(tickSteps, 400); } if (!seen) clearTimeout(timer); }); }, { threshold: 0.3 }).observe(list);
-      } else { seen = true; tickSteps(); }
-    }
-
-    // Steps: a click on a step (its number, card or "See the screen") opens a screenshot of it in Actum.
-    var dlg = document.getElementById("shot"), img = document.getElementById("shot-img"), shown = 0;
-    var show = function (k) {
-      shown = (k + n) % n;
-      var s = steps[shown];
-      document.getElementById("shot-k").textContent = s.querySelector(".k").textContent;
-      document.getElementById("shot-t").textContent = s.querySelector("h3").textContent;
-      img.src = s.getAttribute("data-shot");
-      img.alt = s.querySelector("h3").textContent;
-    };
-    var open = function (k) { show(k); if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else window.open(steps[k].getAttribute("data-shot"), "_blank"); };
-    steps.forEach(function (s, k) {
-      s.querySelector(".card").addEventListener("click", function () { open(k); });
-      s.querySelector(".node").addEventListener("click", function () { open(k); });
+    flowTabs.forEach(function (b, k) {
+      b.addEventListener("click", function () { showStep(k); });
+      b.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+        if (d) { e.preventDefault(); showStep((k + d + flowTabs.length) % flowTabs.length, true); }
+      });
     });
-    document.getElementById("shot-prev").addEventListener("click", function () { show(shown - 1); });
-    document.getElementById("shot-next").addEventListener("click", function () { show(shown + 1); });
-    document.getElementById("shot-x").addEventListener("click", function () { dlg.close(); });
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") show(shown + 1); if (e.key === "ArrowLeft") show(shown - 1); });
-    // Preload the screenshots once the steps are near, so the first click opens instantly.
+    showStep(0);
+    // Preload the screens once the section is near, so a click shows them at once.
     if ("IntersectionObserver" in window) {
-      var pre = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { steps.forEach(function (s) { new Image().src = s.getAttribute("data-shot"); }); pre.disconnect(); } }, { rootMargin: "400px" });
-      pre.observe(list);
+      var pre = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { flowTabs.forEach(function (b) { new Image().src = b.getAttribute("data-shot"); }); pre.disconnect(); } }, { rootMargin: "400px" });
+      pre.observe(flowPanel);
     }
 
     // Audience tabs (arrow keys move between them).
