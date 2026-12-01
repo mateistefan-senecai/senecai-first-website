@@ -83,8 +83,6 @@
   .hero .lead { margin: 18px 0 0; max-width: 42ch; font-size: clamp(16.5px, 1.35vw, 18.5px); color: rgba(250,243,227,.78); }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .chap { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid rgba(250,243,227,.12); }
-  .chap-h { margin: 30px 0 0; font: 600 12px/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(250,243,227,.5); }
-  .chap-h + .chap { margin-top: 12px; }
   .chap button { all: unset; box-sizing: border-box; position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 10px 4px; border-bottom: 1px solid rgba(250,243,227,.08); cursor: pointer; font-size: 15px; color: rgba(250,243,227,.62); transition: color .2s ease; }
   .chap button:hover { color: var(--cream); }
   .chap button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
@@ -143,6 +141,21 @@
     .step.on .card { transform: translateX(6px); }
   }
   @media (prefers-reduced-motion: reduce) { .steps *, .steps::after { transition: none !important; } }
+  /* ---- Each step opens a screenshot of it in the Hub ---- */
+  .step .card { cursor: pointer; }
+  .peek { margin-top: 12px; padding: 0; border: 0; background: none; font: 600 13px/1.3 Inter, system-ui, sans-serif; color: var(--gold-deep); cursor: pointer; text-align: left; }
+  .peek:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .step.on .peek { color: var(--gold); }
+  .shot { width: min(1180px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 1px solid rgba(213,170,75,.35); border-radius: 16px; background: var(--night); color: var(--cream); box-shadow: 0 30px 80px rgba(0,0,0,.55); overflow: auto; }
+  .shot::backdrop { background: rgba(10,9,6,.72); backdrop-filter: blur(3px); }
+  .shot-bar { position: sticky; top: 0; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--night); border-bottom: 1px solid rgba(250,243,227,.1); flex-wrap: wrap; }
+  .shot-k { font: 600 11px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .shot-t { margin: 0; font-size: 18px; font-weight: 600; color: var(--cream); flex: 1; min-width: 10ch; }
+  .shot-nav { display: flex; gap: 6px; }
+  .shot-nav button { border: 1px solid rgba(250,243,227,.2); background: transparent; color: var(--cream); border-radius: 10px; padding: 7px 12px; font: 600 13px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+  .shot-nav button:hover { border-color: var(--gold); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot-note { margin: 0; padding: 10px 16px 14px; font-size: 13px; color: rgba(250,243,227,.6); }
 
   /* ---- Who it's for ---- */
   .seg { display: inline-flex; flex-wrap: wrap; margin-top: 30px; border: 1px solid rgba(250,243,227,.35); border-radius: 10px; padding: 4px; gap: 4px; }
@@ -218,15 +231,13 @@
   <section class="hero">
     <div class="hero-in wrap pad">
       <div class="hero-copy">
-        <div class="eyebrow"><b>EU AI Act</b><span>For lawyers and the companies they advise</span></div>
+        <div class="eyebrow"><b>EU AI Act</b><span>For lawyers and for companies in scope</span></div>
         <h1>AI Act compliance, <em class="g">reviewed</em> and on record</h1>
-        <p class="lead">Inventory every AI system, classify it on rules you can check, and turn the gaps into a roadmap a named reviewer signs off.</p>
+        <p class="lead">Classify every AI system, evaluate its risk, map the applicable obligations, and outline a compliance roadmap. All signed off by a consultant.</p>
         <div class="ctas">
           <a class="btn btn-gold focus" href="https://senecai-governance-hub.vercel.app/request-demo">Request a demo <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost focus" href="https://senecai-governance-hub.vercel.app/login">Sign in</a>
         </div>
-        <div class="chap-h" id="chap-h">In the video</div>
-        <ol class="chap" id="chap" aria-labelledby="chap-h">
+        <ol class="chap" id="chap" aria-label="Chapters of the walkthrough video">
           <li><button type="button" data-t="0"><span class="n">0</span><span>Applicability check</span><span class="t">0:00</span><i class="fill"></i></button></li>
           <li><button type="button" data-t="9.7"><span class="n">1</span><span>AI inventory</span><span class="t">0:09</span><i class="fill"></i></button></li>
           <li><button type="button" data-t="14.25"><span class="n">2</span><span>Risk classification</span><span class="t">0:14</span><i class="fill"></i></button></li>
@@ -258,14 +269,27 @@
       <h2>An applicability check, then six steps in order</h2>
       <p class="intro">Each step builds on the one before. Classification and obligation mapping feel like one step, because the obligations follow from the classification automatically.</p>
       <ol class="steps" id="steps">
-        <li class="step"><button type="button" class="node" aria-label="First: Applicability check">0</button><div class="card"><div class="k">First</div><h3>Applicability check</h3><p>Where the company is established, its size and sector, how it builds or uses AI. It says whether the AI Act applies, and on which provision.</p></div></li>
-        <li class="step"><button type="button" class="node" aria-label="Step 1: AI inventory">1</button><div class="card"><div class="k">Step 1</div><h3>AI inventory</h3><p>Every system built, bought or embedded, with its owner, supplier, purpose and data, and a vendor register of the documents to request.</p></div></li>
-        <li class="step"><button type="button" class="node" aria-label="Step 2: Risk classification">2</button><div class="card"><div class="k">Step 2</div><h3>Risk classification</h3><p>The company's role, the Article 5 screen, the Article 6 high-risk test and Article 50 duties, with the reasoning behind each answer.</p></div></li>
-        <li class="step"><button type="button" class="node" aria-label="Step 3: Obligation mapping">3</button><div class="card"><div class="k">Step 3</div><h3>Obligation mapping</h3><p>The duties that follow, split between provider and deployer, each with its article and the date from which it applies.</p></div></li>
-        <li class="step"><button type="button" class="node" aria-label="Step 4: Evidence">4</button><div class="card"><div class="k">Step 4</div><h3>Evidence</h3><p>What would show each obligation is met.</p></div></li>
-        <li class="step"><button type="button" class="node" aria-label="Step 5: Gap assessment">5</button><div class="card"><div class="k">Step 5</div><h3>Gap assessment</h3><p>Compliant, partial or gap for every obligation, with the reviewer's rationale and a readiness score per system.</p></div></li>
-        <li class="step"><button type="button" class="node" aria-label="Step 6: Compliance roadmap">6</button><div class="card"><div class="k">Step 6</div><h3>Compliance roadmap</h3><p>Gaps become actions in phases, each with an owner and a deadline, and a way to request help with implementation.</p></div></li>
+        <li class="step" data-shot="/assets/hub-step-0-applicability.v1.jpg"><button type="button" class="node" aria-label="First: Applicability check">0</button><div class="card"><div class="k">First</div><h3>Applicability check</h3><p>Where the company is established, its size and sector, how it builds or uses AI. It says whether the AI Act applies, and on which provision.</p><button type="button" class="peek">See the screen →</button></div></li>
+        <li class="step" data-shot="/assets/hub-step-1-inventory.v1.jpg"><button type="button" class="node" aria-label="Step 1: AI inventory">1</button><div class="card"><div class="k">Step 1</div><h3>AI inventory</h3><p>Every system built, bought or embedded, with its owner, supplier, purpose and data, and a vendor register of the documents to request.</p><button type="button" class="peek">See the screen →</button></div></li>
+        <li class="step" data-shot="/assets/hub-step-2-classification.v1.jpg"><button type="button" class="node" aria-label="Step 2: Risk classification">2</button><div class="card"><div class="k">Step 2</div><h3>Risk classification</h3><p>The company's role, the Article 5 screen, the Article 6 high-risk test and Article 50 duties, with the reasoning behind each answer.</p><button type="button" class="peek">See the screen →</button></div></li>
+        <li class="step" data-shot="/assets/hub-step-3-obligations.v1.jpg"><button type="button" class="node" aria-label="Step 3: Obligation mapping">3</button><div class="card"><div class="k">Step 3</div><h3>Obligation mapping</h3><p>The duties that follow, split between provider and deployer, each with its article and the date from which it applies.</p><button type="button" class="peek">See the screen →</button></div></li>
+        <li class="step" data-shot="/assets/hub-step-4-evidence.v1.jpg"><button type="button" class="node" aria-label="Step 4: Evidence">4</button><div class="card"><div class="k">Step 4</div><h3>Evidence</h3><p>What would show each obligation is met.</p><button type="button" class="peek">See the screen →</button></div></li>
+        <li class="step" data-shot="/assets/hub-step-5-gap-assessment.v1.jpg"><button type="button" class="node" aria-label="Step 5: Gap assessment">5</button><div class="card"><div class="k">Step 5</div><h3>Gap assessment</h3><p>Compliant, partial or gap for every obligation, with the reviewer's rationale and a readiness score per system.</p><button type="button" class="peek">See the screen →</button></div></li>
+        <li class="step" data-shot="/assets/hub-step-6-roadmap.v1.jpg"><button type="button" class="node" aria-label="Step 6: Compliance roadmap">6</button><div class="card"><div class="k">Step 6</div><h3>Compliance roadmap</h3><p>Gaps become actions in phases, each with an owner and a deadline, and a way to request help with implementation.</p><button type="button" class="peek">See the screen →</button></div></li>
       </ol>
+      <dialog class="shot" id="shot" aria-labelledby="shot-t">
+        <div class="shot-bar">
+          <span class="shot-k" id="shot-k"></span>
+          <h3 class="shot-t" id="shot-t"></h3>
+          <span class="shot-nav">
+            <button type="button" id="shot-prev" aria-label="Previous step">←</button>
+            <button type="button" id="shot-next" aria-label="Next step">→</button>
+            <button type="button" id="shot-x" class="shot-x">Close</button>
+          </span>
+        </div>
+        <img id="shot-img" alt="" width="2160" height="1350" decoding="async">
+        <p class="shot-note">The Governance Hub with a sample client.</p>
+      </dialog>
     </div>
   </section>
 
@@ -305,8 +329,8 @@
     <div class="split wrap pad">
       <div>
         <div class="kicker">Deliverables</div>
-        <h2>Five PDFs a client can keep, file or send to an auditor</h2>
-        <p class="body">Each one is generated from the record, so it always matches the screen. It is a dated, versioned snapshot showing its status, the reviewer and the version of the legal content behind it. When the record changes, the PDF is marked outdated and a new version is made. Nobody edits an old one. All five also come as one combined pack.</p>
+        <h2>Five evidence reports a client can keep, file or send to an auditor</h2>
+        <p class="body">Each one is generated from the record, so it always matches the screen. It is a dated, versioned snapshot showing its status, the reviewer and the version of the legal content behind it. When the record changes, the report is marked outdated and a new version is made. Nobody edits an old one. All five also come as one combined pack.</p>
       </div>
       <ul class="deliv">
         <li><b>AI inventory</b><span>Every AI system, with owner, supplier, purpose, data, deployment and the company's role.</span><small>Arts. 3, 4, 26</small></li>
@@ -323,7 +347,6 @@
     <div class="wrap pad">
       <div class="kicker">Principles</div>
       <h2>The Hub structures the work. A named professional signs it off.</h2>
-      <p class="intro">Where the law is concerned, the answers are rules you can check, not text a model wrote. The reviewer can override a result, but only with a written reason that stays on the record.</p>
       <div class="three">
         <div><h3>Deterministic</h3><p>Role, risk class, obligations and dates come from versioned legal content. The reviewer sees every rule that fired, with its article. AI does not decide.</p></div>
         <div><h3>Reviewed</h3><p>Every document moves from draft to in review, approved and released. Only a named reviewer can approve it, and every change is in the audit log.</p></div>
@@ -435,6 +458,32 @@
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (es) { es.forEach(function (e) { var was = seen; seen = e.isIntersecting; if (seen && !was) { clearTimeout(timer); timer = setTimeout(tickSteps, 400); } if (!seen) clearTimeout(timer); }); }, { threshold: 0.3 }).observe(list);
       } else { seen = true; tickSteps(); }
+    }
+
+    // Steps: a click on a step (its number, card or "See the screen") opens a screenshot of it in the Hub.
+    var dlg = document.getElementById("shot"), img = document.getElementById("shot-img"), shown = 0;
+    var show = function (k) {
+      shown = (k + n) % n;
+      var s = steps[shown];
+      document.getElementById("shot-k").textContent = s.querySelector(".k").textContent;
+      document.getElementById("shot-t").textContent = s.querySelector("h3").textContent;
+      img.src = s.getAttribute("data-shot");
+      img.alt = s.querySelector("h3").textContent;
+    };
+    var open = function (k) { show(k); if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else window.open(steps[k].getAttribute("data-shot"), "_blank"); };
+    steps.forEach(function (s, k) {
+      s.querySelector(".card").addEventListener("click", function () { open(k); });
+      s.querySelector(".node").addEventListener("click", function () { open(k); });
+    });
+    document.getElementById("shot-prev").addEventListener("click", function () { show(shown - 1); });
+    document.getElementById("shot-next").addEventListener("click", function () { show(shown + 1); });
+    document.getElementById("shot-x").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") show(shown + 1); if (e.key === "ArrowLeft") show(shown - 1); });
+    // Preload the screenshots once the steps are near, so the first click opens instantly.
+    if ("IntersectionObserver" in window) {
+      var pre = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { steps.forEach(function (s) { new Image().src = s.getAttribute("data-shot"); }); pre.disconnect(); } }, { rootMargin: "400px" });
+      pre.observe(list);
     }
 
     // Audience tabs (arrow keys move between them).
