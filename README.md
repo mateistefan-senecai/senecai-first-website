@@ -31,9 +31,9 @@ Plain static HTML. No build step, no framework; the only dependencies are `nodem
   in the page script, step names taken from the "How it works" titles; update them when the spot
   changes, and rename the files v3, …, since `/assets/*` is cached as immutable). The header logo
   carries the tagline "Your AI Act Compliance Workspace".
-  Below: the six steps animated in turn; clicking a step (its number, card or "See the screen")
-  opens a screenshot of it in the Hub (`assets/hub-step-*.v1.jpg`, the app's demo data, taken at
-  1440×900; paths in each step's `data-shot` are absolute so the Romanian page finds them too).
+  Below, "How it works": step tabs on the left; the active step's title, line and screen on the
+  right (`assets/hub-step-*.v2.jpg`, the app's demo data at 1440×900, 1.5×; each tab's `data-shot`
+  path is absolute so the Romanian page finds it too). Arrow keys move between the tabs.
   Then audiences, deliverables ("evidence reports"), principles, closing call.
 - Compliance checkers — three rules-based decision trees: general applicability (AI Act,
   GDPR, NIS2, DORA, CRA), AI Act risk class & role (AI systems only; GPAI models are
