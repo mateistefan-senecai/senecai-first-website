@@ -20,6 +20,28 @@
   ],
   "redirects": [
     {
+      "source": "/governance-hub",
+      "has": [
+        {
+          "type": "host",
+          "value": "actum.senecai.eu"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ro/governance-hub",
+      "has": [
+        {
+          "type": "host",
+          "value": "actum.senecai.eu"
+        }
+      ],
+      "destination": "/ro",
+      "permanent": false
+    },
+    {
       "source": "/research",
       "destination": "/resources",
       "permanent": true
@@ -133,6 +155,28 @@
       "source": "/prospecting/",
       "destination": "https://claude.ai/artifact/GDwNPgyXkdUr7GznFCRSfC",
       "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "actum.senecai.eu"
+        }
+      ],
+      "destination": "/governance-hub"
+    },
+    {
+      "source": "/ro",
+      "has": [
+        {
+          "type": "host",
+          "value": "actum.senecai.eu"
+        }
+      ],
+      "destination": "/ro/governance-hub"
     }
   ]
 }

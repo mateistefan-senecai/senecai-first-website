@@ -238,26 +238,24 @@
           <a class="btn btn-gold focus" href="https://senecai-governance-hub.vercel.app/request-demo">Solicitați un demo <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <ol class="chap" id="chap" aria-label="Capitolele videoclipului de prezentare">
-          <li><button type="button" data-t="0"><span class="n">0</span><span>Verificarea aplicabilității</span><span class="t">0:00</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="9.7"><span class="n">1</span><span>Inventarul de sisteme de IA</span><span class="t">0:09</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="14.25"><span class="n">2</span><span>Clasificarea riscului</span><span class="t">0:14</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="20.1"><span class="n">3</span><span>Stabilirea obligațiilor</span><span class="t">0:20</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="29"><span class="n">4</span><span>Dovezi</span><span class="t">0:29</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="35"><span class="n">5</span><span>Evaluarea lacunelor</span><span class="t">0:35</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="42"><span class="n">6</span><span>Foaia de parcurs pentru conformitate</span><span class="t">0:42</span><i class="fill"></i></button></li>
-          <li><button type="button" data-t="52.5"><span class="n">↓</span><span>Documente</span><span class="t">0:52</span><i class="fill"></i></button></li>
+          <li><button type="button" data-t="3"><span class="n">0</span><span>Verificarea aplicabilității</span><span class="t">0:03</span><i class="fill"></i></button></li>
+          <li><button type="button" data-t="5.2"><span class="n">1</span><span>Inventarul de sisteme de IA</span><span class="t">0:05</span><i class="fill"></i></button></li>
+          <li><button type="button" data-t="8"><span class="n">2</span><span>Clasificarea riscului</span><span class="t">0:08</span><i class="fill"></i></button></li>
+          <li><button type="button" data-t="11"><span class="n">3</span><span>Stabilirea obligațiilor</span><span class="t">0:11</span><i class="fill"></i></button></li>
+          <li><button type="button" data-t="14"><span class="n">4</span><span>Dovezi</span><span class="t">0:14</span><i class="fill"></i></button></li>
+          <li><button type="button" data-t="17"><span class="n">5</span><span>Evaluarea lacunelor</span><span class="t">0:17</span><i class="fill"></i></button></li>
+          <li><button type="button" data-t="20"><span class="n">6</span><span>Foaia de parcurs pentru conformitate</span><span class="t">0:20</span><i class="fill"></i></button></li>
         </ol>
       </div>
       <div class="vstick">
         <div class="vf">
           <div class="vf-bar" aria-hidden="true"><i></i><i></i><i></i><span>Actum · client exemplu</span><b id="chap-now"></b></div>
-          <video id="hub-video" muted loop playsinline preload="metadata" poster="/assets/hub-walkthrough-poster.v2.jpg" aria-label="Prezentare a Actum cu un client exemplu: verificarea aplicabilității, inventarul de sisteme de IA, clasificarea riscului și obligațiile unui sistem, dovezile, evaluarea lacunelor, foaia de parcurs și documentele">
-            <source src="../assets/hub-walkthrough.v2.webm" type="video/webm">
-            <source src="../assets/hub-walkthrough.v2.mp4" type="video/mp4">
+          <video id="hub-video" muted loop playsinline preload="metadata" poster="/assets/actum-seven-steps-poster.v1.jpg" aria-label="Actum în 30 de secunde, cu un client exemplu: verificarea aplicabilității, inventarul de sisteme de IA, clasificarea riscului, identificarea obligațiilor, dovezile, evaluarea lacunelor și foaia de parcurs pentru conformitate">
+            <source src="../assets/actum-seven-steps.v1.mp4" type="video/mp4">
           </video>
           <button type="button" id="hub-video-toggle" class="vbtn" aria-pressed="false"><span data-s="pause">Pauză</span><span data-s="play" hidden>Redare</span></button>
         </div>
-        <p class="vnote">Înregistrat în Actum cu un client exemplu. Dați clic pe un pas din stânga pentru a sări la el.</p>
+        <p class="vnote">Ecrane reale din Actum, cu un client exemplu. Dați clic pe un pas din stânga pentru a sări la el.</p>
       </div>
     </div>
   </section>
@@ -408,16 +406,17 @@
     // Chapters: the step on screen lights up and fills; a click jumps the video there.
     var chaps = [].slice.call(document.querySelectorAll("#chap button")), now = document.getElementById("chap-now");
     var starts = chaps.map(function (b) { return parseFloat(b.getAttribute("data-t")); });
+    var LAST_END = 23; // the last step ends here; then the overview and the end card
     var tick = function () {
-      var t = video.currentTime, d = video.duration || 60, cur = 0;
+      var t = video.currentTime, d = video.duration || 30, cur = 0, any = false;
       chaps.forEach(function (b, i) {
-        var s = starts[i], e = i < starts.length - 1 ? starts[i + 1] : d, on = t >= s && t < e;
-        if (on) cur = i;
+        var s = starts[i], e = i < starts.length - 1 ? starts[i + 1] : Math.min(d, LAST_END), on = t >= s && t < e;
+        if (on) { cur = i; any = true; }
         b.classList.toggle("on", on);
         b.setAttribute("aria-current", on ? "step" : "false");
         b.querySelector(".fill").style.width = (on ? Math.min(100, (t - s) / (e - s) * 100) : 0) + "%";
       });
-      now.textContent = chaps[cur].children[1].textContent;
+      now.textContent = any ? chaps[cur].children[1].textContent : "";
     };
     chaps.forEach(function (b, i) {
       b.addEventListener("click", function () { video.currentTime = starts[i] + 0.05; userPaused = false; play(); tick(); });
