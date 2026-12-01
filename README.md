@@ -7,8 +7,9 @@ Marketing site for SenecAI — EU digital compliance (AI Act, GDPR, DORA, NIS2) 
 Plain static HTML. No build step, no framework; the only dependencies are `nodemailer` and
 `pdfkit`, for the two serverless functions in `api/` (contact form, checker report).
 
-- `index.html` — the main scrolling page (Hero, Challenge, Partners, Testimonials, How We
-  Work, Engagement, Team, FAQ, final CTA), with styling inline on the elements plus one
+- `index.html` — the main scrolling page (Hero, Actum — our AI Act compliance workspace, with a
+  real screen from the app —, Challenge, How We Work, Engagement, Team, FAQ, Testimonials,
+  Partners, final CTA), with styling inline on the elements plus one
   `<style>` block in `<head>` (base reset, CTA hover wipe, nav breakpoint, generated
   `:hover`/`:focus-visible` rules), and inline `<script>` blocks (services tabs, scroll
   reveals). Type is Archivo, self-hosted from `assets/fonts/` (no requests to Google Fonts).
