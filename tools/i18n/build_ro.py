@@ -115,7 +115,12 @@ def lang_switch(s, name, lang):
     s = s.replace("</title>\n", "</title>\n" + seo_block(s, page, lang), 1)
     return s
 
+# Pages served at their own address (host rewrite in vercel.json); the old path redirects there.
+OWN_HOST = {"governance-hub": "https://actum.senecai.eu/"}
+
 def page_url(page, lang):
+    if page in OWN_HOST:
+        return OWN_HOST[page] + ("ro" if lang == "ro" else "")
     return BASE + ("ro/" if lang == "ro" else "") + ("" if page == "index" else page)
 
 def seo_block(s, page, lang):
