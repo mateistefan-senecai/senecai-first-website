@@ -18,6 +18,16 @@
       ]
     }
   ],
+  "rewrites": [
+    {
+      "source": "/actum-landing",
+      "destination": "/governance-hub"
+    },
+    {
+      "source": "/actum-landing/ro",
+      "destination": "/ro/governance-hub"
+    }
+  ],
   "redirects": [
     {
       "source": "/governance-hub",
