@@ -113,6 +113,18 @@ def lang_switch(s, name, lang):
     else:  # already converted on a previous run
         s = re.sub(r'<(?:span|a)[^>]*>EN</(?:span|a)>\s*<(?:span|a)[^>]*>RO</(?:span|a)>', en + "\n        " + ro, s, count=1)
     s = s.replace("</title>\n", "</title>\n" + seo_block(s, page, lang), 1)
+    if page in OWN_HOST:
+        s = own_host_links(s, name, lang)
+    return s
+
+def own_host_links(s, name, lang):
+    """A page served at its own address (actum.senecai.eu, by the Actum platform, which fetches
+    it from /actum-landing here): its links to itself become "/" and "/ro", and links to the
+    rest of the SenecAI website become absolute."""
+    home = "/ro" if lang == "ro" else "/"
+    s = re.sub(r'href="(?:\.\./|ro/)?' + re.escape(name) + '"', lambda m: 'href="' + ("/" if m.group(0).startswith('href="../') else "/ro" if m.group(0).startswith('href="ro/') else home) + '"', s)
+    site = "https://www.senecai.eu/" + ("ro/" if lang == "ro" else "")
+    s = re.sub(r'href="(privacy-policy|legal-notice)\.html"', lambda m: f'href="{site}{m.group(1)}"', s)
     return s
 
 # Pages served at their own address (host rewrite in vercel.json); the old path redirects there.

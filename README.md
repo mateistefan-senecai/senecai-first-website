@@ -16,16 +16,22 @@ Plain static HTML. No build step, no framework; the only dependencies are `nodem
 - `regulations-covered.html` / `resources.html` — standalone pages (same nav/footer shell)
   for the two sections that intentionally sit off the main scroll. Linked from the top nav.
   The Regulations page has its own regulation-specific FAQ at the bottom.
-- `governance-hub.html` — landing page of Actum by SenecAI, served at https://actum.senecai.eu
-  (`middleware.js` serves it at `/` on that host, and the Romanian page at `/ro`; a vercel.json
-  rewrite cannot, because the static `index.html` wins over rewrites; `www.senecai.eu/governance-hub`
-  redirects there permanently (vercel.json); its canonical URL is set by
-  `OWN_HOST` in `tools/i18n/build_ro.py`), "Your AI Act compliance workspace" (the EU AI Act platform, called the Governance Hub until Dec 2026; a Next.js app at
-  https://senecai-governance-hub.vercel.app, repo `senecai-governance-hub`). Deliberately independent
+- `governance-hub.html` — landing page of Actum by SenecAI, shown at https://actum.senecai.eu.
+  That domain belongs to the Actum platform (Next.js app, repo `senecai-governance-hub`): for
+  signed-out visitors the app shows this page at `/` (and the Romanian one at `/ro`) by fetching it
+  from this site at `/actum-landing` and `/actum-landing/ro` (rewrites in vercel.json; the app also
+  passes `/assets/*` through to this site). So every path in the page is absolute: `/assets/...`,
+  `/login` and `/request-demo` (the app's own pages), `/` and `/ro` for itself, and
+  `https://www.senecai.eu/...` for the rest of the site (`own_host_links` in
+  `tools/i18n/build_ro.py`, which also sets the canonical URL through `OWN_HOST`).
+  `www.senecai.eu/governance-hub` redirects to actum.senecai.eu permanently (vercel.json).
+  `middleware.js` served the page on actum.senecai.eu while the domain was on this project; it
+  does nothing once the domain is on the platform. "Your AI Act compliance workspace" (the EU AI
+  Act platform, called the Governance Hub until Dec 2026). Deliberately independent
   of the consultancy site: its own header and footer (no site nav, band or dot wave), Space Grotesk
   and Inter (self-hosted in `assets/fonts/`, like Archivo) in the SenecAI colours, and the Hub's mark
-  (`assets/hub-mark.v1.png`). Unlisted: not in the site nav or sitemap, but indexable. The app's `/`
-  redirects signed-out visitors here; "Request a demo" and "Sign in" (header) link back to the app. Hero:
+  (`assets/hub-mark.v1.png`). Unlisted: not in the site nav or sitemap, but indexable. "Request a demo"
+  and "Sign in" (header) are the app's pages on the same address. Hero:
   concise copy left, the 30-second product spot framed right (`assets/actum-seven-steps.v2.mp4` and
   poster: real screens from the app's demo data, made with the spot renderer kept in the
   `senecai-governance-hub` repo under `marketing/spots/`), the bar above it names the step on screen (start times in `STARTS`
