@@ -32,11 +32,13 @@ Plain static HTML. No build step, no framework; the only dependencies are `nodem
   and Inter (self-hosted in `assets/fonts/`, like Archivo) in the SenecAI colours, and the Hub's mark
   (`assets/hub-mark.v1.png`). Unlisted: not in the site nav or sitemap, but indexable. "Request a demo"
   and "Sign in" (header) are the app's pages on the same address. Hero:
-  concise copy left, the 30-second product spot framed right (`assets/actum-seven-steps.v2.mp4` and
-  poster: real screens from the app's demo data, made with the spot renderer kept in the
-  `senecai-governance-hub` repo under `marketing/spots/`), the bar above it names the step on screen (start times in `STARTS`
-  in the page script, step names taken from the "How it works" titles; update them when the spot
-  changes, and rename the files v3, …, since `/assets/*` is cached as immutable). The header logo
+  concise copy left, the 28-second spot "Actum in motion" framed right, silent, one per language
+  (`assets/actum-in-motion-en.v1.mp4` on the English page, `-ro.v1.mp4` on the Romanian one, with
+  posters: the interface redrawn and animated, no screenshots; made with `motion.html` in the
+  `senecai-governance-hub` repo under `marketing/spots/`), the bar above it names the step on screen
+  (`CHAPTERS` in the page script: step, start, end; step names taken from the "How it works" titles;
+  update them when the spot changes, and rename the files v2, …, since `/assets/*` is cached as
+  immutable). The header logo
   carries the tagline "Your AI Act Compliance Workspace".
   Below, "How it works": step tabs on the left; the active step's title, line and screen on the
   right (`assets/hub-step-*.v2.jpg`, the app's demo data at 1440×900, 1.5×; each tab's `data-shot`

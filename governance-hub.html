@@ -228,12 +228,12 @@
       <div class="vstick">
         <div class="vf">
           <div class="vf-bar" aria-hidden="true"><i></i><i></i><i></i><span>Actum · sample client</span><b id="chap-now"></b></div>
-          <video id="hub-video" muted loop playsinline preload="metadata" poster="/assets/actum-seven-steps-poster.v2.jpg" aria-label="Actum in 30 seconds with a sample client: applicability check, AI inventory, risk classification, obligation mapping, evidence, gap assessment and compliance roadmap">
-            <source src="/assets/actum-seven-steps.v2.mp4" type="video/mp4">
+          <video id="hub-video" muted loop playsinline preload="metadata" poster="/assets/actum-in-motion-en-poster.v1.jpg" aria-label="Actum in 28 seconds with a sample client: the AI inventory, risk classification with its articles, the obligations and their dates, evidence and gaps, the compliance roadmap and a report signed off by a reviewer">
+            <source src="/assets/actum-in-motion-en.v1.mp4" type="video/mp4">
           </video>
           <button type="button" id="hub-video-toggle" class="vbtn" aria-pressed="false"><span data-s="pause">Pause</span><span data-s="play" hidden>Play</span></button>
         </div>
-        <p class="vnote">Real screens from Actum with a sample client.</p>
+        <p class="vnote">Actum’s interface, redrawn and animated, with a sample client.</p>
       </div>
     </div>
   </section>
@@ -387,13 +387,13 @@
     label();
 
     // The bar above the video names the step on screen, taken from the step titles further down
-    // the page (so the Romanian page shows Romanian names). Start times of steps 0–6 in the spot.
+    // the page (so the Romanian page shows Romanian names). [step, start, end] in the spot.
     var now = document.getElementById("chap-now");
-    var STARTS = [3, 5.2, 8, 11, 14, 17, 20], LAST_END = 23;
+    var CHAPTERS = [[1, 3.2, 6.6], [2, 6.6, 10.7], [3, 10.7, 14.3], [4, 14.3, 16.3], [5, 16.3, 17.9], [6, 17.9, 21.2]];
     var titles = [].slice.call(document.querySelectorAll("#flow .flow-cap h3")).map(function (h) { return h.textContent; });
     var tick = function () {
       var t = video.currentTime, label = "";
-      STARTS.forEach(function (s, i) { var e = i < STARTS.length - 1 ? STARTS[i + 1] : LAST_END; if (t >= s && t < e) label = titles[i] || ""; });
+      CHAPTERS.forEach(function (c) { if (t >= c[1] && t < c[2]) label = titles[c[0]] || ""; });
       now.textContent = label;
     };
     video.addEventListener("timeupdate", tick); tick();
