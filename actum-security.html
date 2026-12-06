@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security &amp; data — Actum by SenecAI</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/assets/fonts/space-grotesk-latin.v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.v1.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Actum's own page (the product was called the Governance Hub until Dec 2026): independent of the consultancy site's look (no shared nav,
+     band or footer), in the SenecAI colours. Space Grotesk and Inter (SIL OFL 1.1) are
+     self-hosted so no visitor data goes to Google Fonts. */
+  @font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap; src: url(/assets/fonts/space-grotesk-latin-ext.v1.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap; src: url(/assets/fonts/space-grotesk-latin.v1.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/assets/fonts/inter-latin-ext.v1.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/assets/fonts/inter-latin.v1.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+  :root { --night: #17160f; --ink: #201e1d; --gold: #d5aa4b; --gold-2: #c9a227; --gold-deep: #8a6a1f; --cream: #faf3e3; --cream-2: #f8f1de; --line: #ebe1c8; --text: #4a453e; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  [id] { scroll-margin-top: 84px; }
+  body { margin: 0; font: 400 16px/1.55 Inter, system-ui, sans-serif; color: var(--cream); background: var(--night); }
+  a { color: inherit; text-decoration: none; }
+  img, video { max-width: 100%; }
+  .focus:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  .pad { padding-left: clamp(20px, 4vw, 56px); padding-right: clamp(20px, 4vw, 56px); }
+  h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -.03em; }
+  em.g { font-style: normal; color: var(--gold); }
+
+  /* ---- Buttons ---- */
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 8px; font: 600 15px/1.2 Inter, sans-serif; white-space: nowrap; transition: background .18s ease, color .18s ease, border-color .18s ease; }
+  .btn-gold { background: var(--gold); color: var(--night); }
+  .btn-gold:hover { background: #e6c477; }
+  .btn-ghost { border: 1.5px solid rgba(250,243,227,.55); color: var(--cream); padding: 12.5px 20.5px; }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-dark { background: var(--ink); color: var(--cream); }
+  .btn-dark:hover { background: var(--gold); color: var(--night); }
+  .btn .arr { transition: transform .18s ease; }
+  .btn:hover .arr { transform: translateX(3px); }
+
+  /* ---- Header ---- */
+  .hd { position: sticky; top: 0; z-index: 20; background: rgba(23,22,15,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid rgba(250,243,227,.1); }
+  .hd-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding-top: 14px; padding-bottom: 14px; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 700 17px/1 "Space Grotesk", sans-serif; letter-spacing: -.01em; white-space: nowrap; }
+  .logo img { width: 30px; height: auto; display: block; }
+  .logo small { font: 500 12.5px/1 Inter, sans-serif; color: rgba(250,243,227,.55); }
+  .logo-hd { gap: 12px; font-size: 24px; }
+  .logo-hd img { width: 40px; }
+  .logo-hd .lg { display: flex; flex-direction: column; gap: 5px; }
+  .logo-hd .lg-n small { font-size: 14px; margin-left: 4px; }
+  .logo-hd .lg-s { font: 500 13px/1 Inter, sans-serif; letter-spacing: .01em; color: var(--gold); }
+  .hd nav { display: flex; gap: 22px; flex: 1; font-size: 14px; font-weight: 500; color: rgba(250,243,227,.75); }
+  .hd nav a:hover, .hd .signin:hover { color: var(--gold); }
+  .hd-r { display: flex; align-items: center; gap: 16px; margin-left: auto; font-size: 14px; font-weight: 600; }
+  .hd .btn { padding: 10px 16px; font-size: 14px; }
+  .lang { display: flex; border: 1px solid rgba(250,243,227,.35); font: 700 11.5px/1 Inter, sans-serif; letter-spacing: .06em; }
+  @media (max-width: 980px) { .hd nav { display: none; } }
+  @media (max-width: 560px) { .hd .signin { display: none; } .logo small { display: none; } .logo-hd { font-size: 20px; white-space: normal; } .logo-hd img { width: 32px; } .logo-hd .lg-s { font-size: 11px; line-height: 1.25; max-width: 230px; } .hd-r { gap: 10px; } .hd .btn { padding: 9px 12px; font-size: 13px; } }
+
+  /* ---- Hero: concise copy left, the 30-second spot framed right ---- */
+  .hero { position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(213,170,75,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(213,170,75,.07) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse 60% 70% at 72% 40%, #000 15%, transparent 75%); mask-image: radial-gradient(ellipse 60% 70% at 72% 40%, #000 15%, transparent 75%); }
+  .hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 88px); align-items: start; }
+  @media (min-width: 980px) { .hero-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .vstick { position: sticky; top: 92px; } }
+  .eyebrow { display: inline-flex; max-width: 100%; align-items: center; gap: 9px; border: 1px solid rgba(213,170,75,.4); border-radius: 999px; padding: 5px 13px 5px 5px; font-size: 13px; font-weight: 500; color: rgba(250,243,227,.8); }
+  .eyebrow b { flex: none; white-space: nowrap; background: var(--gold); color: var(--night); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
+  .hero h1 { margin: 20px 0 0; font-weight: 700; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.02; letter-spacing: -.035em; color: var(--cream); }
+  .hero .lead { margin: 18px 0 0; max-width: 42ch; font-size: clamp(16.5px, 1.35vw, 18.5px); color: rgba(250,243,227,.78); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .vf { position: relative; border: 1px solid rgba(213,170,75,.45); border-radius: 14px; overflow: hidden; background: var(--night); box-shadow: 0 0 0 6px rgba(213,170,75,.07), 0 30px 80px rgba(213,170,75,.14); }
+  .vf-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--ink); border-bottom: 1px solid rgba(250,243,227,.08); font-size: 12px; color: rgba(250,243,227,.55); }
+  .vf-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); opacity: .55; flex: none; }
+  .vf-bar span { margin-left: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vf-bar b { margin-left: auto; padding-left: 12px; font-weight: 600; color: var(--gold); white-space: nowrap; }
+  .vf video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #f3efe6; }
+  .vbtn { all: unset; box-sizing: border-box; position: absolute; right: 12px; bottom: 12px; padding: 8px 12px; border-radius: 6px; background: rgba(23,22,15,.86); color: var(--cream); font: 600 12px/1 Inter, sans-serif; cursor: pointer; transition: background .18s ease, color .18s ease; }
+  .vbtn:hover { background: var(--gold); color: var(--night); }
+  .vnote { margin: 12px 0 0; font-size: 13px; color: rgba(250,243,227,.5); }
+  @media (max-width: 979px) { .vstick { order: 2; } .hero-copy { order: 1; } }
+
+  /* ---- Bands ---- */
+  .band { padding-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(56px, 7vw, 104px); }
+  .light { background: var(--cream); color: var(--ink); }
+  .light-2 { background: var(--cream-2); color: var(--ink); }
+  .kicker { font: 600 12.5px/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .light .kicker, .light-2 .kicker { color: var(--gold-deep); }
+  .band h2 { margin: 14px 0 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.04; max-width: 22ch; }
+  .band .intro { margin: 16px 0 0; max-width: 62ch; font-size: 17px; color: rgba(250,243,227,.75); }
+  .light .intro, .light-2 .intro { color: var(--text); }
+
+  /* ---- How it works: step tabs left, the step's title, line and screen right ---- */
+  .flow { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; margin-top: 48px; align-items: start; }
+  .flow-tabs { display: flex; flex-direction: column; gap: 6px; }
+  .flow-tabs button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 18px; border-radius: 14px; border: 1px solid transparent; cursor: pointer; transition: background .2s, border-color .2s; }
+  .flow-tabs button:hover { background: rgba(201,162,39,.08); }
+  .flow-tabs button:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+  .flow-tabs .n { font: 700 17px/1 "Space Grotesk", sans-serif; color: var(--gold-deep); width: 24px; }
+  .flow-tabs .t { font: 600 22px/1.2 "Space Grotesk", sans-serif; letter-spacing: -.02em; color: #7a7366; }
+  .flow-tabs [aria-selected="true"] { background: #fffaee; border-color: rgba(201,162,39,.55); box-shadow: 0 14px 30px -20px rgba(23,22,15,.35); }
+  .flow-tabs [aria-selected="true"] .n { color: var(--gold-2); }
+  .flow-tabs [aria-selected="true"] .t { color: var(--ink); }
+  .flow-stage { display: flex; flex-direction: column; }
+  .flow-caps { margin-bottom: 16px; }
+  .flow-cap { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: baseline; }
+  .flow-cap p { grid-column: 1 / -1; }
+  .flow-cap[hidden] { display: none; }
+  .flow-cap .k { font: 600 13px/1 Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep); }
+  .flow-cap h3 { margin: 0; font-size: 30px; line-height: 1.1; color: var(--ink); }
+  .flow-cap p { margin: 4px 0 0; font-size: 19px; line-height: 1.5; color: var(--text); max-width: 56ch; }
+  .flow-frame { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(23,22,15,.08), 0 30px 70px -30px rgba(23,22,15,.45); }
+  .flow-bar { display: flex; align-items: center; gap: 7px; padding: 11px 16px; background: var(--ink); color: rgba(250,243,227,.7); font-size: 13px; }
+  .flow-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(213,170,75,.6); }
+  .flow-bar span { margin-left: 6px; }
+  .flow-frame img { display: block; width: 100%; height: auto; }
+  .flow-dots { display: flex; gap: 6px; margin-top: 16px; }
+  .flow-dots i { height: 4px; flex: 1; border-radius: 2px; background: #e3d6b4; transition: background .2s; }
+  .flow-dots i.on { background: var(--gold-2); }
+  @media (max-width: 979px) {
+    .flow { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .flow-tabs { flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 6px; scrollbar-width: none; }
+    .flow-tabs button { width: auto; flex: none; padding: 12px 14px; }
+    .flow-tabs .t { font-size: 17px; white-space: nowrap; }
+    .flow-cap h3 { font-size: 27px; }
+    .flow-cap p { font-size: 17px; }
+  }
+
+  /* ---- Who it's for ---- */
+  .seg { display: inline-flex; flex-wrap: wrap; margin-top: 30px; border: 1px solid rgba(250,243,227,.35); border-radius: 10px; padding: 4px; gap: 4px; }
+  .seg button { all: unset; box-sizing: border-box; padding: 11px 16px; border-radius: 7px; font: 600 14px/1.2 Inter, sans-serif; color: rgba(250,243,227,.8); cursor: pointer; transition: background .18s ease, color .18s ease; }
+  .seg button:hover { color: var(--gold); }
+  .seg button[aria-selected="true"] { background: var(--gold); color: var(--night); }
+  .aud { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); margin-top: 34px; }
+  .aud[hidden] { display: none; }
+  .aud h3 { margin: 0; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; color: var(--cream); }
+  .aud ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; }
+  .aud li { border-top: 2px solid var(--gold-2); padding-top: 12px; font-size: 16px; color: rgba(250,243,227,.85); }
+  @media (max-width: 860px) { .aud { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .aud ul { grid-template-columns: 1fr; } }
+
+  /* ---- Deliverables ---- */
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+  .split p.body { margin: 18px 0 0; font-size: 16px; line-height: 1.65; color: var(--text); }
+  .deliv { list-style: none; margin: 0; padding: 0 22px; border: 1px solid #e3d8bd; border-radius: 12px; background: #fffcf3; }
+  .deliv li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 18px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .deliv li:first-child { border-top: 0; }
+  .deliv b { grid-row: span 2; font: 600 16px/1.3 "Space Grotesk", sans-serif; color: var(--ink); }
+  .deliv span { font-size: 15px; line-height: 1.5; color: var(--text); }
+  .deliv small { font-size: 12.5px; font-weight: 600; color: var(--gold-deep); }
+  @media (max-width: 560px) { .deliv li { grid-template-columns: 1fr; } .deliv b { grid-row: auto; } }
+
+  /* ---- Principles ---- */
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: 44px; }
+  .three > div { border-top: 2px solid var(--gold); padding-top: 18px; }
+  .three h3 { margin: 0 0 10px; font-size: 26px; line-height: 1; color: var(--gold); }
+  .three p { margin: 0; font-size: 16px; color: rgba(250,243,227,.78); }
+  @media (max-width: 860px) { .three { grid-template-columns: 1fr; } }
+
+  /* ---- Help + closing ---- */
+  .help { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(24px, 3vw, 36px); border: 1px solid #e3d8bd; border-radius: 14px; background: #fffcf3; }
+  .help p { margin: 12px 0 0; max-width: 66ch; font-size: 16px; color: var(--ink); }
+  .closing { margin-top: clamp(56px, 7vw, 96px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+  .closing h2 { margin: 0; max-width: none; font-size: clamp(34px, 4.6vw, 60px); }
+  .closing p { margin: 0; max-width: 52ch; font-size: 17px; color: var(--text); }
+
+  /* ---- Footer ---- */
+  .ft { border-top: 1px solid rgba(250,243,227,.1); }
+  .ft-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding-top: 28px; padding-bottom: 28px; }
+  .ft nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; font-weight: 500; color: rgba(250,243,227,.7); }
+  .ft nav a:hover { color: var(--gold); }
+  .ft > small { display: block; padding-bottom: 24px; font-size: 12.5px; color: rgba(250,243,227,.45); }
+</style>
+<style>
+  .sec-hero { padding: clamp(56px, 7vw, 96px) 0 clamp(40px, 5vw, 64px); }
+  .sec-hero h1 { margin: 16px 0 0; font-weight: 700; font-size: clamp(36px, 4.2vw, 58px); line-height: 1.04; color: var(--cream); }
+  .sec-hero p { margin: 18px 0 0; max-width: 64ch; font-size: 18px; color: rgba(250,243,227,.78); }
+  .draft { margin-top: 26px; display: inline-block; padding: 10px 14px; border: 1px dashed var(--gold); border-radius: 10px; color: var(--gold); font-size: 14px; }
+  .light { background: var(--cream); color: var(--text); }
+  .light h2, .light h3 { color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #fffcf3; border: 1px solid #e3d8bd; border-radius: 14px; padding: 24px 26px; }
+  .card h3 { margin: 0; font-size: 21px; line-height: 1.25; }
+  .card ul { margin: 12px 0 0; padding-left: 18px; font-size: 15.5px; line-height: 1.6; }
+  .card li + li { margin-top: 6px; }
+  table.sp { width: 100%; margin-top: 28px; border-collapse: collapse; background: #fffcf3; border: 1px solid #e3d8bd; border-radius: 14px; overflow: hidden; font-size: 15.5px; }
+  table.sp th, table.sp td { text-align: left; padding: 14px 18px; border-top: 1px solid var(--line); vertical-align: top; }
+  table.sp th { border-top: 0; font: 600 12.5px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-deep); background: var(--cream-2); }
+  @media (max-width: 600px) { table.sp { font-size: 14px; } table.sp th, table.sp td { padding: 12px 10px; } table.sp td { overflow-wrap: anywhere; } }
+  .tbc { background: rgba(213,170,75,.28); border-radius: 4px; padding: 0 4px; }
+  .note { margin-top: 18px; font-size: 14px; color: #7a7366; }
+</style>
+</head>
+<body>
+
+  <!-- DRAFT: Actum's security and data page, for review. Not linked, noindex. -->
+  <header class="hd">
+    <div class="hd-in wrap pad">
+      <a href="/" class="logo logo-hd focus"><img src="/assets/hub-mark.v1.png" alt="" width="30" height="31"><span class="lg"><span class="lg-n">Actum <small>by SenecAI</small></span><span class="lg-s">Your AI Act Compliance Workspace</span></span></a>
+      <nav aria-label="Main">
+        <a class="focus" href="/#workflow">How it works</a>
+        <a class="focus" href="/#who">Who it's for</a>
+        <a class="focus" href="/#deliverables">Deliverables</a>
+        <a class="focus" href="/#principles">Principles</a>
+      </nav>
+      <div class="hd-r">
+                <a class="signin focus" href="/login">Sign in</a>
+        <a class="btn btn-gold focus" href="/request-demo">Request a demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <section class="sec-hero">
+    <div class="wrap pad">
+      <div class="kicker">Security &amp; data</div>
+      <h1>Where your data lives,<br>and who can see it</h1>
+      <p>Actum holds information about a company's AI systems, its obligations and the evidence behind them. This page sets out where that data is stored, how each firm's data is kept apart, and what is recorded.</p>
+      <div class="draft">Draft for review, not published. Highlighted passages need confirming.</div>
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="wrap pad">
+      <div class="kicker">How it is protected</div>
+      <h2>Separation is enforced by the database, not by the interface</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Each firm is its own tenant</h3>
+          <ul>
+            <li>Every law firm, consultancy and company is a separate organisation in Actum.</li>
+            <li>Separation is enforced by PostgreSQL row-level security. Every request runs under a restricted database role that cannot bypass it.</li>
+            <li>Automated tests try to read, change and insert data across organisations at the database level, and must fail.</li>
+            <li>SenecAI's own accounts cannot see a law firm's workspace or its clients. <span class="tbc">Access to the database itself is limited to [named people], for maintenance only.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Everything is on record</h3>
+          <ul>
+            <li>Every action is written to an audit log: who did what, and when.</li>
+            <li>The audit log is append-only. A database trigger refuses changes and deletions.</li>
+            <li>A report is approved only by a named reviewer, and the database refuses an approval without one.</li>
+            <li>Each approved or released report is kept as an unchangeable PDF. When the record changes, a new version is made and the earlier ones stay available.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Accounts and access</h3>
+          <ul>
+            <li>Access is by invitation only, with three roles: administrator, reviewer and company user.</li>
+            <li>Passwords are stored as bcrypt hashes, never in plain text.</li>
+            <li>Invitation and password-reset links work once and expire. Only a hash of each link is stored.</li>
+            <li><span class="tbc">Two-step sign-in (a code by email) is being added, and will be required for reviewers and administrators.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>The law is data, not AI</h3>
+          <ul>
+            <li>Classifications, obligations and dates come from a versioned legal content library, stored separately from client data.</li>
+            <li>The same answers and the same content version always give the same result, and every result cites its article.</li>
+            <li>No AI model decides a classification or an obligation.</li>
+            <li><span class="tbc">No client data is sent to an AI provider today. If AI drafting is added, it will run in the EU, with no training on client data, and will be listed below.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band light-2 light">
+    <div class="wrap pad">
+      <div class="kicker">Where data is stored</div>
+      <h2>Sub-processors</h2>
+      <p class="intro">The services that store or process client data on SenecAI's behalf.</p>
+      <table class="sp">
+        <thead><tr><th>Provider</th><th>Purpose</th><th>Location</th></tr></thead>
+        <tbody>
+          <tr><td>Vercel Inc.</td><td>Hosting of the application</td><td><span class="tbc">[region of the application functions, e.g. Frankfurt]</span></td></tr>
+          <tr><td>Neon (Databricks)</td><td>Database, including uploaded evidence files</td><td><span class="tbc">EU, [region, e.g. Frankfurt]</span></td></tr>
+          <tr><td>Resend</td><td>Transactional email (invitations, password resets, notifications)</td><td>EU (Ireland)</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Data is encrypted in transit (TLS) and at rest by the providers. <span class="tbc">Backups: [Neon's point-in-time restore window].</span></p>
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="wrap pad">
+      <div class="kicker">Contracts and GDPR</div>
+      <h2>Your data, under your agreement</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Roles under the GDPR</h3>
+          <ul>
+            <li>For the data a firm or company enters, SenecAI Compliance S.R.L. acts as processor, on that organisation's instructions.</li>
+            <li><span class="tbc">A data processing agreement (Art. 28 GDPR), with this list of sub-processors, is available on request.</span></li>
+            <li><span class="tbc">Retention: data is deleted [within N days] after the end of the subscription, or earlier on request.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Before production use</h3>
+          <ul>
+            <li>The pilot runs under a short test agreement. Each pilot client chooses whether to use real or fictitious data.</li>
+            <li>Planned before real client data: two-step sign-in, signing out all sessions after a password reset, evidence files in EU object storage with a virus scan, and retention set per client.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Questions about security: <a href="mailto:hello@senecai.eu" class="focus" style="color: var(--gold-deep); font-weight: 600;">hello@senecai.eu</a></p>
+    </div>
+  </section>
+  </main>
+
+  <footer class="ft">
+    <div class="ft-in wrap pad">
+      <a href="/" class="logo focus"><img src="/assets/hub-mark.v1.png" alt="" width="30" height="31">Actum <small>by SenecAI</small></a>
+      <nav aria-label="Footer">
+        <a class="focus" href="/login">Sign in</a>
+        <a class="focus" href="/request-demo">Request a demo</a>
+        <a class="focus" href="mailto:hello@senecai.eu">hello@senecai.eu</a>
+        <a class="focus" href="https://www.senecai.eu/privacy-policy">Privacy Policy</a>
+        <a class="focus" href="https://www.senecai.eu/legal-notice">Legal Notice</a>
+      </nav>
+    </div>
+    <small class="wrap pad">Actum by SenecAI · Your AI Act Compliance Workspace · SenecAI Compliance S.R.L. · CUI 55377157</small>
+  </footer>
+
+</body>
+</html>
