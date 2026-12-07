@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Preliminary assessment: AI Act and CRA — SenecAI</title>
-<meta name="description" content="Preliminary assessment questionnaire for the EU AI Act and the Cyber Resilience Act.">
+<title>Evaluare preliminară AI Act și CRA — SenecAI</title>
+<meta name="description" content="Chestionar pentru evaluarea preliminară AI Act și Cyber Resilience Act.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/archivo-latin.v1.woff2" as="font" type="font/woff2" crossorigin>
@@ -158,181 +158,191 @@
   })();
 </script>
 <style>
-  .x-item { border-bottom: 1px solid rgba(250,243,227,.16); }
-  .x-item:first-child { border-top: 1px solid rgba(250,243,227,.16); }
-  .x-q { padding: 20px 0; font: 800 clamp(17px, 1.6vw, 21px)/1.3 Archivo, sans-serif; color: #faf3e3; }
-  .x-a { padding: 0 0 22px; max-width: 76ch; font: 400 15.5px/1.6 Archivo, sans-serif; color: rgba(250,243,227,.8); }
-  .x-a strong { color: #faf3e3; }
+  /* White theme for this page only. */
+  body { background: #ffffff; color: #17160f; }
+  .w-page { background: #ffffff; color: #17160f; }
+  .w-nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 20px; padding: 14px clamp(20px, 4vw, 56px); border-bottom: 1px solid #ebe5d6; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); }
+  .w-cta { margin-left: auto; display: flex; align-items: center; padding: 12px 18px; background: #d5aa4b; color: #17160f; font: 800 12.5px/1 Archivo, sans-serif; letter-spacing: .07em; text-transform: uppercase; transition: background .18s ease; }
+  .w-cta:hover { background: #e6c477; color: #17160f; }
+  .w-wrap { max-width: 880px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .w-hero { padding-block: clamp(44px, 6vw, 80px) clamp(28px, 3.5vw, 40px); }
+  .w-eyebrow { font: 700 12px/1 Archivo, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #a37c17; }
+  .w-hero h1 { margin: 16px 0 14px; max-width: 22ch; font: 900 clamp(30px, 4vw, 46px)/1.04 Archivo, sans-serif; letter-spacing: -.03em; text-transform: uppercase; text-wrap: balance; color: #17160f; }
+  .w-hero p { margin: 0; max-width: 60ch; font: 400 17px/1.55 Archivo, sans-serif; color: #5b564c; }
+  .x-item { border-bottom: 1px solid #ebe5d6; }
+  .x-item:first-child { border-top: 1px solid #ebe5d6; }
+  .x-q { padding: 20px 0; font: 800 clamp(17px, 1.6vw, 20px)/1.3 Archivo, sans-serif; color: #17160f; }
+  .faq-q::after { color: #a37c17; }
+  .faq-q:hover { color: #a37c17 !important; }
+  .x-a { padding: 0 0 22px; max-width: 76ch; font: 400 15.5px/1.6 Archivo, sans-serif; color: #4a453e; }
+  .x-a strong { color: #17160f; }
   .x-a li { margin-bottom: 6px; }
-  .x-in { box-sizing: border-box; width: 100%; padding: 12px 14px; background: rgba(250,243,227,.05); border: 1px solid rgba(250,243,227,.25); color: #faf3e3; font: 400 15px/1.45 Archivo, sans-serif; border-radius: 0; }
-  .x-in::placeholder { color: rgba(250,243,227,.35); }
-  .x-in:focus { outline: 2px solid #d5aa4b; outline-offset: 0; border-color: #d5aa4b; }
+  .w-form { padding-block: clamp(20px, 3vw, 36px) clamp(56px, 6vw, 88px); }
+  .w-form .q-group { color: #a37c17; border-bottom-color: #e4ddcb; }
+  .w-form .q { border-bottom-color: #f0ebdf; }
+  .w-form .q-text { color: #17160f; }
+  .w-form .q-n { color: #a37c17; }
+  .w-form .q-req { color: #a37c17; }
+  .w-form .q-sub { color: #6b665c; }
+  .w-form .q-help { color: #6b665c; }
+  .w-form .q-error { color: #17160f; background: #fdf0ec; }
+  .x-in { box-sizing: border-box; width: 100%; padding: 12px 14px; background: #fbf9f4; border: 1px solid #ddd5c3; color: #17160f; font: 400 15px/1.45 Archivo, sans-serif; border-radius: 0; }
+  .x-in::placeholder { color: #a8a194; }
+  .x-in:focus { outline: 2px solid #d5aa4b; outline-offset: 0; border-color: #d5aa4b; background: #fff; }
   textarea.x-in { resize: vertical; }
   .x-other { margin-top: 10px; }
   .x-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
-  .x-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font: 600 12.5px/1.4 Archivo, sans-serif; color: rgba(250,243,227,.6); }
-  .x-opt { display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px; border: 1px solid rgba(250,243,227,.2); cursor: pointer; font: 500 15px/1.4 Archivo, sans-serif; color: rgba(250,243,227,.88); transition: border-color .15s ease, background .15s ease; }
-  .x-opt:hover { border-color: rgba(213,170,75,.7); }
-  .x-opt input { margin: 3px 0 0; accent-color: #d5aa4b; flex: none; }
-  .x-opt:has(input:checked) { border-color: #d5aa4b; background: rgba(213,170,75,.1); color: #faf3e3; }
+  .x-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font: 600 12.5px/1.4 Archivo, sans-serif; color: #6b665c; }
+  .x-opt { display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px; border: 1px solid #e4ddcb; background: #fff; cursor: pointer; font: 500 15px/1.4 Archivo, sans-serif; color: #2b2822; transition: border-color .15s ease, background .15s ease; }
+  .x-opt:hover { border-color: #d5aa4b; }
+  .x-opt input { margin: 3px 0 0; accent-color: #b8892b; flex: none; }
+  .x-opt:has(input:checked) { border-color: #d5aa4b; background: #fbf4e2; color: #17160f; }
   .x-opt:has(input:focus-visible) { outline: 2px solid #d5aa4b; outline-offset: 2px; }
-  .q-group:first-of-type { margin-top: 8px; }
+  .w-done { padding: 20px 24px; border-left: 4px solid #d5aa4b; background: #fbf4e2; font: 400 15px/1.55 Archivo, sans-serif; color: #4a453e; }
+  .w-done strong { display: block; margin-bottom: 4px; font-size: 17px; color: #17160f; }
+  .w-foot { border-top: 1px solid #ebe5d6; padding-block: 18px; font: 600 11px/1.5 Archivo, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #8a847a; }
+  .w-foot .w-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
 </style>
-<script src="/assets/dot-wave.v1.js" defer></script>
 </head>
 <body>
-<div style="background: #17160f;">
+<div class="w-page">
 
-  <!-- ================= NAV ================= -->
-  <div id="top" style="position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 16px clamp(20px, 4vw, 56px); border-bottom: 1px solid rgba(250,243,227,.16); background: #17160f;">
-    <a href="/" style="display: flex; align-items: center; gap: 10px;">
-      <img src="/assets/senecai-compliance-logo-light.png" alt="SenecAI Compliance" style="display: block; height: 50px; width: auto;">
-    </a>
-    <div style="display: flex; align-items: center; gap: 16px; margin-left: auto;">
-      <a href="https://calendly.com/senecai-consulting/30min" target="_blank" rel="noopener" class="ink-nav-cta ink-focus" style="display: flex; align-items: center; padding: 12px 18px; background: #d5aa4b; color: #17160f; font: 800 12.5px/1 Archivo, sans-serif; letter-spacing: .07em; text-transform: uppercase;">
-        <span>Book a call</span>
-      </a>
-    </div>
+  <div class="w-nav">
+    <a href="/" style="display: flex;"><img src="/assets/senecai-logo-v2.png" alt="SenecAI Compliance" style="display: block; height: 44px; width: auto;"></a>
+    <a class="w-cta ink-focus" href="https://calendly.com/senecai-consulting/30min" target="_blank" rel="noopener">Programează un call</a>
   </div>
 
-  <!-- ================= INTRO ================= -->
-  <div class="bg-gold" data-screen-label="Preliminary assessment" style="padding-bottom: clamp(28px, 3.4vw, 40px);">
-    <div style="display: flex; flex-direction: column; gap: 16px; padding: clamp(40px, 5vw, 72px) clamp(20px, 4vw, 64px) 0;">
-      <div style="font: 700 12px/1 Archivo, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #8a6a1f;">Solmag · Discovery</div>
-      <h1 style="margin: 0; max-width: 26ch; font: 900 clamp(32px, 3.8vw, 48px)/1.02 Archivo, sans-serif; letter-spacing: -.03em; text-transform: uppercase; text-wrap: balance;">Preliminary assessment for AI Act and CRA</h1>
-      <p style="margin: 0; max-width: 62ch; font: 400 17px/1.55 Archivo, sans-serif; color: #4a453e;">15 short questions, about 15 minutes. Your answers let us tell you which obligations apply to Solmag's forecasting model and Gateway, and what the next steps would be. Short answers are fine; "not sure" is a valid answer too.</p>
-    </div>
-  </div>
+  <header class="w-wrap w-hero">
+    <div class="w-eyebrow">Solmag · Discovery</div>
+    <h1>Evaluare preliminară AI Act și CRA</h1>
+    <p>15 întrebări, cam 15 minute. Pe baza lor vă spunem ce obligații are Solmag și care sunt pașii următori.</p>
+  </header>
 
-  <!-- ================= EXPLAINERS ================= -->
-  <section class="bg-black" data-screen-label="Explainers" style="padding: clamp(36px, 4vw, 56px) clamp(20px, 4vw, 64px) 0;">
-    <div class="q-wrap">
-      <details class="faq-item x-item">
-        <summary class="faq-q x-q">What is the EU AI Act and how could it apply to us?</summary>
-        <div class="x-a">
-          <p>The AI Act (Regulation (EU) 2024/1689) is the EU's law on artificial intelligence. It does not regulate AI in general: the obligations depend on <strong>what the system is used for</strong> and on <strong>your role</strong> (the company that develops and offers the system, or the one that uses it).</p>
-          <p><strong>For Solmag</strong>, the forecasting model is an AI system. The key question is its risk level:</p>
-          <ul>
-            <li><strong>High-risk</strong> if it works as a <em>safety component</em> in the management and operation of electricity supply, for example when a grid operator relies on it to keep the grid stable, or when its output directly controls equipment. High-risk systems need a risk-management system, technical documentation, logging, human oversight, a conformity assessment, CE marking and EU registration.</li>
-            <li><strong>Not high-risk</strong> if it supports commercial decisions such as trading or balancing, or only informs people who decide. Then the obligations are much lighter, but the reasoning behind that classification has to be documented.</li>
-          </ul>
-          <p>Some obligations already apply, such as AI literacy for the team (since February 2025). The high-risk obligations come later, so now is the right moment to classify the system and document the decision.</p>
-          <p>Questions 3 to 7 below are what we need to make that call.</p>
-        </div>
-      </details>
-      <details class="faq-item x-item">
-        <summary class="faq-q x-q">What is the Cyber Resilience Act (CRA) and how could it apply to us?</summary>
-        <div class="x-a">
-          <p>The Cyber Resilience Act (Regulation (EU) 2024/2847) sets cybersecurity rules for <strong>products with digital elements</strong> sold or supplied in the EU: hardware and software that connect to a device or a network.</p>
-          <p><strong>For Solmag</strong>, the Gateway (hardware and firmware) is very likely such a product, together with the cloud platform if the Gateway cannot do its job without it. The company that places it on the market under its own name, the <em>manufacturer</em>, has to:</p>
-          <ul>
-            <li>design and build it to the CRA's security requirements and assess its cyber risks;</li>
-            <li>handle vulnerabilities, keep a software bill of materials (SBOM) and provide free security updates for the support period, as a rule at least five years;</li>
-            <li>prepare technical documentation, sign an EU declaration of conformity and affix the CE marking;</li>
-            <li>report actively exploited vulnerabilities and severe incidents to the authorities within 24 hours.</li>
-          </ul>
-          <p><strong>Timeline:</strong> the reporting obligation has applied since <strong>11 September 2026</strong>, also for units already installed. All other requirements apply from <strong>11 December 2027</strong>.</p>
-          <p>If the Gateway uses Wi-Fi, LTE or Bluetooth, the cybersecurity requirements of the Radio Equipment Directive have also applied since August 2025.</p>
-          <p>Questions 8 to 13 below tell us whether these rules apply, in which product category, and what the conformity route would be.</p>
-        </div>
-      </details>
-    </div>
+  <section class="w-wrap">
+    <details class="faq-item x-item">
+      <summary class="faq-q x-q">Ce este AI Act și cum s-ar putea aplica la noi?</summary>
+      <div class="x-a">
+        <p>AI Act (Regulamentul (UE) 2024/1689) este legea UE privind inteligența artificială. Nu reglementează AI-ul în general: obligațiile depind de <strong>scopul pentru care e folosit sistemul</strong> și de <strong>rolul firmei</strong> (cine dezvoltă și oferă sistemul sau cine îl folosește).</p>
+        <p><strong>Pentru Solmag</strong>, modelul de prognoză este un sistem de AI. Întrebarea-cheie este nivelul lui de risc:</p>
+        <ul>
+          <li><strong>Risc ridicat</strong>, dacă funcționează ca <em>componentă de siguranță</em> în gestionarea și operarea furnizării de energie electrică, de exemplu dacă un operator de rețea se bazează pe el pentru stabilitatea rețelei sau dacă rezultatul lui comandă direct echipamente. Sistemele cu risc ridicat au nevoie de management al riscului, documentație tehnică, jurnalizare, supraveghere umană, evaluare a conformității, marcaj CE și înregistrare în baza de date a UE.</li>
+          <li><strong>Fără risc ridicat</strong>, dacă sprijină decizii comerciale, cum ar fi tranzacționarea sau echilibrarea, ori doar informează oamenii care decid. Atunci obligațiile sunt mult mai ușoare, dar motivarea acestei încadrări trebuie documentată.</li>
+        </ul>
+        <p>Unele obligații se aplică deja, cum ar fi alfabetizarea în domeniul AI pentru echipă (din februarie 2025). Obligațiile pentru risc ridicat vin mai târziu, deci acum e momentul potrivit pentru încadrarea sistemului și documentarea deciziei.</p>
+        <p>Întrebările 3–7 de mai jos ne dau informațiile necesare pentru această încadrare.</p>
+      </div>
+    </details>
+    <details class="faq-item x-item">
+      <summary class="faq-q x-q">Ce este Cyber Resilience Act (CRA) și cum s-ar putea aplica la noi?</summary>
+      <div class="x-a">
+        <p>Cyber Resilience Act (Regulamentul (UE) 2024/2847) stabilește reguli de securitate cibernetică pentru <strong>produsele cu elemente digitale</strong> vândute sau furnizate în UE: hardware și software care se conectează la un dispozitiv sau la o rețea.</p>
+        <p><strong>Pentru Solmag</strong>, Gateway-ul (hardware și firmware) este foarte probabil un astfel de produs, împreună cu platforma cloud, dacă Gateway-ul nu își poate face treaba fără ea. Firma care îl pune pe piață sub numele propriu (<em>producătorul</em>) trebuie:</p>
+        <ul>
+          <li>să îl proiecteze și să îl construiască după cerințele de securitate din CRA și să îi evalueze riscurile cibernetice;</li>
+          <li>să gestioneze vulnerabilitățile, să țină o listă a componentelor software (SBOM) și să ofere actualizări de securitate gratuite pe perioada de suport, de regulă cel puțin cinci ani;</li>
+          <li>să întocmească documentația tehnică, să semneze declarația UE de conformitate și să aplice marcajul CE;</li>
+          <li>să raporteze autorităților, în 24 de ore, vulnerabilitățile exploatate activ și incidentele grave.</li>
+        </ul>
+        <p><strong>Calendar:</strong> obligația de raportare se aplică din <strong>11 septembrie 2026</strong>, inclusiv pentru unitățile deja instalate. Celelalte cerințe se aplică din <strong>11 decembrie 2027</strong>.</p>
+        <p>Dacă Gateway-ul folosește Wi-Fi, LTE sau Bluetooth, din august 2025 se aplică și cerințele de securitate cibernetică ale Directivei privind echipamentele radio (RED).</p>
+        <p>Întrebările 8–13 de mai jos ne arată dacă aceste reguli se aplică, în ce categorie intră produsul și ce procedură de conformitate ar trebui urmată.</p>
+      </div>
+    </details>
   </section>
 
-  <!-- ================= QUESTIONNAIRE ================= -->
-  <section id="questionnaire" class="bg-black" data-screen-label="Questionnaire" style="padding: clamp(28px, 3vw, 44px) clamp(20px, 4vw, 64px) clamp(56px, 6vw, 88px);">
-    <form class="q-wrap" id="aicra" novalidate>
-      <noscript><p class="q-intro">This questionnaire needs JavaScript enabled. You can also email us at hello@senecai.eu.</p></noscript>
+  <section id="questionnaire" class="w-wrap w-form">
+    <form id="aicra" novalidate>
+      <noscript><p>Chestionarul are nevoie de JavaScript. Ne puteți scrie și la hello@senecai.eu.</p></noscript>
 
-      <div class="q-group">A. About Solmag</div>
+      <div class="q-group">A. Despre Solmag</div>
 
-      <div class="q" data-n="1" data-s="A. About Solmag">
-        <div class="q-text"><span class="q-n">01</span>Team size and approximate turnover in 2025</div>
+      <div class="q" data-n="1" data-s="A. Despre Solmag">
+        <div class="q-text"><span class="q-n">01</span>Mărimea echipei și cifra de afaceri aproximativă în 2025</div>
         <div class="x-row">
-          <label class="x-field"><span>Number of people</span><input class="x-in" name="q1_team" inputmode="numeric" placeholder="e.g. 7"></label>
-          <label class="x-field"><span>Turnover 2025 (EUR)</span><input class="x-in" name="q1_turnover" placeholder="e.g. under 2 million"></label>
+          <label class="x-field"><span>Număr de persoane</span><input class="x-in" name="q1_team" inputmode="numeric" placeholder="ex. 7"></label>
+          <label class="x-field"><span>Cifra de afaceri 2025 (EUR)</span><input class="x-in" name="q1_turnover" placeholder="ex. sub 2 milioane"></label>
         </div>
-        <div class="q-sub">Does an investor or another company hold 25% or more of Solmag?</div>
+        <div class="q-sub">Deține un investitor sau o altă firmă 25% sau mai mult din Solmag?</div>
         <div class="q-opts q-inline">
-          <label class="x-opt"><input type="radio" name="q1_group" value="Yes"><span>Yes</span></label>
-          <label class="x-opt"><input type="radio" name="q1_group" value="No"><span>No</span></label>
-          <label class="x-opt"><input type="radio" name="q1_group" value="Not sure"><span>Not sure</span></label>
+          <label class="x-opt"><input type="radio" name="q1_group" value="Da"><span>Da</span></label>
+          <label class="x-opt"><input type="radio" name="q1_group" value="Nu"><span>Nu</span></label>
+          <label class="x-opt"><input type="radio" name="q1_group" value="Nu știu"><span>Nu știu</span></label>
         </div>
       </div>
 
-      <div class="q" data-n="2" data-s="A. About Solmag">
-        <div class="q-text"><span class="q-n">02</span>In which countries do you have clients or installed Gateways, now and in the next 12 months?</div>
-        <input class="x-in" name="q2" placeholder="e.g. Romania; Bulgaria and Greece in 2027">
+      <div class="q" data-n="2" data-s="A. Despre Solmag">
+        <div class="q-text"><span class="q-n">02</span>În ce țări aveți clienți sau Gateway-uri instalate, acum și în următoarele 12 luni?</div>
+        <input class="x-in" name="q2" placeholder="ex. România; Bulgaria și Grecia în 2027">
       </div>
 
-      <div class="q-group">B. The AI model</div>
+      <div class="q-group">B. Modelul AI</div>
 
-      <div class="q" data-n="3" data-s="B. The AI model">
-        <div class="q-text"><span class="q-n">03</span>What does the AI model do?</div>
+      <div class="q" data-n="3" data-s="B. Modelul AI">
+        <div class="q-text"><span class="q-n">03</span>Ce face modelul AI?</div>
         <div class="q-opts">
-          <label class="x-opt"><input type="checkbox" name="q3" value="Forecasts solar production"><span>Forecasts solar production</span></label>
-          <label class="x-opt"><input type="checkbox" name="q3" value="Forecasts consumption"><span>Forecasts consumption</span></label>
-          <label class="x-opt"><input type="checkbox" name="q3" value="Optimises trading or balancing"><span>Optimises trading or balancing</span></label>
-          <label class="x-opt"><input type="checkbox" name="q3" value="Detects anomalies or faults"><span>Detects anomalies or faults</span></label>
+          <label class="x-opt"><input type="checkbox" name="q3" value="Prognozează producția solară"><span>Prognozează producția solară</span></label>
+          <label class="x-opt"><input type="checkbox" name="q3" value="Prognozează consumul"><span>Prognozează consumul</span></label>
+          <label class="x-opt"><input type="checkbox" name="q3" value="Optimizează tranzacționarea sau echilibrarea"><span>Optimizează tranzacționarea sau echilibrarea</span></label>
+          <label class="x-opt"><input type="checkbox" name="q3" value="Detectează anomalii sau defecte"><span>Detectează anomalii sau defecte</span></label>
         </div>
-        <input class="x-in x-other" name="q3_other" placeholder="Something else? Describe it here">
+        <input class="x-in x-other" name="q3_other" placeholder="Altceva? Descrieți aici">
       </div>
 
-      <div class="q" data-n="4" data-s="B. The AI model">
-        <div class="q-text"><span class="q-n">04</span>Who uses the model's results, and for what?</div>
+      <div class="q" data-n="4" data-s="B. Modelul AI">
+        <div class="q-text"><span class="q-n">04</span>Cine folosește rezultatele modelului și pentru ce?</div>
         <div class="q-opts">
-          <label class="x-opt"><input type="checkbox" name="q4" value="Suppliers or traders, for trading and balancing"><span>Suppliers or traders, for trading and balancing</span></label>
-          <label class="x-opt"><input type="checkbox" name="q4" value="Grid operators (DSOs), in operating the grid (SCADA, EMS, dispatch)"><span>Grid operators (DSOs), in operating the grid (SCADA, EMS, dispatch)</span></label>
-          <label class="x-opt"><input type="checkbox" name="q4" value="Industrial or commercial clients"><span>Industrial or commercial clients</span></label>
-          <label class="x-opt"><input type="checkbox" name="q4" value="Only Solmag, internally"><span>Only Solmag, internally</span></label>
+          <label class="x-opt"><input type="checkbox" name="q4" value="Furnizori sau traderi, pentru tranzacționare și echilibrare"><span>Furnizori sau traderi, pentru tranzacționare și echilibrare</span></label>
+          <label class="x-opt"><input type="checkbox" name="q4" value="Operatori de distribuție (DSO), în operarea rețelei (SCADA, EMS, dispecerat)"><span>Operatori de distribuție (DSO), în operarea rețelei (SCADA, EMS, dispecerat)</span></label>
+          <label class="x-opt"><input type="checkbox" name="q4" value="Clienți industriali sau comerciali"><span>Clienți industriali sau comerciali</span></label>
+          <label class="x-opt"><input type="checkbox" name="q4" value="Doar Solmag, intern"><span>Doar Solmag, intern</span></label>
         </div>
-        <input class="x-in x-other" name="q4_other" placeholder="Anything to add?">
+        <input class="x-in x-other" name="q4_other" placeholder="Ceva de adăugat?">
       </div>
 
-      <div class="q" data-n="5" data-s="B. The AI model">
-        <div class="q-text"><span class="q-n">05</span>What happens with the model's output?</div>
+      <div class="q" data-n="5" data-s="B. Modelul AI">
+        <div class="q-text"><span class="q-n">05</span>Ce se întâmplă cu rezultatul modelului?</div>
         <div class="q-opts">
-          <label class="x-opt"><input type="radio" name="q5" value="It informs a person, who decides"><span>It informs a person, who decides</span></label>
-          <label class="x-opt"><input type="radio" name="q5" value="It feeds automatically into the client's systems"><span>It feeds automatically into the client's systems</span></label>
-          <label class="x-opt"><input type="radio" name="q5" value="It directly triggers commands (inverters, batteries, grid)"><span>It directly triggers commands (inverters, batteries, grid)</span></label>
-          <label class="x-opt"><input type="radio" name="q5" value="It depends on the client"><span>It depends on the client</span></label>
+          <label class="x-opt"><input type="radio" name="q5" value="Informează un om, care decide"><span>Informează un om, care decide</span></label>
+          <label class="x-opt"><input type="radio" name="q5" value="Intră automat în sistemele clientului"><span>Intră automat în sistemele clientului</span></label>
+          <label class="x-opt"><input type="radio" name="q5" value="Declanșează direct comenzi (invertoare, baterii, rețea)"><span>Declanșează direct comenzi (invertoare, baterii, rețea)</span></label>
+          <label class="x-opt"><input type="radio" name="q5" value="Depinde de client"><span>Depinde de client</span></label>
         </div>
       </div>
 
-      <div class="q" data-n="6" data-s="B. The AI model">
-        <div class="q-text"><span class="q-n">06</span>Who developed the model, and under whose name is it offered to clients? Do you use any external AI models or APIs?</div>
-        <textarea class="x-in" name="q6" rows="3" placeholder="e.g. built in-house by our team, offered as Solmag; no external models"></textarea>
+      <div class="q" data-n="6" data-s="B. Modelul AI">
+        <div class="q-text"><span class="q-n">06</span>Cine a dezvoltat modelul și sub numele cui e oferit clienților? Folosiți modele sau API-uri AI externe?</div>
+        <textarea class="x-in" name="q6" rows="3" placeholder="ex. dezvoltat intern de echipa noastră, oferit ca Solmag; fără modele externe"></textarea>
       </div>
 
-      <div class="q" data-n="7" data-s="B. The AI model">
-        <div class="q-text"><span class="q-n">07</span>What data is the model trained and run on?</div>
+      <div class="q" data-n="7" data-s="B. Modelul AI">
+        <div class="q-text"><span class="q-n">07</span>Pe ce date e antrenat și rulat modelul?</div>
         <div class="q-opts q-inline">
-          <label class="x-opt"><input type="checkbox" name="q7" value="Gateway data"><span>Gateway data</span></label>
-          <label class="x-opt"><input type="checkbox" name="q7" value="Weather or satellite"><span>Weather or satellite</span></label>
-          <label class="x-opt"><input type="checkbox" name="q7" value="Market data"><span>Market data</span></label>
-          <label class="x-opt"><input type="checkbox" name="q7" value="Data from clients"><span>Data from clients</span></label>
+          <label class="x-opt"><input type="checkbox" name="q7" value="Date de la Gateway"><span>Date de la Gateway</span></label>
+          <label class="x-opt"><input type="checkbox" name="q7" value="Meteo sau satelit"><span>Meteo sau satelit</span></label>
+          <label class="x-opt"><input type="checkbox" name="q7" value="Date de piață"><span>Date de piață</span></label>
+          <label class="x-opt"><input type="checkbox" name="q7" value="Date de la clienți"><span>Date de la clienți</span></label>
         </div>
-        <div class="q-sub">Can Gateway data be linked to the owner's name or address?</div>
+        <div class="q-sub">Pot fi datele de la Gateway asociate cu numele sau adresa proprietarului?</div>
         <div class="q-opts q-inline">
-          <label class="x-opt"><input type="radio" name="q7_personal" value="Yes"><span>Yes</span></label>
-          <label class="x-opt"><input type="radio" name="q7_personal" value="No"><span>No</span></label>
-          <label class="x-opt"><input type="radio" name="q7_personal" value="Not sure"><span>Not sure</span></label>
+          <label class="x-opt"><input type="radio" name="q7_personal" value="Da"><span>Da</span></label>
+          <label class="x-opt"><input type="radio" name="q7_personal" value="Nu"><span>Nu</span></label>
+          <label class="x-opt"><input type="radio" name="q7_personal" value="Nu știu"><span>Nu știu</span></label>
         </div>
       </div>
 
-      <div class="q-group">C. The Gateway</div>
+      <div class="q-group">C. Gateway-ul</div>
 
-      <div class="q" data-n="8" data-s="C. The Gateway">
-        <div class="q-text"><span class="q-n">08</span>Where does the Gateway hardware come from?</div>
+      <div class="q" data-n="8" data-s="C. Gateway-ul">
+        <div class="q-text"><span class="q-n">08</span>De unde provine hardware-ul Gateway-ului?</div>
         <div class="q-opts">
-          <label class="x-opt"><input type="radio" name="q8" value="Designed by us"><span>Designed by us</span></label>
-          <label class="x-opt"><input type="radio" name="q8" value="Made by another company, sold under the Solmag name"><span>Made by another company, sold under the Solmag name</span></label>
-          <label class="x-opt"><input type="radio" name="q8" value="Another company's product, under its own brand"><span>Another company's product, under its own brand</span></label>
+          <label class="x-opt"><input type="radio" name="q8" value="Proiectat de noi"><span>Proiectat de noi</span></label>
+          <label class="x-opt"><input type="radio" name="q8" value="Fabricat de altă firmă, vândut sub numele Solmag"><span>Fabricat de altă firmă, vândut sub numele Solmag</span></label>
+          <label class="x-opt"><input type="radio" name="q8" value="Produsul altei firme, sub marca ei"><span>Produsul altei firme, sub marca ei</span></label>
         </div>
       </div>
 
-      <div class="q" data-n="9" data-s="C. The Gateway">
-        <div class="q-text"><span class="q-n">09</span>How does the Gateway connect?</div>
+      <div class="q" data-n="9" data-s="C. Gateway-ul">
+        <div class="q-text"><span class="q-n">09</span>Cum se conectează Gateway-ul?</div>
         <div class="q-opts q-inline">
           <label class="x-opt"><input type="checkbox" name="q9" value="Wi-Fi"><span>Wi-Fi</span></label>
           <label class="x-opt"><input type="checkbox" name="q9" value="LTE / 4G"><span>LTE / 4G</span></label>
@@ -340,90 +350,86 @@
           <label class="x-opt"><input type="checkbox" name="q9" value="Bluetooth"><span>Bluetooth</span></label>
           <label class="x-opt"><input type="checkbox" name="q9" value="RS-485 / Modbus"><span>RS-485 / Modbus</span></label>
         </div>
-        <input class="x-in x-other" name="q9_other" placeholder="Other?">
+        <input class="x-in x-other" name="q9_other" placeholder="Altceva?">
       </div>
 
-      <div class="q" data-n="10" data-s="C. The Gateway">
-        <div class="q-text"><span class="q-n">10</span>What can the Gateway do?</div>
+      <div class="q" data-n="10" data-s="C. Gateway-ul">
+        <div class="q-text"><span class="q-n">10</span>Ce poate face Gateway-ul?</div>
         <div class="q-opts">
-          <label class="x-opt"><input type="checkbox" name="q10" value="Only reads data"><span>Only reads data</span></label>
-          <label class="x-opt"><input type="checkbox" name="q10" value="Sends commands to the inverter (e.g. limit or stop production)"><span>Sends commands to the inverter (e.g. limit or stop production)</span></label>
-          <label class="x-opt"><input type="checkbox" name="q10" value="Also connects to batteries, EV chargers or heat pumps"><span>Also connects to batteries, EV chargers or heat pumps</span></label>
+          <label class="x-opt"><input type="checkbox" name="q10" value="Doar citește date"><span>Doar citește date</span></label>
+          <label class="x-opt"><input type="checkbox" name="q10" value="Trimite comenzi către invertor (ex. limitează sau oprește producția)"><span>Trimite comenzi către invertor (ex. limitează sau oprește producția)</span></label>
+          <label class="x-opt"><input type="checkbox" name="q10" value="Se conectează și la baterii, stații de încărcare EV sau pompe de căldură"><span>Se conectează și la baterii, stații de încărcare EV sau pompe de căldură</span></label>
         </div>
       </div>
 
-      <div class="q" data-n="11" data-s="C. The Gateway">
-        <div class="q-text"><span class="q-n">11</span>How does the Gateway reach clients, how many are installed, and when was the first one installed?</div>
+      <div class="q" data-n="11" data-s="C. Gateway-ul">
+        <div class="q-text"><span class="q-n">11</span>Cum ajunge Gateway-ul la clienți, câte sunt instalate și când a fost instalat primul?</div>
         <div class="q-opts">
-          <label class="x-opt"><input type="radio" name="q11" value="Sold"><span>Sold</span></label>
-          <label class="x-opt"><input type="radio" name="q11" value="Leased or included in a subscription"><span>Leased or included in a subscription</span></label>
-          <label class="x-opt"><input type="radio" name="q11" value="Only used by Solmag, it stays ours"><span>Only used by Solmag, it stays ours</span></label>
+          <label class="x-opt"><input type="radio" name="q11" value="Vândut"><span>Vândut</span></label>
+          <label class="x-opt"><input type="radio" name="q11" value="Închiriat sau inclus într-un abonament"><span>Închiriat sau inclus într-un abonament</span></label>
+          <label class="x-opt"><input type="radio" name="q11" value="Folosit doar de Solmag, rămâne al nostru"><span>Folosit doar de Solmag, rămâne al nostru</span></label>
         </div>
-        <div class="x-row">
-          <label class="x-field"><span>Units installed</span><input class="x-in" name="q11_units" inputmode="numeric" placeholder="e.g. 40"></label>
-          <label class="x-field"><span>First installed (month / year)</span><input class="x-in" name="q11_first" placeholder="e.g. 03/2025"></label>
+        <div class="x-row" style="margin-top: 12px;">
+          <label class="x-field"><span>Unități instalate</span><input class="x-in" name="q11_units" inputmode="numeric" placeholder="ex. 40"></label>
+          <label class="x-field"><span>Prima instalare (lună / an)</span><input class="x-in" name="q11_first" placeholder="ex. 03/2025"></label>
         </div>
       </div>
 
-      <div class="q" data-n="12" data-s="C. The Gateway">
-        <div class="q-text"><span class="q-n">12</span>Is the firmware updated remotely? Who does the updates, and for how many years do you plan to support the device?</div>
-        <textarea class="x-in" name="q12" rows="2" placeholder="e.g. yes, over the air, by our team; at least 5 years"></textarea>
+      <div class="q" data-n="12" data-s="C. Gateway-ul">
+        <div class="q-text"><span class="q-n">12</span>Firmware-ul se actualizează de la distanță? Cine face actualizările și câți ani plănuiți să oferiți suport pentru dispozitiv?</div>
+        <textarea class="x-in" name="q12" rows="2" placeholder="ex. da, over the air, de echipa noastră; cel puțin 5 ani"></textarea>
       </div>
 
-      <div class="q" data-n="13" data-s="C. The Gateway">
-        <div class="q-text"><span class="q-n">13</span>Does the Gateway work without your cloud platform? Where is the platform hosted (provider and region)?</div>
-        <textarea class="x-in" name="q13" rows="2" placeholder="e.g. no, it needs the platform; AWS, Frankfurt"></textarea>
+      <div class="q" data-n="13" data-s="C. Gateway-ul">
+        <div class="q-text"><span class="q-n">13</span>Funcționează Gateway-ul fără platforma voastră din cloud? Unde e găzduită platforma (furnizor și regiune)?</div>
+        <textarea class="x-in" name="q13" rows="2" placeholder="ex. nu, are nevoie de platformă; AWS, Frankfurt"></textarea>
       </div>
 
-      <div class="q-group">D. What you already have</div>
+      <div class="q-group">D. Ce aveți deja</div>
 
-      <div class="q" data-n="14" data-s="D. What you already have">
-        <div class="q-text"><span class="q-n">14</span>Which of these do you already have?</div>
+      <div class="q" data-n="14" data-s="D. Ce aveți deja">
+        <div class="q-text"><span class="q-n">14</span>Pe care dintre acestea le aveți deja?</div>
         <div class="q-opts q-cols">
-          <label class="x-opt"><input type="checkbox" name="q14" value="Cyber risk assessment"><span>Cyber risk assessment</span></label>
-          <label class="x-opt"><input type="checkbox" name="q14" value="SBOM (software bill of materials)"><span>SBOM (software bill of materials)</span></label>
-          <label class="x-opt"><input type="checkbox" name="q14" value="Penetration test"><span>Penetration test</span></label>
-          <label class="x-opt"><input type="checkbox" name="q14" value="Vulnerability disclosure policy"><span>Vulnerability disclosure policy</span></label>
+          <label class="x-opt"><input type="checkbox" name="q14" value="Evaluare a riscurilor cibernetice"><span>Evaluare a riscurilor cibernetice</span></label>
+          <label class="x-opt"><input type="checkbox" name="q14" value="SBOM (lista componentelor software)"><span>SBOM (lista componentelor software)</span></label>
+          <label class="x-opt"><input type="checkbox" name="q14" value="Test de penetrare"><span>Test de penetrare</span></label>
+          <label class="x-opt"><input type="checkbox" name="q14" value="Politică de raportare a vulnerabilităților"><span>Politică de raportare a vulnerabilităților</span></label>
           <label class="x-opt"><input type="checkbox" name="q14" value="ISO 27001"><span>ISO 27001</span></label>
-          <label class="x-opt"><input type="checkbox" name="q14" value="CE marking on the Gateway"><span>CE marking on the Gateway</span></label>
-          <label class="x-opt"><input type="checkbox" name="q14" value="None yet"><span>None yet</span></label>
+          <label class="x-opt"><input type="checkbox" name="q14" value="Marcaj CE pe Gateway"><span>Marcaj CE pe Gateway</span></label>
+          <label class="x-opt"><input type="checkbox" name="q14" value="Nimic deocamdată"><span>Nimic deocamdată</span></label>
         </div>
       </div>
 
-      <div class="q" data-n="15" data-s="D. What you already have">
-        <div class="q-text"><span class="q-n">15</span>What have clients, partners or investors asked you for so far? Is there a deadline?</div>
-        <textarea class="x-in" name="q15" rows="3" placeholder="e.g. a DSO asked for our security documentation by March"></textarea>
+      <div class="q" data-n="15" data-s="D. Ce aveți deja">
+        <div class="q-text"><span class="q-n">15</span>Ce v-au cerut până acum clienții, partenerii sau investitorii? Există un termen?</div>
+        <textarea class="x-in" name="q15" rows="3" placeholder="ex. un DSO ne-a cerut documentația de securitate până în martie"></textarea>
       </div>
 
-      <div class="q-group">Your details</div>
+      <div class="q-group">Datele dumneavoastră</div>
       <div class="q">
         <div class="x-row">
-          <label class="x-field"><span>Name <b class="q-req">*</b></span><input class="x-in" name="name" autocomplete="name" required></label>
+          <label class="x-field"><span>Nume <b class="q-req">*</b></span><input class="x-in" name="name" autocomplete="name" required></label>
           <label class="x-field"><span>Email <b class="q-req">*</b></span><input class="x-in" name="email" type="email" autocomplete="email" required></label>
-          <label class="x-field"><span>Company</span><input class="x-in" name="company" value="Solmag" autocomplete="organization"></label>
+          <label class="x-field"><span>Companie</span><input class="x-in" name="company" value="Solmag" autocomplete="organization"></label>
         </div>
-        <p class="q-help" style="margin-top: 14px;">Your answers go only to the SenecAI team and are used only to prepare your assessment. See our <a href="/privacy-policy" style="color:#d5aa4b;font-weight:700;">privacy policy</a>. Your draft is kept in this browser until you send it.</p>
+        <p class="q-help" style="margin-top: 14px;">Răspunsurile ajung doar la echipa SenecAI și sunt folosite doar pentru evaluarea preliminară. Detalii în <a href="/privacy-policy" style="color:#a37c17;font-weight:700;">politica de confidențialitate</a>. Ciorna rămâne salvată în acest browser până o trimiteți.</p>
         <div class="q-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
       </div>
 
       <p class="q-error" id="x-error" hidden></p>
       <div class="q-nav">
-        <button class="q-btn q-primary" type="submit" id="x-send">Send answers</button>
+        <button class="q-btn q-primary" type="submit" id="x-send">Trimite răspunsurile</button>
       </div>
     </form>
 
-    <div class="q-wrap" id="x-done" hidden>
-      <div class="q-result">
-        <ul><li>Thank you, your answers have been sent.</li></ul>
-        <p>We will come back with the preliminary assessment. For any question, write to hello@senecai.eu.</p>
-      </div>
+    <div id="x-done" hidden>
+      <div class="w-done"><strong>Mulțumim, răspunsurile au fost trimise.</strong>Revenim cu evaluarea preliminară. Pentru orice întrebare, ne găsiți la hello@senecai.eu.</div>
     </div>
   </section>
 
-  <!-- ================= FOOTER ================= -->
-  <div data-screen-label="Footer" style="background: #17160f; color: #faf3e3; border-top: 1px solid rgba(250,243,227,.16);">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 16px clamp(20px, 4vw, 64px); font: 600 11px/1.5 Archivo, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: rgba(250,243,227,.5);"><span>hello@senecai.eu</span><span>SenecAI Compliance S.R.L. · CUI 55377157</span></div>
-  </div>
+  <footer class="w-foot">
+    <div class="w-wrap"><span>hello@senecai.eu</span><span>SenecAI Compliance S.R.L. · CUI 55377157</span></div>
+  </footer>
 </div>
 
 <script>
@@ -462,17 +468,17 @@
 
   function collect() {
     var A = {
-      1: [line("People", val("q1_team")), line("Turnover 2025", val("q1_turnover")), line("Investor or company with 25%+", picked("q1_group").join(""))],
+      1: [line("Persoane", val("q1_team")), line("Cifra de afaceri 2025", val("q1_turnover")), line("Investitor sau firmă cu 25%+", picked("q1_group").join(""))],
       2: [val("q2")],
-      3: [picked("q3").join("; "), line("Other", val("q3_other"))],
-      4: [picked("q4").join("; "), line("Note", val("q4_other"))],
+      3: [picked("q3").join("; "), line("Altceva", val("q3_other"))],
+      4: [picked("q4").join("; "), line("Notă", val("q4_other"))],
       5: [picked("q5").join("")],
       6: [val("q6")],
-      7: [picked("q7").join("; "), line("Linkable to owner", picked("q7_personal").join(""))],
+      7: [picked("q7").join("; "), line("Asociabile cu proprietarul", picked("q7_personal").join(""))],
       8: [picked("q8").join("")],
-      9: [picked("q9").join("; "), line("Other", val("q9_other"))],
+      9: [picked("q9").join("; "), line("Altceva", val("q9_other"))],
       10: [picked("q10").join("; ")],
-      11: [picked("q11").join(""), line("Units installed", val("q11_units")), line("First installed", val("q11_first"))],
+      11: [picked("q11").join(""), line("Unități instalate", val("q11_units")), line("Prima instalare", val("q11_first"))],
       12: [val("q12")],
       13: [val("q13")],
       14: [picked("q14").join("; ")],
@@ -483,7 +489,7 @@
       var n = q.getAttribute("data-n");
       var text = q.querySelector(".q-text").textContent.replace(/^\d+/, "").trim();
       var a = A[n].filter(Boolean).join("\n");
-      items.push({ s: q.getAttribute("data-s"), n: n + ".", q: text, a: a || "(no answer)" });
+      items.push({ s: q.getAttribute("data-s"), n: n + ".", q: text, a: a || "(fără răspuns)" });
     });
     return items;
   }
@@ -497,20 +503,20 @@
     err.hidden = true;
     var name = val("name"), email = val("email");
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      fail("Please add your name and a valid email address so we can reply.");
+      fail("Vă rugăm să completați numele și o adresă de email validă, ca să vă putem răspunde.");
       form.elements[name ? "email" : "name"].focus();
       return;
     }
     var items = collect();
-    if (items.filter(function (it) { return it.a !== "(no answer)"; }).length < 3) {
-      fail("Please answer at least a few of the questions before sending.");
+    if (items.filter(function (it) { return it.a !== "(fără răspuns)"; }).length < 3) {
+      fail("Vă rugăm să răspundeți la câteva întrebări înainte de trimitere.");
       return;
     }
-    btn.disabled = true; btn.textContent = "Sending…";
+    btn.disabled = true; btn.textContent = "Se trimite…";
     fetch("/api/quote", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ tool: "aicra", lang: "en", name: name, email: email, company: val("company"),
+      body: JSON.stringify({ tool: "aicra", lang: "ro", name: name, email: email, company: val("company"),
         website: val("website"), t: started, items: items })
     }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (res) {
@@ -521,8 +527,8 @@
         document.getElementById("x-done").scrollIntoView({ behavior: "smooth", block: "center" });
       })
       .catch(function () {
-        btn.disabled = false; btn.textContent = "Send answers";
-        fail("Sending did not work. Your answers are still here: please try again in a minute, or email them to hello@senecai.eu.");
+        btn.disabled = false; btn.textContent = "Trimite răspunsurile";
+        fail("Trimiterea nu a funcționat. Răspunsurile au rămas aici: încercați din nou peste un minut sau trimiteți-le la hello@senecai.eu.");
       });
   });
 })();
