@@ -26,6 +26,10 @@
     {
       "source": "/actum-landing/ro",
       "destination": "/ro/governance-hub"
+    },
+    {
+      "source": "/actum-landing/security",
+      "destination": "/actum-security"
     }
   ],
   "redirects": [

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security &amp; data — Actum by SenecAI</title>
+<link rel="canonical" href="https://actum.senecai.eu/security">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.v1.woff2" as="font" type="font/woff2" crossorigin>
@@ -196,7 +197,8 @@
 </head>
 <body>
 
-  <!-- DRAFT: Actum's security and data page, for review. Not linked, noindex. -->
+  <!-- Actum's Security & data page, shown at actum.senecai.eu/security by the platform (fetched from /actum-security here).
+       Placeholders P1–P6 (class "tbc") must be filled in before the noindex tag and the draft line go. -->
   <header class="hd">
     <div class="hd-in wrap pad">
       <a href="/" class="logo logo-hd focus"><img src="/assets/hub-mark.v1.png" alt="" width="30" height="31"><span class="lg"><span class="lg-n">Actum <small>by SenecAI</small></span><span class="lg-s">Your AI Act Compliance Workspace</span></span></a>
@@ -219,7 +221,7 @@
       <div class="kicker">Security &amp; data</div>
       <h1>Where your data lives,<br>and who can see it</h1>
       <p>Actum holds information about a company's AI systems, its obligations and the evidence behind them. This page sets out where that data is stored, how each firm's data is kept apart, and what is recorded.</p>
-      <div class="draft">Draft for review, not published. Highlighted passages need confirming.</div>
+      <div class="draft">[DRAFT] Remove this line, the highlights and the noindex tag once P1–P6 are filled in.</div>
     </div>
   </section>
 
@@ -234,7 +236,7 @@
             <li>Every law firm, consultancy and company is a separate organisation in Actum.</li>
             <li>Separation is enforced by PostgreSQL row-level security. Every request runs under a restricted database role that cannot bypass it.</li>
             <li>Automated tests try to read, change and insert data across organisations at the database level, and must fail.</li>
-            <li>SenecAI's own accounts cannot see a law firm's workspace or its clients. <span class="tbc">Access to the database itself is limited to [named people], for maintenance only.</span></li>
+            <li>SenecAI's own accounts cannot see a law firm's workspace or its clients. <span class="tbc">[P1] Direct access to the production database is limited to [names / roles], for maintenance only.</span></li>
           </ul>
         </div>
         <div class="card">
@@ -252,7 +254,7 @@
             <li>Access is by invitation only, with three roles: administrator, reviewer and company user.</li>
             <li>Passwords are stored as bcrypt hashes, never in plain text.</li>
             <li>Invitation and password-reset links work once and expire. Only a hash of each link is stored.</li>
-            <li><span class="tbc">Two-step sign-in (a code by email) is being added, and will be required for reviewers and administrators.</span></li>
+            <li>Two-step sign-in (a code by email) is being added, and will be required for reviewers and administrators.</li>
           </ul>
         </div>
         <div class="card">
@@ -261,7 +263,7 @@
             <li>Classifications, obligations and dates come from a versioned legal content library, stored separately from client data.</li>
             <li>The same answers and the same content version always give the same result, and every result cites its article.</li>
             <li>No AI model decides a classification or an obligation.</li>
-            <li><span class="tbc">No client data is sent to an AI provider today. If AI drafting is added, it will run in the EU, with no training on client data, and will be listed below.</span></li>
+            <li>No client data is sent to an AI provider. If AI drafting is added, it will run in the EU, with no training on client data, and the provider will be listed below.</li>
           </ul>
         </div>
       </div>
@@ -276,12 +278,37 @@
       <table class="sp">
         <thead><tr><th>Provider</th><th>Purpose</th><th>Location</th></tr></thead>
         <tbody>
-          <tr><td>Vercel Inc.</td><td>Hosting of the application</td><td><span class="tbc">[region of the application functions, e.g. Frankfurt]</span></td></tr>
-          <tr><td>Neon (Databricks)</td><td>Database, including uploaded evidence files</td><td><span class="tbc">EU, [region, e.g. Frankfurt]</span></td></tr>
+          <tr><td>Vercel Inc.</td><td>Hosting of the application</td><td><span class="tbc">[P2] [Vercel function region, e.g. Frankfurt, Germany (fra1)]</span></td></tr>
+          <tr><td>Neon (Databricks)</td><td>Database, including uploaded evidence files</td><td><span class="tbc">[P3] [Neon region, e.g. Frankfurt, Germany (AWS eu-central-1)]</span></td></tr>
           <tr><td>Resend</td><td>Transactional email (invitations, password resets, notifications)</td><td>EU (Ireland)</td></tr>
         </tbody>
       </table>
-      <p class="note">Data is encrypted in transit (TLS) and at rest by the providers. <span class="tbc">Backups: [Neon's point-in-time restore window].</span></p>
+      <p class="note">Data is encrypted in transit (TLS) and at rest by the providers. <span class="tbc">[P4] The database can be restored to any point in the last [N days].</span></p>
+    </div>
+  </section>
+
+  <section class="band light-2 light">
+    <div class="wrap pad">
+      <div class="kicker">Data about the people who use Actum</div>
+      <h2>Only what the account needs</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Account data</h3>
+          <ul>
+            <li>Name, work email, organisation and role, to give each person access to the right workspace.</li>
+            <li>A record of what each person does in Actum (the audit log), kept as part of the compliance record.</li>
+            <li>Emails from Actum are limited to invitations, password resets and notifications about the work.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Cookies and tracking</h3>
+          <ul>
+            <li>Actum sets only the cookies it needs to keep you signed in and to remember the organisation you are working in.</li>
+            <li>No advertising or analytics trackers run inside the application.</li>
+            <li>SenecAI's general <a href="https://www.senecai.eu/privacy-policy" class="focus" style="color: var(--gold-deep); font-weight: 600;">privacy policy</a> covers the website and demo requests.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -294,8 +321,8 @@
           <h3>Roles under the GDPR</h3>
           <ul>
             <li>For the data a firm or company enters, SenecAI Compliance S.R.L. acts as processor, on that organisation's instructions.</li>
-            <li><span class="tbc">A data processing agreement (Art. 28 GDPR), with this list of sub-processors, is available on request.</span></li>
-            <li><span class="tbc">Retention: data is deleted [within N days] after the end of the subscription, or earlier on request.</span></li>
+            <li><span class="tbc">[P5] A data processing agreement (Art. 28 GDPR), with this list of sub-processors, is available on request.</span></li>
+            <li><span class="tbc">[P6] Client data is deleted within [N] days after the end of the subscription, or earlier on request.</span></li>
           </ul>
         </div>
         <div class="card">
@@ -318,6 +345,7 @@
         <a class="focus" href="/login">Sign in</a>
         <a class="focus" href="/request-demo">Request a demo</a>
         <a class="focus" href="mailto:hello@senecai.eu">hello@senecai.eu</a>
+        <a class="focus" href="/security">Security &amp; data</a>
         <a class="focus" href="https://www.senecai.eu/privacy-policy">Privacy Policy</a>
         <a class="focus" href="https://www.senecai.eu/legal-notice">Legal Notice</a>
       </nav>

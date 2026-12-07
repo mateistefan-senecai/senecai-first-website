@@ -23,6 +23,7 @@ PAGES = {
     "Legal": "Juridic",
     "Legal Notice": "Mențiuni legale",
     "Privacy Policy": "Politica de confidențialitate",
+    "Security & data": "Securitate și date",
     "Terms of Use": "Termeni de utilizare",
     "Contents": "Cuprins",
 
