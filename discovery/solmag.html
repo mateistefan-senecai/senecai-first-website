@@ -201,24 +201,71 @@
   .w-done { padding: 20px 24px; border-left: 4px solid #d5aa4b; background: #fbf4e2; font: 400 15px/1.55 Archivo, sans-serif; color: #4a453e; }
   .w-done strong { display: block; margin-bottom: 4px; font-size: 17px; color: #17160f; }
   .w-foot { border-top: 1px solid #ebe5d6; padding-block: 18px; font: 600 11px/1.5 Archivo, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #8a847a; }
+  /* ---- techy layer + looser spacing ---- */
+  body { letter-spacing: .005em; }
+  .w-nav { flex-wrap: wrap; gap: 14px 22px; padding-block: 12px; }
+  .w-logo { display: flex; margin-right: auto; }
+  .w-logo img { display: block; height: clamp(42px, 5vw, 56px); width: auto; }
+  .w-cta { margin-left: 0; }
+  .w-count { display: flex; align-items: baseline; gap: 2px; font: 800 20px/1 Archivo, sans-serif; font-variant-numeric: tabular-nums; color: #17160f; }
+  .w-count-of { font-weight: 600; color: #a8a194; }
+  .w-count-lbl { margin-left: 8px; font: 700 10.5px/1 Archivo, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #8a847a; }
+  .w-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: transparent; }
+  .w-bar > span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #b8892b, #e6c477); transition: width .35s ease; }
+  .w-hero-band { border-bottom: 1px solid #ebe5d6; }
+  .w-hero { padding-block: clamp(56px, 7vw, 96px) clamp(40px, 5vw, 64px); }
+  .w-hero h1 { max-width: 28ch; margin: 18px 0 18px; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; letter-spacing: -.01em; }
+  .w-hero p { font-size: 18px; line-height: 1.65; }
+  .w-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .w-chips span { padding: 8px 12px; border: 1px solid rgba(163,124,23,.45); background: rgba(255,255,255,.7); font: 700 11px/1 Archivo, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #6d5417; }
+  .w-sec-lbl { margin: clamp(40px, 5vw, 64px) 0 16px; font: 800 12px/1 Archivo, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #a37c17; display: flex; align-items: center; gap: 14px; }
+  .w-sec-lbl::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #d5aa4b, transparent); }
+  .w-explain .x-item { margin-bottom: 14px; border: 1px solid #e4ddcb; border-left: 3px solid #d5aa4b; padding: 0 22px; background: #fff; }
+  .w-explain .x-item:first-of-type { border-top: 1px solid #e4ddcb; }
+  .w-explain .x-item[open] { background: #fffdf8; box-shadow: 0 10px 30px -18px rgba(23,22,15,.25); }
+  .x-q { padding: 22px 0; line-height: 1.4; }
+  .x-a { font-size: 16px; line-height: 1.75; }
+  .x-a p { margin: 0 0 14px; }
+  .x-a ul { margin: 0 0 14px; }
+  .x-a li { margin-bottom: 10px; }
+  .w-form .q-group { display: flex; align-items: center; gap: 14px; margin: 64px 0 8px; padding-bottom: 0; border-bottom: 0; font-size: 12.5px; letter-spacing: .2em; }
+  .w-form .q-group::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #d5aa4b, transparent); }
+  .w-form .q { padding: 34px 0 36px; }
+  .w-form .q-text { display: flex; gap: 14px; align-items: baseline; margin-bottom: 18px; font-size: 18px; line-height: 1.55; letter-spacing: .005em; }
+  .w-form .q-n { flex: none; min-width: 0; margin: 0; padding: 5px 7px; border: 1px solid #d5aa4b; font: 800 11px/1 Archivo, sans-serif; letter-spacing: .08em; font-variant-numeric: tabular-nums; color: #8a6a1f; background: #fbf4e2; }
+  .w-form .q-opts { gap: 10px; }
+  .w-form .q-opts.q-inline { gap: 10px; }
+  .x-row { gap: 16px; }
+  .x-field { gap: 8px; font-size: 13px; letter-spacing: .01em; }
+  .x-in { padding: 14px 16px; font-size: 15.5px; line-height: 1.5; }
+  .x-other { margin-top: 12px; }
+  .x-opt { padding: 14px 16px; gap: 12px; font-size: 15.5px; line-height: 1.5; }
+  .w-form .q-btn { padding: 18px 28px; }
   .w-foot .w-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
 </style>
+<script src="/assets/dot-wave.v1.js" defer></script>
 </head>
 <body>
 <div class="w-page">
 
   <div class="w-nav">
-    <a href="/" style="display: flex;"><img src="/assets/senecai-logo-v2.png" alt="SenecAI Compliance" style="display: block; height: 44px; width: auto;"></a>
+    <a href="/" class="w-logo" aria-label="SenecAI Compliance"><img src="/assets/senecai-logo-v2.png" alt="SenecAI Compliance"></a>
+    <div class="w-count" aria-live="polite"><span id="x-count">00</span><span class="w-count-of">/15</span><span class="w-count-lbl">răspunsuri</span></div>
     <a class="w-cta ink-focus" href="https://calendly.com/senecai-consulting/30min" target="_blank" rel="noopener">Programează un call</a>
+    <div class="w-bar"><span id="x-bar"></span></div>
   </div>
 
-  <header class="w-wrap w-hero">
-    <div class="w-eyebrow">Solmag · Discovery</div>
-    <h1>Evaluare preliminară AI Act și CRA</h1>
-    <p>15 întrebări, cam 15 minute. Pe baza lor vă spunem ce obligații are Solmag și care sunt pașii următori.</p>
+  <header class="bg-gold w-hero-band">
+    <div class="w-wrap w-hero">
+      <div class="w-eyebrow">Solmag · Discovery</div>
+      <h1>Evaluare preliminară AI Act și CRA</h1>
+      <p>15 întrebări, cam 15 minute. Pe baza lor vă spunem ce obligații are Solmag și care sunt pașii următori.</p>
+      <div class="w-chips"><span>15 întrebări</span><span>~15 minute</span><span>AI Act</span><span>Cyber Resilience Act</span></div>
+    </div>
   </header>
 
-  <section class="w-wrap">
+  <section class="w-wrap w-explain">
+    <div class="w-sec-lbl">Pe scurt</div>
     <details class="faq-item x-item">
       <summary class="faq-q x-q">Ce este AI Act și cum s-ar putea aplica la noi?</summary>
       <div class="x-a">
@@ -261,12 +308,6 @@
         <div class="x-row">
           <label class="x-field"><span>Număr de persoane</span><input class="x-in" name="q1_team" inputmode="numeric" placeholder="ex. 7"></label>
           <label class="x-field"><span>Cifra de afaceri 2025 (EUR)</span><input class="x-in" name="q1_turnover" placeholder="ex. sub 2 milioane"></label>
-        </div>
-        <div class="q-sub">Deține un investitor sau o altă firmă 25% sau mai mult din Solmag?</div>
-        <div class="q-opts q-inline">
-          <label class="x-opt"><input type="radio" name="q1_group" value="Da"><span>Da</span></label>
-          <label class="x-opt"><input type="radio" name="q1_group" value="Nu"><span>Nu</span></label>
-          <label class="x-opt"><input type="radio" name="q1_group" value="Nu știu"><span>Nu știu</span></label>
         </div>
       </div>
 
@@ -458,6 +499,20 @@
   } catch (e) {}
   form.addEventListener("input", save);
   form.addEventListener("change", save);
+  function progress() {
+    var qs = form.querySelectorAll(".q[data-n]"), done = 0;
+    [].forEach.call(qs, function (q) {
+      var ok = [].some.call(q.querySelectorAll("input, textarea"), function (el) {
+        return (el.type === "checkbox" || el.type === "radio") ? el.checked : String(el.value).trim() !== "";
+      });
+      if (ok) done++;
+    });
+    document.getElementById("x-count").textContent = (done < 10 ? "0" : "") + done;
+    document.getElementById("x-bar").style.width = (done / qs.length * 100) + "%";
+  }
+  form.addEventListener("input", progress);
+  form.addEventListener("change", progress);
+  progress();
 
   function val(name) { var el = form.elements[name]; return el ? String(el.value || "").trim() : ""; }
   function picked(name) {
@@ -468,7 +523,7 @@
 
   function collect() {
     var A = {
-      1: [line("Persoane", val("q1_team")), line("Cifra de afaceri 2025", val("q1_turnover")), line("Investitor sau firmă cu 25%+", picked("q1_group").join(""))],
+      1: [line("Persoane", val("q1_team")), line("Cifra de afaceri 2025", val("q1_turnover"))],
       2: [val("q2")],
       3: [picked("q3").join("; "), line("Altceva", val("q3_other"))],
       4: [picked("q4").join("; "), line("Notă", val("q4_other"))],
