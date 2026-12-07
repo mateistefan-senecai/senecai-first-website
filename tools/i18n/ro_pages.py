@@ -632,6 +632,7 @@ PAGES = {
     "Actum by SenecAI — Your AI Act Compliance Workspace": "Actum by SenecAI — spațiul dumneavoastră de lucru pentru conformitatea cu AI Act",
     "Actum": "Actum",
     "Actum · sample client": "Actum · client exemplu",
+    "Actum in 28 seconds with a sample client: the AI inventory, risk classification with its articles, the obligations and their dates, evidence and gaps, the compliance roadmap and a report signed off by a reviewer": "Actum în 28 de secunde, cu un client exemplu: inventarul de sisteme de IA, clasificarea riscului cu articolele ei, obligațiile și datele lor, dovezile și lacunele, foaia de parcurs și un raport aprobat de un reviewer",
     "Recorded in Actum with a sample client. Click a step on the left to jump to it.": "Înregistrat în Actum cu un client exemplu. Dați clic pe un pas din stânga pentru a sări la el.",
     "Actum with a sample client.": "Actum, cu un client demonstrativ.",
     "Actum structures the work. A named professional signs it off.": "Actum structurează munca. Un profesionist desemnat nominal o validează.",
