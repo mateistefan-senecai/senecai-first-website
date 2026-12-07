@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preliminary assessment: AI Act and CRA — SenecAI</title>
+<meta name="description" content="Preliminary assessment questionnaire for the EU AI Act and the Cyber Resilience Act.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/assets/fonts/archivo-latin.v1.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Archivo (SIL OFL 1.1), self-hosted so no visitor data goes to Google Fonts. */
+  @font-face { font-family: Archivo; font-style: normal; font-weight: 400 900; font-display: swap; src: url(/assets/fonts/archivo-latin-ext.v1.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: Archivo; font-style: normal; font-weight: 400 900; font-display: swap; src: url(/assets/fonts/archivo-latin.v1.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  body { margin: 0; font-family: Archivo, system-ui, sans-serif; color: #faf3e3; background: #17160f; }
+  a { color: #8a6a1f; text-decoration: none; }
+  a:hover { color: #6d5417; }
+  html { scroll-behavior: smooth; }
+  [id] { scroll-margin-top: 140px; }
+  /* Keeps the CTA button in the true top-right corner: below this width the nav
+     links drop to their own row instead of pushing the button down. */
+  @media (max-width: 1420px) { [data-nav-links] { order: 3; flex-basis: 100%; } }
+  .om-cta { position: relative; overflow: hidden; }
+  .om-cta > span { position: relative; z-index: 1; }
+  .om-cta::before { content: ""; position: absolute; inset: 0; background: #17160f; transform: translateX(-101%); transition: transform .28s cubic-bezier(.2,.7,.2,1); }
+  .om-cta:hover::before { transform: translateX(0); }
+  .x26:hover { color: #d5aa4b; }
+
+  .ink-nav-link { transition: color .18s ease; }
+  .ink-nav-link:hover { color: #d5aa4b; }
+  .ink-nav-cta { transition: background .18s ease; }
+  .ink-nav-cta:hover { background: #e6c477; }
+  .ink-focus:focus-visible { outline: 2px solid #d5aa4b; outline-offset: 2px; }
+
+  /* ---- Palette: black (#17160f) and gold (#f8f1de) are the only section backgrounds.
+     Every gold section carries the animated gold dot wave. ---- */
+  .bg-black { background: #17160f; color: #faf3e3; }
+  .bg-gold { position: relative; overflow: hidden; background: #f8f1de; color: #201e1d; }
+  .bg-gold > * { position: relative; z-index: 1; }
+  /* Animated gold dot wave (assets/dot-wave.v1.js injects the canvas into every .bg-gold). */
+  .bg-gold > canvas[data-dot-wave] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  /* ---- Horizontal scroll band (partners, testimonials) ---- */
+  .hscroll { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-width: thin; scrollbar-color: #c9a227 transparent; overscroll-behavior-x: contain; }
+  .hscroll > * { flex: 0 0 auto; scroll-snap-align: start; }
+  .hscroll::-webkit-scrollbar { height: 6px; }
+  .hscroll::-webkit-scrollbar-thumb { background: #c9a227; }
+  .hscroll-btn { all: unset; box-sizing: border-box; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; font: 800 18px/1 Archivo, sans-serif; border: 1px solid currentColor; transition: background .18s ease, color .18s ease; }
+  .hscroll-btn:hover { background: #d5aa4b; border-color: #d5aa4b; color: #17160f; }
+  .hscroll-btn:focus-visible { outline: 2px solid #d5aa4b; outline-offset: 2px; }
+  .footer-link { color: rgba(250,243,227,.72); font: 600 14px/1.3 Archivo, sans-serif; transition: color .18s ease; }
+  .footer-link:hover { color: #d5aa4b; }
+
+  .faq-q { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; }
+  .faq-q::-webkit-details-marker { display: none; }
+  .faq-q::after { content: "+"; flex: none; font: 800 20px/1 Archivo, sans-serif; color: #d5aa4b; }
+  .faq-item[open] > .faq-q::after { content: "\2013"; }
+  .faq-q:hover { color: #d5aa4b !important; }
+  .faq-item p { margin: 0 0 10px; } .faq-item p:last-child { margin: 0; }
+  .faq-item ul, .faq-item ol { margin: 0 0 10px; padding-left: 20px; }
+  .faq-item a { color: #d5aa4b; font-weight: 700; }
+
+  /* ---- Quote questionnaires (assets/quote.v7.js renders into [data-quote], api/quote.js emails it) ---- */
+  .q-wrap { max-width: 920px; scroll-margin-top: 170px; }
+  .q-steps { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 10px; font: 700 10.5px/1.4 Archivo, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(250,243,227,.4); }
+  .q-step.is-done { color: rgba(213,170,75,.75); }
+  .q-step.is-current { color: #d5aa4b; }
+  .q-bar { height: 3px; background: rgba(250,243,227,.12); margin-bottom: 28px; }
+  .q-bar > span { display: block; height: 100%; background: #d5aa4b; transition: width .3s ease; }
+  .q-eyebrow { font: 700 11.5px/1.3 Archivo, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #d5aa4b; margin-bottom: 10px; }
+  .q-title { margin: 0 0 10px; font: 900 clamp(24px, 2.6vw, 34px)/1.1 Archivo, sans-serif; letter-spacing: -.02em; text-transform: uppercase; color: #faf3e3; outline: none; }
+  .q-intro { margin: 0 0 26px; max-width: 70ch; font: 400 16px/1.6 Archivo, sans-serif; color: rgba(250,243,227,.78); }
+  .q-group { margin: 30px 0 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(250,243,227,.18); font: 800 13px/1.3 Archivo, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #d5aa4b; }
+  .q { padding: 20px 0 22px; border-bottom: 1px solid rgba(250,243,227,.1); }
+  .q.is-missing .q-text { color: #f0a08f; }
+  .q.is-missing .q-input, .q.is-missing .q-opt { border-color: #e0745f; }
+  .q-text { margin-bottom: 12px; font: 700 17px/1.45 Archivo, sans-serif; color: #faf3e3; }
+  .q-n { display: inline-block; min-width: 42px; margin-right: 6px; font: 800 12px/1 Archivo, sans-serif; letter-spacing: .08em; color: #d5aa4b; }
+  .q-req { color: #d5aa4b; }
+  .q-optional { font-weight: 500; color: rgba(250,243,227,.5); }
+  .q-help { margin: -4px 0 12px; max-width: 76ch; font: 400 14px/1.55 Archivo, sans-serif; color: rgba(250,243,227,.62); }
+  .q-hint { margin: 0 0 8px; font: 600 12.5px/1.4 Archivo, sans-serif; color: rgba(250,243,227,.5); }
+  .q-sub { margin: 14px 0 8px; font: 700 11.5px/1.4 Archivo, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(250,243,227,.6); }
+  .q-opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-opts.q-inline { flex-direction: row; flex-wrap: wrap; }
+  .q-opts.q-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+  .q-opt { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid rgba(250,243,227,.24); cursor: pointer; color: #faf3e3; font: 600 15px/1.4 Archivo, sans-serif; transition: border-color .15s ease, background .15s ease; }
+  .q-inline .q-opt { padding: 10px 16px; }
+  .q-opt:hover { border-color: #d5aa4b; background: rgba(213,170,75,.06); }
+  .q-opt:focus-visible { outline: 2px solid #d5aa4b; outline-offset: 2px; }
+  .q-opt.is-on { border-color: #d5aa4b; background: rgba(213,170,75,.18); }
+  .q-none { border-style: dashed; }
+  .q-box { flex: none; width: 16px; height: 16px; border: 2px solid rgba(250,243,227,.55); display: grid; place-items: center; }
+  .q-opt.is-on .q-box { border-color: #d5aa4b; background: #d5aa4b; }
+  .q-opt.is-on .q-box::after { content: ""; width: 4px; height: 8px; border: solid #17160f; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+  .q-input { box-sizing: border-box; width: 100%; max-width: 720px; margin: 0; padding: 12px 14px; border: 1px solid rgba(250,243,227,.35); border-radius: 0; background: #1f1e16; color: #faf3e3; font: 400 16px/1.45 Archivo, sans-serif; }
+  textarea.q-input { resize: vertical; min-height: 92px; }
+  .q-input:focus { outline: 2px solid #d5aa4b; outline-offset: 1px; border-color: #d5aa4b; }
+  .q-grid .q-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 24px; align-items: center; padding: 12px 0; border-top: 1px solid rgba(250,243,227,.08); }
+  .q-row-l { font: 500 15px/1.45 Archivo, sans-serif; color: rgba(250,243,227,.9); }
+  .q-grid .q-opt { padding: 8px 12px; font-size: 13.5px; }
+  @media (max-width: 760px) { .q-grid .q-row { grid-template-columns: 1fr; } }
+  .q-note { margin: 18px 0 0; font: 400 13.5px/1.55 Archivo, sans-serif; color: rgba(250,243,227,.6); }
+  .q-note a, .q-link { all: unset; cursor: pointer; color: #d5aa4b; font-weight: 700; text-decoration: underline; }
+  .q-link:focus-visible, .q-note a:focus-visible { outline: 2px solid #d5aa4b; outline-offset: 2px; }
+  .q-error { margin: 20px 0 0; padding: 12px 14px; border-left: 3px solid #e0745f; background: rgba(224,116,95,.1); font: 600 15px/1.5 Archivo, sans-serif; color: #faf3e3; }
+  .q-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .q-nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+  .q-btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; padding: 16px 22px; font: 800 13px/1.2 Archivo, sans-serif; letter-spacing: .09em; text-transform: uppercase; transition: background .18s ease, color .18s ease, opacity .18s ease; }
+  .q-btn:focus-visible { outline: 2px solid #d5aa4b; outline-offset: 2px; }
+  .q-primary { background: #d5aa4b; color: #17160f; }
+  .q-primary:hover { background: #e6c477; }
+  .q-primary[disabled] { opacity: .6; cursor: progress; }
+  .q-ghost { color: rgba(250,243,227,.85); border: 1px solid rgba(250,243,227,.3); }
+  .q-ghost:hover { border-color: #d5aa4b; color: #d5aa4b; }
+  .q-result { margin: 0 0 16px; padding: 18px 22px; border-left: 4px solid #d5aa4b; background: rgba(250,243,227,.04); }
+  .q-result ul { margin: 0; padding-left: 18px; font: 700 16px/1.6 Archivo, sans-serif; color: #faf3e3; }
+  .q-result p { margin: 8px 0 0; font: 400 14px/1.5 Archivo, sans-serif; color: rgba(250,243,227,.6); }
+  .q-result-no { border-left-color: rgba(250,243,227,.35); }
+  .q-result-no ul { font-weight: 500; color: rgba(250,243,227,.75); }
+  .q-recap { margin-top: 22px; font: 400 14.5px/1.55 Archivo, sans-serif; color: rgba(250,243,227,.8); }
+  .q-recap summary { cursor: pointer; font: 700 12px/1.4 Archivo, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #e6c477; }
+  .q-recap dl { margin: 12px 0 0; }
+  .q-recap dt { margin-top: 12px; font-weight: 700; color: #faf3e3; }
+  .q-recap dt.q-recap-s { margin-top: 24px; font: 800 12px/1.3 Archivo, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #d5aa4b; }
+  .q-recap dd { margin: 2px 0 0; padding-left: 12px; border-left: 2px solid rgba(213,170,75,.4); white-space: pre-wrap; }
+  @media print {
+    body, .bg-black { background: #fff !important; color: #000 !important; }
+    #top, .bg-gold, [data-screen-label="Footer"], .q-nav { display: none !important; }
+    .q-title, .q-intro, .q-recap, .q-recap dt, .q-recap dd, .q-result ul, .q-result p { color: #000 !important; }
+    .q-result { border-color: #999 !important; background: none !important; }
+    details.q-recap > *:not(summary) { display: block !important; }
+  }
+</style>
+<script>
+  /* Additive reveals only — content is never hidden in the styles. */
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function init() {
+      if (reduce || !("IntersectionObserver" in window) || !document.body.animate) return;
+      var targets = [].slice.call(document.querySelectorAll("[data-screen-label]")).slice(1);
+      if (!targets.length) return;
+      var ease = "cubic-bezier(.2,.7,.2,1)";
+      var first = true;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          io.unobserve(e.target);
+          if (!e.isIntersecting || first) return;
+          e.target.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
+            { duration: 520, easing: ease, fill: "none" });
+        });
+        first = false;
+      }, { threshold: 0.08 });
+      targets.forEach(function (s) { io.observe(s); });
+      setTimeout(function () { first = false; }, 300);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
+  })();
+</script>
+<style>
+  .x-item { border-bottom: 1px solid rgba(250,243,227,.16); }
+  .x-item:first-child { border-top: 1px solid rgba(250,243,227,.16); }
+  .x-q { padding: 20px 0; font: 800 clamp(17px, 1.6vw, 21px)/1.3 Archivo, sans-serif; color: #faf3e3; }
+  .x-a { padding: 0 0 22px; max-width: 76ch; font: 400 15.5px/1.6 Archivo, sans-serif; color: rgba(250,243,227,.8); }
+  .x-a strong { color: #faf3e3; }
+  .x-a li { margin-bottom: 6px; }
+  .x-in { box-sizing: border-box; width: 100%; padding: 12px 14px; background: rgba(250,243,227,.05); border: 1px solid rgba(250,243,227,.25); color: #faf3e3; font: 400 15px/1.45 Archivo, sans-serif; border-radius: 0; }
+  .x-in::placeholder { color: rgba(250,243,227,.35); }
+  .x-in:focus { outline: 2px solid #d5aa4b; outline-offset: 0; border-color: #d5aa4b; }
+  textarea.x-in { resize: vertical; }
+  .x-other { margin-top: 10px; }
+  .x-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+  .x-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font: 600 12.5px/1.4 Archivo, sans-serif; color: rgba(250,243,227,.6); }
+  .x-opt { display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px; border: 1px solid rgba(250,243,227,.2); cursor: pointer; font: 500 15px/1.4 Archivo, sans-serif; color: rgba(250,243,227,.88); transition: border-color .15s ease, background .15s ease; }
+  .x-opt:hover { border-color: rgba(213,170,75,.7); }
+  .x-opt input { margin: 3px 0 0; accent-color: #d5aa4b; flex: none; }
+  .x-opt:has(input:checked) { border-color: #d5aa4b; background: rgba(213,170,75,.1); color: #faf3e3; }
+  .x-opt:has(input:focus-visible) { outline: 2px solid #d5aa4b; outline-offset: 2px; }
+  .q-group:first-of-type { margin-top: 8px; }
+</style>
+<script src="/assets/dot-wave.v1.js" defer></script>
+</head>
+<body>
+<div style="background: #17160f;">
+
+  <!-- ================= NAV ================= -->
+  <div id="top" style="position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 16px clamp(20px, 4vw, 56px); border-bottom: 1px solid rgba(250,243,227,.16); background: #17160f;">
+    <a href="/" style="display: flex; align-items: center; gap: 10px;">
+      <img src="/assets/senecai-compliance-logo-light.png" alt="SenecAI Compliance" style="display: block; height: 50px; width: auto;">
+    </a>
+    <div style="display: flex; align-items: center; gap: 16px; margin-left: auto;">
+      <a href="https://calendly.com/senecai-consulting/30min" target="_blank" rel="noopener" class="ink-nav-cta ink-focus" style="display: flex; align-items: center; padding: 12px 18px; background: #d5aa4b; color: #17160f; font: 800 12.5px/1 Archivo, sans-serif; letter-spacing: .07em; text-transform: uppercase;">
+        <span>Book a call</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= INTRO ================= -->
+  <div class="bg-gold" data-screen-label="Preliminary assessment" style="padding-bottom: clamp(28px, 3.4vw, 40px);">
+    <div style="display: flex; flex-direction: column; gap: 16px; padding: clamp(40px, 5vw, 72px) clamp(20px, 4vw, 64px) 0;">
+      <div style="font: 700 12px/1 Archivo, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #8a6a1f;">Solmag · Discovery</div>
+      <h1 style="margin: 0; max-width: 26ch; font: 900 clamp(32px, 3.8vw, 48px)/1.02 Archivo, sans-serif; letter-spacing: -.03em; text-transform: uppercase; text-wrap: balance;">Preliminary assessment for AI Act and CRA</h1>
+      <p style="margin: 0; max-width: 62ch; font: 400 17px/1.55 Archivo, sans-serif; color: #4a453e;">15 short questions, about 15 minutes. Your answers let us tell you which obligations apply to Solmag's forecasting model and Gateway, and what the next steps would be. Short answers are fine; "not sure" is a valid answer too.</p>
+    </div>
+  </div>
+
+  <!-- ================= EXPLAINERS ================= -->
+  <section class="bg-black" data-screen-label="Explainers" style="padding: clamp(36px, 4vw, 56px) clamp(20px, 4vw, 64px) 0;">
+    <div class="q-wrap">
+      <details class="faq-item x-item">
+        <summary class="faq-q x-q">What is the EU AI Act and how could it apply to us?</summary>
+        <div class="x-a">
+          <p>The AI Act (Regulation (EU) 2024/1689) is the EU's law on artificial intelligence. It does not regulate AI in general: the obligations depend on <strong>what the system is used for</strong> and on <strong>your role</strong> (the company that develops and offers the system, or the one that uses it).</p>
+          <p><strong>For Solmag</strong>, the forecasting model is an AI system. The key question is its risk level:</p>
+          <ul>
+            <li><strong>High-risk</strong> if it works as a <em>safety component</em> in the management and operation of electricity supply, for example when a grid operator relies on it to keep the grid stable, or when its output directly controls equipment. High-risk systems need a risk-management system, technical documentation, logging, human oversight, a conformity assessment, CE marking and EU registration.</li>
+            <li><strong>Not high-risk</strong> if it supports commercial decisions such as trading or balancing, or only informs people who decide. Then the obligations are much lighter, but the reasoning behind that classification has to be documented.</li>
+          </ul>
+          <p>Some obligations already apply, such as AI literacy for the team (since February 2025). The high-risk obligations come later, so now is the right moment to classify the system and document the decision.</p>
+          <p>Questions 3 to 7 below are what we need to make that call.</p>
+        </div>
+      </details>
+      <details class="faq-item x-item">
+        <summary class="faq-q x-q">What is the Cyber Resilience Act (CRA) and how could it apply to us?</summary>
+        <div class="x-a">
+          <p>The Cyber Resilience Act (Regulation (EU) 2024/2847) sets cybersecurity rules for <strong>products with digital elements</strong> sold or supplied in the EU: hardware and software that connect to a device or a network.</p>
+          <p><strong>For Solmag</strong>, the Gateway (hardware and firmware) is very likely such a product, together with the cloud platform if the Gateway cannot do its job without it. The company that places it on the market under its own name, the <em>manufacturer</em>, has to:</p>
+          <ul>
+            <li>design and build it to the CRA's security requirements and assess its cyber risks;</li>
+            <li>handle vulnerabilities, keep a software bill of materials (SBOM) and provide free security updates for the support period, as a rule at least five years;</li>
+            <li>prepare technical documentation, sign an EU declaration of conformity and affix the CE marking;</li>
+            <li>report actively exploited vulnerabilities and severe incidents to the authorities within 24 hours.</li>
+          </ul>
+          <p><strong>Timeline:</strong> the reporting obligation has applied since <strong>11 September 2026</strong>, also for units already installed. All other requirements apply from <strong>11 December 2027</strong>.</p>
+          <p>If the Gateway uses Wi-Fi, LTE or Bluetooth, the cybersecurity requirements of the Radio Equipment Directive have also applied since August 2025.</p>
+          <p>Questions 8 to 13 below tell us whether these rules apply, in which product category, and what the conformity route would be.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= QUESTIONNAIRE ================= -->
+  <section id="questionnaire" class="bg-black" data-screen-label="Questionnaire" style="padding: clamp(28px, 3vw, 44px) clamp(20px, 4vw, 64px) clamp(56px, 6vw, 88px);">
+    <form class="q-wrap" id="aicra" novalidate>
+      <noscript><p class="q-intro">This questionnaire needs JavaScript enabled. You can also email us at hello@senecai.eu.</p></noscript>
+
+      <div class="q-group">A. About Solmag</div>
+
+      <div class="q" data-n="1" data-s="A. About Solmag">
+        <div class="q-text"><span class="q-n">01</span>Team size and approximate turnover in 2025</div>
+        <div class="x-row">
+          <label class="x-field"><span>Number of people</span><input class="x-in" name="q1_team" inputmode="numeric" placeholder="e.g. 7"></label>
+          <label class="x-field"><span>Turnover 2025 (EUR)</span><input class="x-in" name="q1_turnover" placeholder="e.g. under 2 million"></label>
+        </div>
+        <div class="q-sub">Does an investor or another company hold 25% or more of Solmag?</div>
+        <div class="q-opts q-inline">
+          <label class="x-opt"><input type="radio" name="q1_group" value="Yes"><span>Yes</span></label>
+          <label class="x-opt"><input type="radio" name="q1_group" value="No"><span>No</span></label>
+          <label class="x-opt"><input type="radio" name="q1_group" value="Not sure"><span>Not sure</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-n="2" data-s="A. About Solmag">
+        <div class="q-text"><span class="q-n">02</span>In which countries do you have clients or installed Gateways, now and in the next 12 months?</div>
+        <input class="x-in" name="q2" placeholder="e.g. Romania; Bulgaria and Greece in 2027">
+      </div>
+
+      <div class="q-group">B. The AI model</div>
+
+      <div class="q" data-n="3" data-s="B. The AI model">
+        <div class="q-text"><span class="q-n">03</span>What does the AI model do?</div>
+        <div class="q-opts">
+          <label class="x-opt"><input type="checkbox" name="q3" value="Forecasts solar production"><span>Forecasts solar production</span></label>
+          <label class="x-opt"><input type="checkbox" name="q3" value="Forecasts consumption"><span>Forecasts consumption</span></label>
+          <label class="x-opt"><input type="checkbox" name="q3" value="Optimises trading or balancing"><span>Optimises trading or balancing</span></label>
+          <label class="x-opt"><input type="checkbox" name="q3" value="Detects anomalies or faults"><span>Detects anomalies or faults</span></label>
+        </div>
+        <input class="x-in x-other" name="q3_other" placeholder="Something else? Describe it here">
+      </div>
+
+      <div class="q" data-n="4" data-s="B. The AI model">
+        <div class="q-text"><span class="q-n">04</span>Who uses the model's results, and for what?</div>
+        <div class="q-opts">
+          <label class="x-opt"><input type="checkbox" name="q4" value="Suppliers or traders, for trading and balancing"><span>Suppliers or traders, for trading and balancing</span></label>
+          <label class="x-opt"><input type="checkbox" name="q4" value="Grid operators (DSOs), in operating the grid (SCADA, EMS, dispatch)"><span>Grid operators (DSOs), in operating the grid (SCADA, EMS, dispatch)</span></label>
+          <label class="x-opt"><input type="checkbox" name="q4" value="Industrial or commercial clients"><span>Industrial or commercial clients</span></label>
+          <label class="x-opt"><input type="checkbox" name="q4" value="Only Solmag, internally"><span>Only Solmag, internally</span></label>
+        </div>
+        <input class="x-in x-other" name="q4_other" placeholder="Anything to add?">
+      </div>
+
+      <div class="q" data-n="5" data-s="B. The AI model">
+        <div class="q-text"><span class="q-n">05</span>What happens with the model's output?</div>
+        <div class="q-opts">
+          <label class="x-opt"><input type="radio" name="q5" value="It informs a person, who decides"><span>It informs a person, who decides</span></label>
+          <label class="x-opt"><input type="radio" name="q5" value="It feeds automatically into the client's systems"><span>It feeds automatically into the client's systems</span></label>
+          <label class="x-opt"><input type="radio" name="q5" value="It directly triggers commands (inverters, batteries, grid)"><span>It directly triggers commands (inverters, batteries, grid)</span></label>
+          <label class="x-opt"><input type="radio" name="q5" value="It depends on the client"><span>It depends on the client</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-n="6" data-s="B. The AI model">
+        <div class="q-text"><span class="q-n">06</span>Who developed the model, and under whose name is it offered to clients? Do you use any external AI models or APIs?</div>
+        <textarea class="x-in" name="q6" rows="3" placeholder="e.g. built in-house by our team, offered as Solmag; no external models"></textarea>
+      </div>
+
+      <div class="q" data-n="7" data-s="B. The AI model">
+        <div class="q-text"><span class="q-n">07</span>What data is the model trained and run on?</div>
+        <div class="q-opts q-inline">
+          <label class="x-opt"><input type="checkbox" name="q7" value="Gateway data"><span>Gateway data</span></label>
+          <label class="x-opt"><input type="checkbox" name="q7" value="Weather or satellite"><span>Weather or satellite</span></label>
+          <label class="x-opt"><input type="checkbox" name="q7" value="Market data"><span>Market data</span></label>
+          <label class="x-opt"><input type="checkbox" name="q7" value="Data from clients"><span>Data from clients</span></label>
+        </div>
+        <div class="q-sub">Can Gateway data be linked to the owner's name or address?</div>
+        <div class="q-opts q-inline">
+          <label class="x-opt"><input type="radio" name="q7_personal" value="Yes"><span>Yes</span></label>
+          <label class="x-opt"><input type="radio" name="q7_personal" value="No"><span>No</span></label>
+          <label class="x-opt"><input type="radio" name="q7_personal" value="Not sure"><span>Not sure</span></label>
+        </div>
+      </div>
+
+      <div class="q-group">C. The Gateway</div>
+
+      <div class="q" data-n="8" data-s="C. The Gateway">
+        <div class="q-text"><span class="q-n">08</span>Where does the Gateway hardware come from?</div>
+        <div class="q-opts">
+          <label class="x-opt"><input type="radio" name="q8" value="Designed by us"><span>Designed by us</span></label>
+          <label class="x-opt"><input type="radio" name="q8" value="Made by another company, sold under the Solmag name"><span>Made by another company, sold under the Solmag name</span></label>
+          <label class="x-opt"><input type="radio" name="q8" value="Another company's product, under its own brand"><span>Another company's product, under its own brand</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-n="9" data-s="C. The Gateway">
+        <div class="q-text"><span class="q-n">09</span>How does the Gateway connect?</div>
+        <div class="q-opts q-inline">
+          <label class="x-opt"><input type="checkbox" name="q9" value="Wi-Fi"><span>Wi-Fi</span></label>
+          <label class="x-opt"><input type="checkbox" name="q9" value="LTE / 4G"><span>LTE / 4G</span></label>
+          <label class="x-opt"><input type="checkbox" name="q9" value="Ethernet"><span>Ethernet</span></label>
+          <label class="x-opt"><input type="checkbox" name="q9" value="Bluetooth"><span>Bluetooth</span></label>
+          <label class="x-opt"><input type="checkbox" name="q9" value="RS-485 / Modbus"><span>RS-485 / Modbus</span></label>
+        </div>
+        <input class="x-in x-other" name="q9_other" placeholder="Other?">
+      </div>
+
+      <div class="q" data-n="10" data-s="C. The Gateway">
+        <div class="q-text"><span class="q-n">10</span>What can the Gateway do?</div>
+        <div class="q-opts">
+          <label class="x-opt"><input type="checkbox" name="q10" value="Only reads data"><span>Only reads data</span></label>
+          <label class="x-opt"><input type="checkbox" name="q10" value="Sends commands to the inverter (e.g. limit or stop production)"><span>Sends commands to the inverter (e.g. limit or stop production)</span></label>
+          <label class="x-opt"><input type="checkbox" name="q10" value="Also connects to batteries, EV chargers or heat pumps"><span>Also connects to batteries, EV chargers or heat pumps</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-n="11" data-s="C. The Gateway">
+        <div class="q-text"><span class="q-n">11</span>How does the Gateway reach clients, how many are installed, and when was the first one installed?</div>
+        <div class="q-opts">
+          <label class="x-opt"><input type="radio" name="q11" value="Sold"><span>Sold</span></label>
+          <label class="x-opt"><input type="radio" name="q11" value="Leased or included in a subscription"><span>Leased or included in a subscription</span></label>
+          <label class="x-opt"><input type="radio" name="q11" value="Only used by Solmag, it stays ours"><span>Only used by Solmag, it stays ours</span></label>
+        </div>
+        <div class="x-row">
+          <label class="x-field"><span>Units installed</span><input class="x-in" name="q11_units" inputmode="numeric" placeholder="e.g. 40"></label>
+          <label class="x-field"><span>First installed (month / year)</span><input class="x-in" name="q11_first" placeholder="e.g. 03/2025"></label>
+        </div>
+      </div>
+
+      <div class="q" data-n="12" data-s="C. The Gateway">
+        <div class="q-text"><span class="q-n">12</span>Is the firmware updated remotely? Who does the updates, and for how many years do you plan to support the device?</div>
+        <textarea class="x-in" name="q12" rows="2" placeholder="e.g. yes, over the air, by our team; at least 5 years"></textarea>
+      </div>
+
+      <div class="q" data-n="13" data-s="C. The Gateway">
+        <div class="q-text"><span class="q-n">13</span>Does the Gateway work without your cloud platform? Where is the platform hosted (provider and region)?</div>
+        <textarea class="x-in" name="q13" rows="2" placeholder="e.g. no, it needs the platform; AWS, Frankfurt"></textarea>
+      </div>
+
+      <div class="q-group">D. What you already have</div>
+
+      <div class="q" data-n="14" data-s="D. What you already have">
+        <div class="q-text"><span class="q-n">14</span>Which of these do you already have?</div>
+        <div class="q-opts q-cols">
+          <label class="x-opt"><input type="checkbox" name="q14" value="Cyber risk assessment"><span>Cyber risk assessment</span></label>
+          <label class="x-opt"><input type="checkbox" name="q14" value="SBOM (software bill of materials)"><span>SBOM (software bill of materials)</span></label>
+          <label class="x-opt"><input type="checkbox" name="q14" value="Penetration test"><span>Penetration test</span></label>
+          <label class="x-opt"><input type="checkbox" name="q14" value="Vulnerability disclosure policy"><span>Vulnerability disclosure policy</span></label>
+          <label class="x-opt"><input type="checkbox" name="q14" value="ISO 27001"><span>ISO 27001</span></label>
+          <label class="x-opt"><input type="checkbox" name="q14" value="CE marking on the Gateway"><span>CE marking on the Gateway</span></label>
+          <label class="x-opt"><input type="checkbox" name="q14" value="None yet"><span>None yet</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-n="15" data-s="D. What you already have">
+        <div class="q-text"><span class="q-n">15</span>What have clients, partners or investors asked you for so far? Is there a deadline?</div>
+        <textarea class="x-in" name="q15" rows="3" placeholder="e.g. a DSO asked for our security documentation by March"></textarea>
+      </div>
+
+      <div class="q-group">Your details</div>
+      <div class="q">
+        <div class="x-row">
+          <label class="x-field"><span>Name <b class="q-req">*</b></span><input class="x-in" name="name" autocomplete="name" required></label>
+          <label class="x-field"><span>Email <b class="q-req">*</b></span><input class="x-in" name="email" type="email" autocomplete="email" required></label>
+          <label class="x-field"><span>Company</span><input class="x-in" name="company" value="Solmag" autocomplete="organization"></label>
+        </div>
+        <p class="q-help" style="margin-top: 14px;">Your answers go only to the SenecAI team and are used only to prepare your assessment. See our <a href="/privacy-policy" style="color:#d5aa4b;font-weight:700;">privacy policy</a>. Your draft is kept in this browser until you send it.</p>
+        <div class="q-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      </div>
+
+      <p class="q-error" id="x-error" hidden></p>
+      <div class="q-nav">
+        <button class="q-btn q-primary" type="submit" id="x-send">Send answers</button>
+      </div>
+    </form>
+
+    <div class="q-wrap" id="x-done" hidden>
+      <div class="q-result">
+        <ul><li>Thank you, your answers have been sent.</li></ul>
+        <p>We will come back with the preliminary assessment. For any question, write to hello@senecai.eu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <div data-screen-label="Footer" style="background: #17160f; color: #faf3e3; border-top: 1px solid rgba(250,243,227,.16);">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 16px clamp(20px, 4vw, 64px); font: 600 11px/1.5 Archivo, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: rgba(250,243,227,.5);"><span>hello@senecai.eu</span><span>SenecAI Compliance S.R.L. · CUI 55377157</span></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById("aicra");
+  var KEY = "senecai-discovery-solmag-v1";
+  var started = Date.now();
+
+  // Draft kept in this browser only.
+  function save() {
+    var data = {};
+    [].forEach.call(form.elements, function (el) {
+      if (!el.name || el.name === "website") return;
+      if (el.type === "checkbox" || el.type === "radio") { if (el.checked) (data[el.name] = data[el.name] || []).push(el.value); }
+      else data[el.name] = el.value;
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  try {
+    var d = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (d) [].forEach.call(form.elements, function (el) {
+      if (!el.name || !(el.name in d)) return;
+      if (el.type === "checkbox" || el.type === "radio") el.checked = d[el.name].indexOf(el.value) > -1;
+      else el.value = d[el.name];
+    });
+  } catch (e) {}
+  form.addEventListener("input", save);
+  form.addEventListener("change", save);
+
+  function val(name) { var el = form.elements[name]; return el ? String(el.value || "").trim() : ""; }
+  function picked(name) {
+    return [].filter.call(form.querySelectorAll('[name="' + name + '"]'), function (el) { return el.checked; })
+      .map(function (el) { return el.value; });
+  }
+  function line(label, v) { return v ? label + ": " + v : ""; }
+
+  function collect() {
+    var A = {
+      1: [line("People", val("q1_team")), line("Turnover 2025", val("q1_turnover")), line("Investor or company with 25%+", picked("q1_group").join(""))],
+      2: [val("q2")],
+      3: [picked("q3").join("; "), line("Other", val("q3_other"))],
+      4: [picked("q4").join("; "), line("Note", val("q4_other"))],
+      5: [picked("q5").join("")],
+      6: [val("q6")],
+      7: [picked("q7").join("; "), line("Linkable to owner", picked("q7_personal").join(""))],
+      8: [picked("q8").join("")],
+      9: [picked("q9").join("; "), line("Other", val("q9_other"))],
+      10: [picked("q10").join("; ")],
+      11: [picked("q11").join(""), line("Units installed", val("q11_units")), line("First installed", val("q11_first"))],
+      12: [val("q12")],
+      13: [val("q13")],
+      14: [picked("q14").join("; ")],
+      15: [val("q15")]
+    };
+    var items = [];
+    [].forEach.call(form.querySelectorAll(".q[data-n]"), function (q) {
+      var n = q.getAttribute("data-n");
+      var text = q.querySelector(".q-text").textContent.replace(/^\d+/, "").trim();
+      var a = A[n].filter(Boolean).join("\n");
+      items.push({ s: q.getAttribute("data-s"), n: n + ".", q: text, a: a || "(no answer)" });
+    });
+    return items;
+  }
+
+  var err = document.getElementById("x-error");
+  var btn = document.getElementById("x-send");
+  function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    err.hidden = true;
+    var name = val("name"), email = val("email");
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      fail("Please add your name and a valid email address so we can reply.");
+      form.elements[name ? "email" : "name"].focus();
+      return;
+    }
+    var items = collect();
+    if (items.filter(function (it) { return it.a !== "(no answer)"; }).length < 3) {
+      fail("Please answer at least a few of the questions before sending.");
+      return;
+    }
+    btn.disabled = true; btn.textContent = "Sending…";
+    fetch("/api/quote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ tool: "aicra", lang: "en", name: name, email: email, company: val("company"),
+        website: val("website"), t: started, items: items })
+    }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.error || "send");
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        form.hidden = true;
+        document.getElementById("x-done").hidden = false;
+        document.getElementById("x-done").scrollIntoView({ behavior: "smooth", block: "center" });
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "Send answers";
+        fail("Sending did not work. Your answers are still here: please try again in a minute, or email them to hello@senecai.eu.");
+      });
+  });
+})();
+</script>
+</body>
+</html>

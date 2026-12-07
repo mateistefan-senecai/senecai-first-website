@@ -40,7 +40,7 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const TITLES = { quick: "Quote request (24h)", discovery: "Discovery brief", aiact: "AI Act scoping", gdpr: "GDPR scoping", cyber: "Cyber scoping" };
+  const TITLES = { quick: "Quote request (24h)", discovery: "Discovery brief", aiact: "AI Act scoping", gdpr: "GDPR scoping", cyber: "Cyber scoping", aicra: "AI Act + CRA preliminary assessment" };
   const tool = Object.prototype.hasOwnProperty.call(TITLES, b.tool) ? b.tool : "quick";
   const lang = b.lang === "ro" ? "ro" : "en";
   const name = oneLine(clean(b.name, 200));
