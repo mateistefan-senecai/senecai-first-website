@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security &amp; data — Actum by SenecAI</title>
 <link rel="canonical" href="https://actum.senecai.eu/security">
-<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.v1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin.v1.woff2" as="font" type="font/woff2" crossorigin>
@@ -198,7 +197,7 @@
 <body>
 
   <!-- Actum's Security & data page, shown at actum.senecai.eu/security by the platform (fetched from /actum-security here).
-       Placeholders P1–P6 (class "tbc") must be filled in before the noindex tag and the draft line go. -->
+       Hosting and database are in the US until the move to Frankfurt; update the sub-processor table then. -->
   <header class="hd">
     <div class="hd-in wrap pad">
       <a href="/" class="logo logo-hd focus"><img src="/assets/hub-mark.v1.png" alt="" width="30" height="31"><span class="lg"><span class="lg-n">Actum <small>by SenecAI</small></span><span class="lg-s">Your AI Act Compliance Workspace</span></span></a>
@@ -221,7 +220,6 @@
       <div class="kicker">Security &amp; data</div>
       <h1>Where your data lives,<br>and who can see it</h1>
       <p>Actum holds information about a company's AI systems, its obligations and the evidence behind them. This page sets out where that data is stored, how each firm's data is kept apart, and what is recorded.</p>
-      <div class="draft">[DRAFT] Remove this line, the highlights and the noindex tag once P1–P6 are filled in.</div>
     </div>
   </section>
 
@@ -236,7 +234,7 @@
             <li>Every law firm, consultancy and company is a separate organisation in Actum.</li>
             <li>Separation is enforced by PostgreSQL row-level security. Every request runs under a restricted database role that cannot bypass it.</li>
             <li>Automated tests try to read, change and insert data across organisations at the database level, and must fail.</li>
-            <li>SenecAI's own accounts cannot see a law firm's workspace or its clients. <span class="tbc">[P1] Direct access to the production database is limited to [names / roles], for maintenance only.</span></li>
+            <li>SenecAI's own accounts cannot see a law firm's workspace or its clients. Direct access to the production database is limited to one member of SenecAI's technical team, for maintenance only.</li>
           </ul>
         </div>
         <div class="card">
@@ -278,12 +276,12 @@
       <table class="sp">
         <thead><tr><th>Provider</th><th>Purpose</th><th>Location</th></tr></thead>
         <tbody>
-          <tr><td>Vercel Inc.</td><td>Hosting of the application</td><td><span class="tbc">[P2] [Vercel function region, e.g. Frankfurt, Germany (fra1)]</span></td></tr>
-          <tr><td>Neon (Databricks)</td><td>Database, including uploaded evidence files</td><td><span class="tbc">[P3] [Neon region, e.g. Frankfurt, Germany (AWS eu-central-1)]</span></td></tr>
+          <tr><td>Vercel Inc.</td><td>Hosting of the application</td><td>United States (Washington, D.C.). Moving to Frankfurt, Germany, before use with real client data.</td></tr>
+          <tr><td>Neon (Databricks)</td><td>Database, including uploaded evidence files</td><td>United States (N. Virginia). Moving to Frankfurt, Germany, before use with real client data.</td></tr>
           <tr><td>Resend</td><td>Transactional email (invitations, password resets, notifications)</td><td>EU (Ireland)</td></tr>
         </tbody>
       </table>
-      <p class="note">Data is encrypted in transit (TLS) and at rest by the providers. <span class="tbc">[P4] The database can be restored to any point in the last [N days].</span></p>
+      <p class="note">Data is encrypted in transit (TLS) and at rest by the providers. During the pilot, clients work with test or fictitious data.</p>
     </div>
   </section>
 
@@ -321,15 +319,15 @@
           <h3>Roles under the GDPR</h3>
           <ul>
             <li>For the data a firm or company enters, SenecAI Compliance S.R.L. acts as processor, on that organisation's instructions.</li>
-            <li><span class="tbc">[P5] A data processing agreement (Art. 28 GDPR), with this list of sub-processors, is available on request.</span></li>
-            <li><span class="tbc">[P6] Client data is deleted within [N] days after the end of the subscription, or earlier on request.</span></li>
+            <li>A data processing agreement (Art. 28 GDPR), with this list of sub-processors, is available on request.</li>
+            <li>Client data is deleted within 30 days after the end of the subscription, or earlier on request.</li>
           </ul>
         </div>
         <div class="card">
           <h3>Before production use</h3>
           <ul>
-            <li>The pilot runs under a short test agreement. Each pilot client chooses whether to use real or fictitious data.</li>
-            <li>Planned before real client data: two-step sign-in, signing out all sessions after a password reset, evidence files in EU object storage with a virus scan, and retention set per client.</li>
+            <li>The pilot runs under a short test agreement, with test or fictitious data.</li>
+            <li>Planned before real client data: the application and database in Frankfurt (EU), two-step sign-in, signing out all sessions after a password reset, evidence files in EU object storage with a virus scan, and retention set per client.</li>
           </ul>
         </div>
       </div>
