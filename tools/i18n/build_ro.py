@@ -84,6 +84,11 @@ def relink(s, name):
     s = re.sub(r'(src|href)="(assets/|favicon)', r'\1="../\2', s)
     s = s.replace('src="../assets/checkers.v4.js"', 'src="../assets/checkers.ro.v3.js"')
     s = s.replace('src="../assets/quote.v7.js"', 'src="../assets/quote.ro.v7.js"')
+    if name == "governance-hub.html":
+        # The Romanian spot and its poster.
+        n = s.count("assets/actum-in-motion-en")
+        s = s.replace("assets/actum-in-motion-en", "assets/actum-in-motion-ro")
+        assert n == 2, "Actum spot: expected a poster and a video to swap to Romanian"
     if name == "index.html":
         s = re.sub(r'(<h1 class="ink-h1"[^>]*>)\s*Conformitate <span style="color: #d5aa4b;">digitală UE</span><br class="hero-break"> pentru startup-uri și IMM-uri',
                    r'\1\n        <span style="color: #d5aa4b;">Conformitate</span> digitală UE<br class="hero-break"> pentru startup-uri și <span style="white-space: nowrap;">IMM-uri</span>', s)
