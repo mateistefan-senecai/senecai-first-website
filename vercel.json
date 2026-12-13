@@ -191,6 +191,16 @@
       "source": "/prospecting/",
       "destination": "https://claude.ai/artifact/GDwNPgyXkdUr7GznFCRSfC",
       "permanent": false
+    },
+    {
+      "source": "/admin-hub",
+      "destination": "https://claude.ai/artifact/QuF5AMgrsNA5MKGFPkS1E3",
+      "permanent": false
+    },
+    {
+      "source": "/admin-hub/",
+      "destination": "https://claude.ai/artifact/QuF5AMgrsNA5MKGFPkS1E3",
+      "permanent": false
     }
   ]
 }

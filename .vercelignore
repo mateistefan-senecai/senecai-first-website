@@ -1,1 +1,6 @@
 tools/
+data/cal/
+data/crm/
+data/db/
+data/xlsx/
+data/calendar_calls.json
