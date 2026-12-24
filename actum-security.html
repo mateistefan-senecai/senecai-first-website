@@ -197,7 +197,8 @@
 <body>
 
   <!-- Actum's Security & data page, shown at actum.senecai.eu/security by the platform (fetched from /actum-security here).
-       Hosting and database are in the US until the move to Frankfurt; update the sub-processor table then. -->
+       Hosting and database moved from the US to Frankfurt on 24 Dec 2026. Once the old US database is deleted, remove the
+       sentence about the backup copy under the sub-processor table. -->
   <header class="hd">
     <div class="hd-in wrap pad">
       <a href="/" class="logo logo-hd focus"><img src="/assets/hub-mark.v1.png" alt="" width="30" height="31"><span class="lg"><span class="lg-n">Actum <small>by SenecAI</small></span><span class="lg-s">Your AI Act Compliance Workspace</span></span></a>
@@ -261,7 +262,7 @@
             <li>Classifications, obligations and dates come from a versioned legal content library, stored separately from client data.</li>
             <li>The same answers and the same content version always give the same result, and every result cites its article.</li>
             <li>No AI model decides a classification or an obligation.</li>
-            <li>No client data is sent to an AI provider. If AI drafting is added, it will run in the EU, with no training on client data, and the provider will be listed below.</li>
+            <li>AI is used only for the optional pre-fill of the AI inventory. It suggests descriptions from material a user chooses to submit, and a person checks them before saving. The provider, listed below, does not train on this data.</li>
           </ul>
         </div>
       </div>
@@ -276,12 +277,13 @@
       <table class="sp">
         <thead><tr><th>Provider</th><th>Purpose</th><th>Location</th></tr></thead>
         <tbody>
-          <tr><td>Vercel Inc.</td><td>Hosting of the application</td><td>United States (Washington, D.C.). Moving to Frankfurt, Germany, before use with real client data.</td></tr>
-          <tr><td>Neon (Databricks)</td><td>Database, including uploaded evidence files</td><td>United States (N. Virginia). Moving to Frankfurt, Germany, before use with real client data.</td></tr>
+          <tr><td>Vercel Inc.</td><td>Hosting of the application</td><td>EU (Frankfurt, Germany)</td></tr>
+          <tr><td>Neon (Databricks)</td><td>Database, including uploaded evidence files</td><td>EU (Frankfurt, Germany)</td></tr>
           <tr><td>Resend</td><td>Transactional email (invitations, password resets, notifications)</td><td>EU (Ireland)</td></tr>
+          <tr><td>Anthropic</td><td>Claude, for the optional pre-fill of the AI inventory: only the web page, text or PDF a user chooses to submit</td><td>Processing is not limited to the EU</td></tr>
         </tbody>
       </table>
-      <p class="note">Data is encrypted in transit (TLS) and at rest by the providers. During the pilot, clients work with test or fictitious data.</p>
+      <p class="note">Data is encrypted in transit (TLS) and at rest by the providers. During the pilot, clients work with test or fictitious data. The database moved from the United States to Frankfurt on 24 December 2026; the earlier copy in the United States is kept briefly as a backup and then deleted.</p>
     </div>
   </section>
 
@@ -327,7 +329,7 @@
           <h3>Before production use</h3>
           <ul>
             <li>The pilot runs under a short test agreement, with test or fictitious data.</li>
-            <li>Planned before real client data: the application and database in Frankfurt (EU), two-step sign-in, signing out all sessions after a password reset, evidence files in EU object storage with a virus scan, and retention set per client.</li>
+            <li>Planned before real client data: two-step sign-in, signing out all sessions after a password reset, evidence files in EU object storage with a virus scan, and retention set per client.</li>
           </ul>
         </div>
       </div>
