@@ -46,7 +46,7 @@ PDF-ul a fost publicat în august 2026 sub denumirea anterioară a companiei, de
 
 ## Autor {#author}
 
-Raportul a fost scris de [Matei Ștefan](/ro/matei-stefan), fondatorul SenecAI Compliance. Este consultant juridic și oferă consultanță privind AI Act și GDPR.
+Raportul a fost scris de [Matei Ștefan](@founder), fondatorul SenecAI Compliance. Este consultant juridic și oferă consultanță privind AI Act și GDPR.
 
 ## Contact {#contact}
 

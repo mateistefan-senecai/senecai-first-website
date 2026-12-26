@@ -16,7 +16,10 @@ PAGES = {
     "finance": ("guides/ai-act-financial-services", "ghiduri/ai-act-servicii-financiare"),
     "rulebook": ("guides/ai-act-gdpr-nis2-dora-cra", "ghiduri/ai-act-gdpr-nis2-dora-cra"),
 }
+# Written but not published: no page, no sitemap entry, and links go to the team section instead.
+# To publish: empty this set, link the footer and the homepage team card to it, and rebuild.
+HELD = {"founder"}
 GUIDES = ["roles", "recruitment", "biometrics", "article50", "finance", "rulebook"]
 SERVICES = ["ai-act-service", "gdpr-service"]
-EN_TO_RO = {en: ro for en, ro in PAGES.values()}
-RO_TO_EN = {ro: en for en, ro in PAGES.values()}
+EN_TO_RO = {en: ro for k, (en, ro) in PAGES.items() if k not in HELD}
+RO_TO_EN = {ro: en for k, (en, ro) in PAGES.items() if k not in HELD}

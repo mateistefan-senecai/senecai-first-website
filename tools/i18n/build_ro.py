@@ -22,7 +22,7 @@ from ro_pages import PAGES as T            # noqa: E402
 from ro_checkers import CHECKERS as TJS, RAW, REF_START, ref    # noqa: E402
 from ro_quote import QUOTE as TQ        # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "tools", "pages"))
-from registry import PAGES as OWN_TEXT, EN_TO_RO    # noqa: E402  (pages written separately in each language)
+from registry import EN_TO_RO    # noqa: E402  (pages written separately in each language)
 
 PAGE_FILES = ["index.html", "regulations-covered.html", "governance-hub.html", "resources.html",
               "legal-notice.html", "privacy-policy.html", "terms-of-use.html",
@@ -170,9 +170,9 @@ def seo_block(s, page, lang):
         + SEO_END)
 
 def homepage_ld(lang):
-    """Organization and founder, with the same @id values as on the founder page."""
+    """Organization and founder, with the same @id values on every page."""
     from build_pages import ld, organization, person
-    return ld(organization(), person(lang, award=True))
+    return ld(organization(), person(lang))
 
 def strip_seo(s):
     """Removes the generated head block (and the older bare hreflang pair) before re-running."""
@@ -184,7 +184,7 @@ EXTRA_PAGES = ["academy"]
 
 def sitemap():
     urls = []
-    for name in PAGE_FILES + [p + ".html" for p in EXTRA_PAGES + [en for en, ro in OWN_TEXT.values()]]:
+    for name in PAGE_FILES + [p + ".html" for p in EXTRA_PAGES + list(EN_TO_RO)]:
         if name in UNLISTED:
             continue
         page = name.replace(".html", "")

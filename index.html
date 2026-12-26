@@ -35,7 +35,7 @@
    "logo": "https://www.senecai.eu/assets/senecai-logo-v2.png",
    "email": "hello@senecai.eu",
    "founder": {
-    "@id": "https://www.senecai.eu/matei-stefan#person"
+    "@id": "https://www.senecai.eu/#matei-stefan"
    },
    "sameAs": [
     "https://www.linkedin.com/company/senecai-consulting/"
@@ -43,11 +43,11 @@
   },
   {
    "@type": "Person",
-   "@id": "https://www.senecai.eu/matei-stefan#person",
+   "@id": "https://www.senecai.eu/#matei-stefan",
    "name": "Matei Ștefan",
    "alternateName": "Matei Stefan",
    "jobTitle": "Founder & Legal Consultant",
-   "url": "https://www.senecai.eu/matei-stefan",
+   "url": "https://www.senecai.eu/#team",
    "image": "https://www.senecai.eu/assets/team/matei-stefan.jpg",
    "worksFor": {
     "@id": "https://www.senecai.eu/#organization"
@@ -55,8 +55,7 @@
    "sameAs": [
     "https://www.linkedin.com/in/matei%C8%99tefan/",
     "https://theaiactguy.substack.com/"
-   ],
-   "award": "Digital Services Excellence Award, FACTORY 4.0 Awards & Gala 2026"
+   ]
   }
  ]
 }
@@ -176,10 +175,6 @@
   .team-body { display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 24px; }
   .team-name { font: 800 30px/1.05 Archivo, sans-serif; letter-spacing: -.02em; }
   .team-role { font: 600 13px/1.4 Archivo, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #8a6a1f; }
-  .team-name a:hover { color: #8a6a1f; }
-  .team-link { align-self: flex-start; font: 600 14px/1.45 Archivo, sans-serif; color: #4a453e; text-decoration: underline; text-underline-offset: 3px; }
-  .team-link:hover { color: #8a6a1f; }
-  .team-name a:focus-visible, .team-link:focus-visible { outline: 2px solid #d5aa4b; outline-offset: 2px; }
   .team-bio-btn { all: unset; box-sizing: border-box; align-self: flex-start; margin-top: 8px; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; cursor: pointer; font: 700 12px/1 Archivo, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #201e1d; border: 1px solid #201e1d; transition: background .18s ease, color .18s ease, border-color .18s ease; }
   .team-bio-btn::after { content: "+"; font-size: 16px; letter-spacing: 0; }
   .team-bio-btn[aria-expanded="true"]::after { content: "\2212"; }
@@ -735,9 +730,8 @@
       <div role="listitem" class="team-card">
         <img class="team-photo" src="assets/team/matei-stefan.jpg" alt="Matei Ștefan" width="320" height="320" loading="lazy">
         <div class="team-body">
-          <div class="team-name"><a href="/matei-stefan">Matei Ștefan</a></div>
+          <div class="team-name">Matei Ștefan</div>
           <div class="team-role">Founder &amp; Legal Consultant</div>
-          <a class="team-link" href="/matei-stefan">Digital Services Excellence Award 2026</a>
           <button class="team-bio-btn" type="button" aria-expanded="false" aria-controls="bio-matei-stefan">Bio</button>
           <div id="bio-matei-stefan" class="team-bio" hidden>Matei is a legal professional working at the intersection of AI, regulation and innovation. He worked within the European Parliament during the negotiation of the EU AI Act, and his background includes the United Nations and corporate legal tech, where he supported compliance, risk management and operational implementation. As Founder of SenecAI, he helps EU startups and SMEs adapt to life under the AI Act through structured compliance consulting, risk classification, governance design and audit-ready documentation.</div>
         </div>
@@ -993,7 +987,6 @@
         <a class="footer-link" href="#support">Support</a>
         <a class="footer-link" href="#team">Team</a>
         <a class="footer-link" href="#faq">FAQ</a>
-        <a class="footer-link" href="/matei-stefan">Matei Ștefan</a>
         <a class="footer-link" href="/guides">Guides</a>
         <a class="footer-link" href="/global-ai-policy-report">Global AI Policy Report</a>
       </div>

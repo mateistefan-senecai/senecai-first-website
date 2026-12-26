@@ -10,16 +10,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 CONTENT = os.path.join(HERE, "content")
 sys.path.insert(0, HERE)
-from registry import PAGES, GUIDES, SERVICES  # noqa: E402
+from registry import PAGES, HELD, GUIDES, SERVICES  # noqa: E402
 
 BASE = "https://www.senecai.eu"
-ORG, PERSON = BASE + "/#organization", BASE + "/matei-stefan#person"
+ORG, PERSON = BASE + "/#organization", BASE + "/#matei-stefan"
 LOGO = BASE + "/assets/senecai-logo-v2.png"
 AWARD = "Digital Services Excellence Award, FACTORY 4.0 Awards & Gala 2026"
 esc = lambda t: html.escape(t, quote=False)
 
 
 def path(key, lang):
+    if key in HELD:  # not published yet: links go to the team section of the homepage
+        return ("/" if lang == "en" else "/ro") + "#team"
     en, ro = PAGES[key]
     return "/" + en if lang == "en" else "/ro/" + ro
 
@@ -35,7 +37,7 @@ def person(lang, full=False, award=False):
     """full: the founder page, which shows the credential and subjects. award: only on pages that show it."""
     p = {"@type": "Person", "@id": PERSON, "name": "Matei Ștefan", "alternateName": "Matei Stefan",
          "jobTitle": "Founder & Legal Consultant" if lang == "en" else "Fondator și consultant juridic",
-         "url": BASE + "/matei-stefan", "image": BASE + "/assets/team/matei-stefan.jpg",
+         "url": BASE + path("founder", lang), "image": BASE + "/assets/team/matei-stefan.jpg",
          "worksFor": {"@id": ORG},
          "sameAs": ["https://www.linkedin.com/in/matei%C8%99tefan/", "https://theaiactguy.substack.com/"]}
     if award:
@@ -228,7 +230,7 @@ def founder(lang, today):
       <p class="pg-lead">{esc(" ".join(d["intro"]))}</p>
     </div><img src="/assets/team/matei-stefan.jpg" alt="{html.escape(d["photo_alt"])}" width="320" height="320"></div></div>
   </div>
-  <div class="bg-black pg-body" data-screen-label="Founder content"><div class="pg">
+  <div class="pg-body" data-screen-label="Founder content"><div class="pg">
 {body}
   </div></div>
 <script>
@@ -275,7 +277,7 @@ def hero(crumbs, eyebrow, h1, lead, meta=""):
 
 
 def body_band(inner, wide=False):
-    return f'  <div class="bg-black pg-body" data-screen-label="Page content"><div class="pg{" pg-wide" if wide else ""}">\n{inner}\n  </div></div>\n'
+    return f'  <div class="pg-body" data-screen-label="Page content"><div class="pg{" pg-wide" if wide else ""}">\n{inner}\n  </div></div>\n'
 
 
 def report(lang, today):
@@ -410,6 +412,8 @@ RENDER = {"founder": founder, "report": report, "guides": guides_index,
 def build(check=False):
     today = datetime.date.today().isoformat()
     for key in PAGES:
+        if key in HELD:
+            continue
         fn = RENDER[key]
         for lang in ("en", "ro"):
             title, desc, head, main = fn(lang, today)

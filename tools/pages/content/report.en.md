@@ -46,7 +46,7 @@ The PDF was published in August 2026 under the company's earlier name, which is 
 
 ## Author {#author}
 
-The report was written by [Matei Ștefan](/matei-stefan), founder of SenecAI Compliance. He is a legal consultant who advises on the EU AI Act and the GDPR.
+The report was written by [Matei Ștefan](@founder), founder of SenecAI Compliance. He is a legal consultant who advises on the EU AI Act and the GDPR.
 
 ## Contact {#contact}
 
