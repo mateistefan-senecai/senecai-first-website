@@ -1,14 +1,13 @@
 /* Website statistics through Plausible (no cookies, nothing stored on the visitor's device).
  *
- * SWITCHED OFF while PLAUSIBLE_SRC is empty: nothing is loaded and nothing is sent.
- * To switch on, once the privacy policy naming Plausible is live, paste the script address from
- * Plausible (Site settings > General > Site installation), like https://plausible.io/js/pa-xxxx.js,
- * and rename this file (v2, ...), because /assets/* is cached as immutable.
+ * Runs on www.senecai.eu only, so it starts when this file is released to production. Release it
+ * together with the privacy policy that names Plausible. To switch off, empty PLAUSIBLE_SRC and
+ * rename this file (v2, ...), because /assets/* is cached as immutable.
  *
  * Each event sends its name and the page address only. Never add names, emails, companies, form
  * text or checker answers. Events and goals are listed in tools/analytics/README.md. */
 (function () {
-  var PLAUSIBLE_SRC = "";
+  var PLAUSIBLE_SRC = "https://plausible.io/js/pa-TIRRvpt2HckUc88NIg2Na.js";
   var HOST = "www.senecai.eu"; // previews and local copies are not counted
   var KEEP = /^(utm_(source|medium|campaign|content|term)|ref|source)$/;
 

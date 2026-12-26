@@ -1,7 +1,7 @@
-# Activity tracking (Plausible, switched off)
+# Activity tracking (Plausible, live once released)
 
-The code is `assets/analytics.v1.js`, loaded by every public page. It loads and sends nothing until
-`PLAUSIBLE_SRC` is filled in, which happens only together with the privacy policy text below.
+The code is `assets/analytics.v1.js`, loaded by every public page. It counts `www.senecai.eu` only, so
+nothing is sent until it is released to production, together with the privacy policy text below.
 
 Not deployed: `tools/` is in `.vercelignore`. Facts checked on the providers' own pages on 26 December 2026.
 

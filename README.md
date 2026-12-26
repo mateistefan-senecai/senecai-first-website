@@ -104,8 +104,8 @@ Plain static HTML. No build step, no framework; the only dependencies are `nodem
   Both languages are **generated** by `_src/build.py` in the separate "SenecAI Academy/website" project (copy lives in its
   `EN`/`RO` dictionaries), not by `tools/i18n/build_ro.py`; that script only lists them in `sitemap.xml` (`EXTRA_PAGES`).
   Linked as "Academy" in the top nav of every page.
-- Website statistics — `assets/analytics.v1.js` (Plausible), **switched off** until its script address is
-  filled in. Events, setup and the privacy policy draft are in `tools/analytics/README.md`. The script
+- Website statistics — `assets/analytics.v1.js` (Plausible), counts
+  `www.senecai.eu` only, so nothing is sent before release. Events, setup and the privacy policy draft are in `tools/analytics/README.md`. The script
   tag is part of the generated head block, except on the unlisted pages; the Academy pages carry it too.
 - `404.html` — served by Vercel for unknown URLs; all its links are root-absolute.
 - Contact form — in the "Ready to get compliant?" band on every page. `assets/contact-form.v2.js`
