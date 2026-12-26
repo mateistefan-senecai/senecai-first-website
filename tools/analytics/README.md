@@ -60,7 +60,7 @@ Now in `privacy-policy.html` and its Romanian build. Release it together with th
 
 **2. Categories of personal data**, add:
 
-> **Website usage data:** the page visited, the referring website, approximate location (country, region, city), browser, operating system and device type, and actions such as sending a form, starting or completing a compliance checker, downloading our report or clicking a booking link. We do not record what you type or your checker answers in our statistics.
+> **Website usage data:** the page visited, how far you scroll and how long you spend on the page, the referring website, approximate location (country, region, city), browser, operating system and device type, and actions such as sending a form, starting or completing a compliance checker, downloading our report or clicking a booking link. We do not record what you type or your checker answers in our statistics.
 >
 > **Technical data:** your IP address and the request details your browser sends, processed by our hosting provider to deliver and protect the website.
 
@@ -92,7 +92,7 @@ and replace "These providers may process data outside…" with:
 
 **2. Categorii de date cu caracter personal**, de adăugat:
 
-> **Date privind utilizarea website-ului:** pagina vizitată, website-ul de proveniență, locația aproximativă (țară, regiune, oraș), browserul, sistemul de operare și tipul dispozitivului, precum și acțiuni precum trimiterea unui formular, începerea sau finalizarea unui verificator de conformitate, descărcarea raportului nostru ori accesarea unui link de programare. Statisticile noastre nu includ textul pe care îl introduceți și nici răspunsurile din verificatoare.
+> **Date privind utilizarea website-ului:** pagina vizitată, cât de mult derulați și cât timp petreceți pe pagină, website-ul de proveniență, locația aproximativă (țară, regiune, oraș), browserul, sistemul de operare și tipul dispozitivului, precum și acțiuni precum trimiterea unui formular, începerea sau finalizarea unui verificator de conformitate, descărcarea raportului nostru ori accesarea unui link de programare. Statisticile noastre nu includ textul pe care îl introduceți și nici răspunsurile din verificatoare.
 >
 > **Date tehnice:** adresa IP și detaliile solicitării transmise de browser, prelucrate de furnizorul nostru de găzduire pentru a afișa și a proteja website-ul.
 
