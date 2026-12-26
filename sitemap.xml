@@ -140,4 +140,94 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/global-ai-policy-report"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/raport-global-politici-ai"/>
   </url>
+  <url>
+    <loc>https://www.senecai.eu/eu-ai-act-compliance</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/eu-ai-act-compliance"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/conformitate-ai-act"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/ro/conformitate-ai-act</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/eu-ai-act-compliance"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/conformitate-ai-act"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/gdpr-compliance</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/gdpr-compliance"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/conformitate-gdpr"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/ro/conformitate-gdpr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/gdpr-compliance"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/conformitate-gdpr"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/guides</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/guides"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/ghiduri"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/ro/ghiduri</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/guides"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/ghiduri"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/guides/ai-act-provider-vs-deployer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/guides/ai-act-provider-vs-deployer"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/ghiduri/furnizor-sau-implementator-ai-act"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/ro/ghiduri/furnizor-sau-implementator-ai-act</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/guides/ai-act-provider-vs-deployer"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/ghiduri/furnizor-sau-implementator-ai-act"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/guides/ai-in-recruitment-high-risk</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/guides/ai-in-recruitment-high-risk"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/ghiduri/ai-in-recrutare-risc-ridicat"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/ro/ghiduri/ai-in-recrutare-risc-ridicat</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/guides/ai-in-recruitment-high-risk"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/ghiduri/ai-in-recrutare-risc-ridicat"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/guides/ai-act-biometrics-emotion-recognition</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/guides/ai-act-biometrics-emotion-recognition"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/ghiduri/ai-act-biometrie-recunoasterea-emotiilor"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/ro/ghiduri/ai-act-biometrie-recunoasterea-emotiilor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/guides/ai-act-biometrics-emotion-recognition"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/ghiduri/ai-act-biometrie-recunoasterea-emotiilor"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/guides/ai-act-article-50-transparency</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/guides/ai-act-article-50-transparency"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/ghiduri/transparenta-articolul-50-ai-act"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/ro/ghiduri/transparenta-articolul-50-ai-act</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/guides/ai-act-article-50-transparency"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/ghiduri/transparenta-articolul-50-ai-act"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/guides/ai-act-financial-services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/guides/ai-act-financial-services"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/ghiduri/ai-act-servicii-financiare"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/ro/ghiduri/ai-act-servicii-financiare</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/guides/ai-act-financial-services"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/ghiduri/ai-act-servicii-financiare"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/guides/ai-act-gdpr-nis2-dora-cra</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/guides/ai-act-gdpr-nis2-dora-cra"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/ghiduri/ai-act-gdpr-nis2-dora-cra"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/ro/ghiduri/ai-act-gdpr-nis2-dora-cra</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/guides/ai-act-gdpr-nis2-dora-cra"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/ghiduri/ai-act-gdpr-nis2-dora-cra"/>
+  </url>
 </urlset>

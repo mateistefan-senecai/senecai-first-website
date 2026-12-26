@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 CONTENT = os.path.join(HERE, "content")
 sys.path.insert(0, HERE)
-from registry import PAGES  # noqa: E402
+from registry import PAGES, GUIDES, SERVICES  # noqa: E402
 
 BASE = "https://www.senecai.eu"
 ORG, PERSON = BASE + "/#organization", BASE + "/matei-stefan#person"
@@ -98,6 +98,30 @@ def link(label, url):
 
 
 # ---------------------------------------------------------------- Markdown
+# Legal sources used in more than one text, written as [label](%name).
+LEX = "https://eur-lex.europa.eu/legal-content/{L}/TXT/?uri=CELEX:"
+SOURCES = {
+    "aia": LEX + "02024R1689-20260727", "omnibus": LEX + "32026R1744", "gdpr": LEX + "32016R0679",
+    "nis2": LEX + "32022L2555", "dora": LEX + "32022R2554", "dorarts": LEX + "32025R0301",
+    "cra": LEX + "32024R2847", "ccd": LEX + "32023L2225", "schufa": "https://curia.europa.eu/juris/liste.jsf?num=C-634/21",
+    "hr": "https://digital-strategy.ec.europa.eu/en/library/draft-commission-guidelines-classification-high-risk-ai-systems",
+    "proh": "https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act",
+    "t50": "https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems",
+    "code": "https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content",
+    "law190": "https://legislatie.just.ro/Public/DetaliiDocument/203151",
+    "dec174": "https://legislatie.just.ro/public/detaliidocument/206331",
+    "oug155": "https://legislatie.just.ro/public/DetaliiDocument/293121",
+    "law124": "https://legislatie.just.ro/Public/DetaliiDocumentAfis/299675",
+}
+
+
+def resolve(text, lang):
+    """Link targets: @key is a page in the registry, @/page any other page of the site, %name a source."""
+    text = re.sub(r"\]\(@/([a-z0-9-]+)\)", lambda m: f"]({B_path(m.group(1), lang)})", text)
+    text = re.sub(r"\]\(@([a-z0-9-]+)\)", lambda m: f"]({path(m.group(1), lang)})", text)
+    return re.sub(r"\]\(%([a-z0-9]+)\)", lambda m: f"]({SOURCES[m.group(1)].replace('{L}', lang.upper())})", text)
+
+
 def inline(t):
     t = esc(t)
     t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}"{ext(m.group(2))}>{m.group(1)}</a>', t)
@@ -256,7 +280,7 @@ def body_band(inner, wide=False):
 
 def report(lang, today):
     m, md = read_md(f"report.{lang}.md")
-    body, toc = render_md(md)
+    body, toc = render_md(resolve(md, lang))
     body = body.replace("<p>{{ranking}}</p>", ranking(lang))
     res = "Resources" if lang == "en" else "Resurse"
     bc, bl = breadcrumbs([(res, B_path("resources", lang)), (m["h1"], None)], lang)
@@ -275,7 +299,112 @@ def B_path(page, lang):
     return B.page_path(page, lang)
 
 
-RENDER = {"founder": founder, "report": report}
+# ---------------------------------------------------------------- guides and service pages
+MONTHS = {"en": "January February March April May June July August September October November December".split(),
+          "ro": "ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie".split()}
+T = {
+    "en": {"guides": "Guides", "resources": "Resources", "hub": "Regulations covered", "by": "By", "role": "Founder & Legal Consultant",
+           "pub": "Published", "upd": "Updated", "checker": {"ai-act-checker": "Check your AI Act position", "eu-compliance-checker": "Check which EU laws apply"},
+           "quote": "Get a quote", "call": "Book an intro call", "next": "Read next", "guide": "Guide", "read": "Read the guide",
+           "service": {"ai-act-service": "EU AI Act compliance", "gdpr-service": "GDPR compliance"}, "service_tag": "Our service",
+           "service_text": {"ai-act-service": "What the AI Act asks of your company, by when, and how we work.",
+                            "gdpr-service": "What the GDPR asks of your company, what we deliver and how we work."},
+           "service_read": "See the service", "help": "Need help with this?", "start": "Where to start",
+           "service_close": "Tell us what you build or use, and we reply with a quote within 24 hours. If you prefer to talk first, book a free intro call.",
+           "note": "This guide is general information, not legal advice on a specific case."},
+    "ro": {"guides": "Ghiduri", "resources": "Resurse", "hub": "Reglementări acoperite", "by": "De", "role": "Fondator și consultant juridic",
+           "pub": "Publicat", "upd": "Actualizat", "checker": {"ai-act-checker": "Verificați situația privind AI Act", "eu-compliance-checker": "Verificați ce legi UE se aplică"},
+           "quote": "Cereți o ofertă", "call": "Programați o discuție", "next": "Citiți și", "guide": "Ghid", "read": "Citiți ghidul",
+           "service": {"ai-act-service": "Conformitate AI Act", "gdpr-service": "Consultanță GDPR"}, "service_tag": "Serviciul nostru",
+           "service_text": {"ai-act-service": "Ce cere AI Act firmei dumneavoastră, până când și cum lucrăm.",
+                            "gdpr-service": "Ce cere GDPR firmei dumneavoastră, ce primiți și cum lucrăm."},
+           "service_read": "Vedeți serviciul", "help": "Aveți nevoie de ajutor?", "start": "De unde începeți",
+           "service_close": "Spuneți-ne ce construiți sau ce folosiți și vă răspundem cu o ofertă în 24 de ore. Dacă preferați să discutăm mai întâi, programați un apel introductiv gratuit.",
+           "note": "Acest ghid oferă informații generale, nu consultanță juridică pentru un caz concret."},
+}
+CALL = "https://calendly.com/senecai-consulting/30min"
+
+
+def day(iso, lang):
+    y, m, d = map(int, iso.split("-"))
+    return f"{d} {MONTHS[lang][m - 1]} {y}"
+
+
+def button(label, url, alt=False):
+    return f'<a class="pg-btn{" alt" if alt else ""}" href="{html.escape(url)}"{ext(url)}><span>{esc(label)}</span><span aria-hidden="true">→</span></a>'
+
+
+def card(tag, title, text, go, url):
+    return f'<a class="pg-card" href="{url}"><em>{esc(tag)}</em><b>{esc(title)}</b><span>{esc(text)}</span><i>{esc(go)} →</i></a>'
+
+
+def guide_card(key, lang):
+    m, _ = read_md(f"guide-{key}.{lang}.md")
+    return card(T[lang]["guide"], m["h1"], m["card"], T[lang]["read"], path(key, lang))
+
+
+def closing(text, m, lang):
+    """The last box of a guide or service page: what we do, then quote, intro call and checker."""
+    t = T[lang]
+    return (f'<div class="pg-box" id="contact"><h2>{esc(t["help"])}</h2><p>{esc(text)}</p><div class="pg-btns">'
+            + button(t["quote"], B_path("get-a-quote", lang)) + button(t["call"], CALL, True)
+            + button(t["checker"][m["checker"]], B_path(m["checker"], lang), True) + "</div></div>")
+
+
+def guide(key):
+    def render(lang, today):
+        t = T[lang]
+        m, md = read_md(f"guide-{key}.{lang}.md")
+        body, toc = render_md(resolve(md, lang))
+        bc, bl = breadcrumbs([(t["resources"], B_path("resources", lang)), (t["guides"], path("guides", lang)), (m["h1"], None)], lang)
+        meta = (f'\n      <p class="pg-meta">{t["by"]} <a href="{path("founder", lang)}" rel="author">Matei Ștefan</a>, {esc(t["role"])}<br>'
+                f'{t["pub"]} <time datetime="{m["published"]}">{day(m["published"], lang)}</time>'
+                f' · {t["upd"]} <time datetime="{m["updated"]}">{day(m["updated"], lang)}</time></p>')
+        s = m["service"]
+        cards = "\n".join([card(t["service_tag"], t["service"][s], t["service_text"][s], t["service_read"], path(s, lang))]
+                          + [guide_card(k, lang) for k in m["related"].split(", ")])
+        url = BASE + path(key, lang)
+        node = {"@type": "Article", "@id": url + "#article", "headline": m["h1"], "description": m["description"], "url": url,
+                "mainEntityOfPage": url, "inLanguage": lang, "datePublished": m["published"], "dateModified": m["updated"],
+                "image": BASE + "/assets/og-image.v1.png", "author": {"@id": PERSON}, "publisher": {"@id": ORG}}
+        return (m["title"], m["description"], ld(organization(), person(lang), node, bl),
+                hero(bc, t["guide"], m["h1"], m["lead"], meta)
+                + body_band(f'{toc_html(toc, lang)}\n{body}\n{closing(m["closing"], m, lang)}\n<h2 id="next">{t["next"]}</h2>\n'
+                            f'<div class="pg-cards">{cards}</div>\n<p class="pg-note">{t["note"]}</p>'))
+    return render
+
+
+def service(key):
+    def render(lang, today):
+        t = T[lang]
+        m, md = read_md(f"service-{key}.{lang}.md")
+        body, toc = render_md(resolve(md, lang))
+        bc, bl = breadcrumbs([(t["hub"], B_path("regulations-covered", lang)), (m["crumb"], None)], lang)
+        cards = "\n".join(guide_card(k, lang) for k in m["guides"].split(", "))
+        return (m["title"], m["description"], ld(organization(), person(lang), bl),
+                hero(bc, m["eyebrow"], m["h1"], m["lead"])
+                + body_band(f'{toc_html(toc, lang)}\n{body}\n{closing(t["service_close"], m, lang)}\n<h2 id="guides">{t["guides"]}</h2>\n'
+                            f'<div class="pg-cards">{cards}</div>'))
+    return render
+
+
+def guides_index(lang, today):
+    t, en = T[lang], lang == "en"
+    title = "EU AI Act guides for companies | SenecAI Compliance" if en else "Ghiduri AI Act pentru companii | SenecAI Compliance"
+    h1 = "EU AI Act guides" if en else "Ghiduri despre AI Act"
+    desc = ("Plain-language guides to the EU AI Act: roles, recruitment, biometrics, transparency, financial services, and how it fits with GDPR, NIS2, DORA and the CRA."
+            if en else "Ghiduri clare despre AI Act: roluri, recrutare, biometrie, transparență, servicii financiare și legătura cu GDPR, NIS2, DORA și CRA.")
+    lead = ("Six guides answer the questions companies ask most about the EU AI Act. Each gives a direct answer, a decision table, a worked example and links to the law."
+            if en else "Șase ghiduri răspund la întrebările pe care firmele le pun cel mai des despre AI Act. Fiecare oferă un răspuns direct, un tabel de decizie, un exemplu și trimiteri la lege.")
+    start = ("Not sure which one you need? Start with [provider or deployer](@roles), because your role decides which duties you have, or use the [AI Act checker](@/ai-act-checker)."
+             if en else "Nu știți cu care să începeți? Începeți cu [furnizor sau implementator](@roles), pentru că rolul stabilește obligațiile, sau folosiți [verificarea AI Act](@/ai-act-checker).")
+    bc, bl = breadcrumbs([(t["resources"], B_path("resources", lang)), (t["guides"], None)], lang)
+    body = (f'<p>{inline(resolve(start, lang))}</p>\n<div class="pg-cards">' + "\n".join(guide_card(k, lang) for k in GUIDES) + "</div>")
+    return title, desc, ld(organization(), person(lang), bl), hero(bc, t["resources"], h1, lead) + body_band(body, wide=True)
+
+
+RENDER = {"founder": founder, "report": report, "guides": guides_index,
+          **{k: guide(k) for k in GUIDES}, **{k: service(k) for k in SERVICES}}
 
 
 def build(check=False):
