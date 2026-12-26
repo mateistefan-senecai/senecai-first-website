@@ -1321,6 +1321,7 @@
           if (res && res.ok) {
             done = { items: payload.items, summary: payload.summary };
             errors = false;
+            if (tool.id === 'quick' && window.senecaiTrack) window.senecaiTrack('Quote sent');
             if (ls) try { ls.removeItem(KEY); } catch (e) { /* ignore */ }
             render();
             el.scrollIntoView({ behavior: 'smooth', block: 'start' });

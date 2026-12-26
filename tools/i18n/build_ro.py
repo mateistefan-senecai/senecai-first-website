@@ -159,6 +159,8 @@ def seo_block(s, page, lang):
         '<meta property="og:image:width" content="1200">\n'
         '<meta property="og:image:height" content="630">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
+        # Website statistics (off until switched on in the file); not on the unlisted pages.
+        + ("" if page + ".html" in UNLISTED else '<script src="/assets/analytics.v1.js" defer></script>\n')
         + SEO_END)
 
 def strip_seo(s):

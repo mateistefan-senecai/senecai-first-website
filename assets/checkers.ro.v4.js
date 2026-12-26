@@ -1248,8 +1248,17 @@
     this.history.push(this.current);
     var nxt = node.next(this.pathAnswers());
     if (nxt) { this.current = nxt; } else { this.done = true; this.current = null; }
+    this.track("started");
+    if (this.done) this.track("completed");
     this.draft = null;
     this.render(true);
+  };
+  /* Statistics: once per page view each, and never which answers were given. */
+  Checker.prototype.track = function (step) {
+    this.tracked = this.tracked || {};
+    if (this.tracked[step] || !root.senecaiTrack) return;
+    this.tracked[step] = true;
+    root.senecaiTrack('Checker ' + step);
   };
   Checker.prototype.back = function () {
     if (!this.history.length) return;

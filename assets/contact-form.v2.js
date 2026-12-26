@@ -30,7 +30,7 @@
           body: JSON.stringify(data)
         }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
           .then(function (res) {
-            if (res && res.ok) { form.reset(); if (t) t.value = String(Date.now()); show(form, "ok"); }
+            if (res && res.ok) { form.reset(); if (t) t.value = String(Date.now()); show(form, "ok"); if (window.senecaiTrack) window.senecaiTrack("Contact sent"); }
             else show(form, "error");
           })
           .catch(function () { show(form, "error"); })
