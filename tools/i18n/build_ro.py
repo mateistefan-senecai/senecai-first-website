@@ -8,6 +8,9 @@ silently untranslated. Run from the repo root:
     python3 tools/i18n/build_ro.py          # build ro/*.html and assets/checkers.ro.*.js
     python3 tools/i18n/build_ro.py --check  # list untranslated strings only
 
+It then builds the founder, report, guide and service pages, whose English and Romanian texts are
+written separately in tools/pages/content (see tools/pages/build_pages.py).
+
 It also writes the generated <head> SEO block of every page in both languages (canonical,
 hreflang, favicon, Open Graph / Twitter card) and sitemap.xml, so run it after adding a page.
 """
@@ -18,6 +21,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ro_pages import PAGES as T            # noqa: E402
 from ro_checkers import CHECKERS as TJS, RAW, REF_START, ref    # noqa: E402
 from ro_quote import QUOTE as TQ        # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "tools", "pages"))
+from registry import PAGES as OWN_TEXT, EN_TO_RO    # noqa: E402  (pages written separately in each language)
 
 PAGE_FILES = ["index.html", "regulations-covered.html", "governance-hub.html", "resources.html",
               "legal-notice.html", "privacy-policy.html", "terms-of-use.html",
@@ -86,8 +91,8 @@ def relink(s, name):
     s = s.replace('src="../assets/checkers.v5.js"', 'src="../assets/checkers.ro.v4.js"')
     s = s.replace('src="../assets/quote.v8.js"', 'src="../assets/quote.ro.v8.js"')
     if name.replace(".html", "") not in OWN_HOST:
-        pages = {f.replace(".html", "") for f in PAGE_FILES} | set(EXTRA_PAGES)
-        s = re.sub(r'href="/([a-z0-9-]*)(#[^"]*)?"',
+        pages = {f.replace(".html", "") for f in PAGE_FILES} | set(EXTRA_PAGES) | set(EN_TO_RO)
+        s = re.sub(r'href="/([a-z0-9/-]*)(#[^"]*)?"',
                    lambda m: f'href="{page_path(m.group(1) or "index", "ro")}{m.group(2) or ""}"'
                    if (m.group(1) or "index") in pages else m.group(0), s)
     if name == "governance-hub.html":
@@ -129,7 +134,7 @@ OWN_HOST = {"governance-hub": "https://actum.senecai.eu/"}
 def page_path(page, lang):
     """The address Vercel serves without a redirect (cleanUrls, trailingSlash false): no .html,
     and the Romanian homepage is /ro, not /ro/."""
-    path = "" if page == "index" else page
+    path = "" if page == "index" else EN_TO_RO.get(page, page) if lang == "ro" else page
     return "/" + "/".join(p for p in ("ro" if lang == "ro" else "", path) if p)
 
 def page_url(page, lang):
@@ -161,7 +166,13 @@ def seo_block(s, page, lang):
         '<meta name="twitter:card" content="summary_large_image">\n'
         # Website statistics (off until switched on in the file); not on the unlisted pages.
         + ("" if page + ".html" in UNLISTED else '<script src="/assets/analytics.v1.js" defer></script>\n')
+        + (homepage_ld(lang) if page == "index" else "")
         + SEO_END)
+
+def homepage_ld(lang):
+    """Organization and founder, with the same @id values as on the founder page."""
+    from build_pages import ld, organization, person
+    return ld(organization(), person(lang, award=True))
 
 def strip_seo(s):
     """Removes the generated head block (and the older bare hreflang pair) before re-running."""
@@ -173,7 +184,7 @@ EXTRA_PAGES = ["academy"]
 
 def sitemap():
     urls = []
-    for name in PAGE_FILES + [p + ".html" for p in EXTRA_PAGES]:
+    for name in PAGE_FILES + [p + ".html" for p in EXTRA_PAGES + [en for en, ro in OWN_TEXT.values()]]:
         if name in UNLISTED:
             continue
         page = name.replace(".html", "")
@@ -252,6 +263,8 @@ def main():
         if not check:
             open(p, "w", encoding="utf-8").write(en2)
             open(os.path.join(ROOT, "ro", name), "w", encoding="utf-8").write(ro)
+    import build_pages
+    build_pages.build(check)
     if not check:
         open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sitemap())
     eng = translate_engine(open(os.path.join(ROOT, ENGINE_EN), encoding="utf-8").read())

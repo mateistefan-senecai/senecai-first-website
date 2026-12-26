@@ -1,0 +1,51 @@
+{
+  "title": "Matei Ștefan: consultant AI Act și GDPR | SenecAI Compliance",
+  "description": "Matei Ștefan este fondatorul SenecAI Compliance, din București. Oferă consultanță AI Act și GDPR pentru startup-uri și IMM-uri și susține cursuri despre reglementarea AI.",
+  "name": "Matei Ștefan",
+  "role": "Fondator și consultant juridic, SenecAI Compliance",
+  "photo_alt": "Portret Matei Ștefan, fondatorul SenecAI Compliance",
+  "intro": [
+    "Matei Ștefan este fondatorul SenecAI Compliance, o firmă de consultanță din București. Este consultant juridic și ajută startup-uri și IMM-uri din România și din UE să respecte Regulamentul european privind inteligența artificială (AI Act) și GDPR. Deține certificarea AIGP și scrie newsletterul The AI Act Guy."
+  ],
+  "labels": {
+    "contents": "Pe această pagină", "upcoming": "Eveniment viitor", "journey": "Parcurs profesional", "award": "Premiu",
+    "speaking": "Conferințe și moderare", "training": "Cursuri", "community": "Comunitate", "press": "Apariții în presă",
+    "writing": "Publicații", "contact": "Contact", "register": "Înscriere pe LegalUp", "past_register": "Pagina evenimentului",
+    "source": "Sursă", "back": "Înapoi la pagina principală"
+  },
+  "journey": [
+    "Matei a plecat din România în 2017, la studii în Haga. A început în zona de business, apoi a trecut la Drept Internațional și European: afaceri putea face și fără diplomă, dar specializarea juridică îi creștea valoarea profesională. Antreprenoriatul a continuat să îl învețe din practică: în timpul facultății a creat o comunitate de business networking, a vândut produse financiare și a avut o mică afacere cu un Airbnb.",
+    "A lucrat apoi la un think tank din Bruxelles și ca stagiar la Parlamentul European, unde a asistat la ședințe de comitet despre o nouă lege privind inteligența artificială. A fost primul lui contact cu AI Act. A urmat New York, la Misiunea Permanentă a României la Națiunile Unite.",
+    "S-a întors în România în 2024. Își dorise o carieră în Europa, iar atunci a văzut întoarcerea ca pe un eșec. În același an a promovat examenul de admitere în barou și a început să lucreze în mediul corporativ, unde și-a dat seama că expertiza sa în dreptul tehnologiei și AI Act ar fi mai utilă pieței printr-o firmă proprie.",
+    "Ideea unei firme de consultanță specializate în AI Act a apărut în septembrie 2025, iar în martie 2026 a lansat-o sub numele SenecAI Consulting. La început s-a ocupat de AI Act și GDPR. Pe măsură ce a reunit expertiza juridică, tehnică și de securitate cibernetică, firma a devenit SenecAI Compliance."
+  ],
+  "journey_source": ["Pe baza interviului acordat StartupCafe, 27 noiembrie 2026", "https://startupcafe.ro/pentru-mine-la-momentul-ala-a-fost-un-esec-matei-bruxelles-new-york-intoarcere-romania-ajutor-antreprenori-evitare-amenzi-ai-act-gdpr-nis2-altele-111050"],
+  "award": {
+    "name": "Digital Services Excellence Award", "detail": "Premiu primit de SenecAI la FACTORY 4.0 Awards & Gala 2026, 7 octombrie 2026.",
+    "sources": [["Postare LinkedIn", "https://www.linkedin.com/posts/matei%C8%99tefan_yesterday-i-received-my-first-award-with-activity-7513933886805004288-iwby"], ["Postare Instagram", "https://www.instagram.com/p/DeRlwLhirXH/"]]
+  },
+  "events": [
+    {"kind": "training", "date": "2027-02-16", "ends": "2027-02-16T17:00:00+02:00", "when": "16 februarie 2027, 14:00–17:00, online", "past_when": "16 februarie 2027", "title": "Camere cu AI, recunoaștere facială și detectarea emoțiilor: Cum respecți AI Act și GDPR?", "detail": "Webinar. Speaker: Matei Ștefan. Moderator: Ruxandra Sava.", "place": "LegalUp, online", "links": [["Pagina evenimentului LegalUp", "https://legalup.ro/webinar-camere-cu-ai/"]]},
+    {"kind": "training", "date": "2026-09-23", "when": "23 septembrie 2026", "title": "Efectele reale ale EU AI Act asupra businessului tău", "detail": "", "place": "Nookyard, București", "links": [["Pagina evenimentului", "https://luma.com/9l0mlf6w"]]},
+    {"kind": "training", "date": "2026-09-15", "when": "15 septembrie 2026", "title": "AI Act în practică: de la cerințe legislative la implementare", "detail": "Curs interactiv pentru startup-urile din programul de incubare BSC AI Factory. Titlu în engleză: „AI Act in Practice: From Legislative Requirements to Implementation”.", "place": "ICI București", "links": [["Anunțul ICI (în engleză)", "https://www.ici.ro/en/announcements/ici-bucharest-hosted-the-training-ai-act-in-practice-from-legislative-requirements-to-implementation/"]]},
+    {"kind": "training", "date": "2026-04-01", "when": "aprilie 2026", "title": "Unpacking the EU AI Act", "detail": "", "place": "DevNights, la Builders House, București", "links": [["Evenimentele DevNights", "https://www.devnights.ai/events"]]},
+    {"kind": "speaking", "date": "2026-11-15", "when": "noiembrie 2026", "title": "World AI Regulation Summit", "detail": "Speaker, reglementarea și guvernanța AI.", "place": "Londra", "links": [["Postare LinkedIn", "https://www.linkedin.com/posts/matei%C8%99tefan_over-the-past-couple-of-days-i-was-in-london-activity-7524795958019383296-Zld3"]]},
+    {"kind": "speaking", "date": "2026-10-20", "when": "20 octombrie 2026", "title": "The AI Collective Bucharest, împreună cu SoCyber și IPSTSO", "detail": "Moderator, panel despre AI, securitate cibernetică și conformitate.", "place": "Impact Hub București", "links": [["Postare LinkedIn", "https://www.linkedin.com/posts/matei%C8%99tefan_next-week-on-20-october-ill-be-back-on-activity-7516123391901282304-dfol"], ["Pagina evenimentului", "https://luma.com/ai-cyber-compliance"]]},
+    {"kind": "speaking", "date": "2026-10-07", "when": "octombrie 2026", "title": "Conferința FACTORY 4.0", "detail": "Participant la panelul „Workforce 2026: Upskilling for the AI-Powered Factory”.", "place": "", "links": [["Pagina speakerului", "https://factory40.ro/2026/speakers/matei-stefan/"]]},
+    {"kind": "speaking", "date": "2026-09-24", "when": "24 septembrie 2026", "title": "The AI Collective Bucharest", "detail": "Moderator, „AI and the Future of Work in the EU” (AI și viitorul muncii în UE).", "place": "Genpact Hub, București", "links": [["Postare LinkedIn", "https://www.linkedin.com/posts/matei%C8%99tefan_we-are-warmly-welcoming-you-to-%F0%9D%97%94%F0%9D%97%9C-%F0%9D%97%AE%F0%9D%97%BB%F0%9D%97%B1-activity-7506365535094214659-KTc1"], ["Pagina evenimentului", "https://luma.com/aic-buc-fow"]]}
+  ],
+  "community": [
+    ["august 2026 – prezent", "The AI Collective Bucharest", "Head of Community și membru fondator"],
+    ["iunie – octombrie 2026", "Let's Talk AI", "Cofondator"]
+  ],
+  "press": [
+    ["StartupCafe: interviu cu Matei Ștefan", "https://startupcafe.ro/pentru-mine-la-momentul-ala-a-fost-un-esec-matei-bruxelles-new-york-intoarcere-romania-ajutor-antreprenori-evitare-amenzi-ai-act-gdpr-nis2-altele-111050"],
+    ["Podcastul „AI Business, AI Parte” (video)", "https://youtu.be/mGFMibYwBaM"],
+    ["HotNews: articol despre Matei Ștefan", "https://hotnews.ro/pentru-mine-la-momentul-ala-a-fost-un-esec-matei-a-lucrat-la-bruxelles-si-la-new-york-si-s-a-intors-in-romania-si-ajuta-antreprenorii-sa-evite-amenzile-ai-act-gdpr-nis2-si-altel-2415823"]
+  ],
+  "writing": [
+    ["The AI Act Guy: newsletter despre AI Act (în engleză)", "https://theaiactguy.substack.com/"],
+    ["Raportul global privind politicile AI 2026: reglementarea AI în 22 de jurisdicții", "/ro/raport-global-politici-ai"]
+  ],
+  "contact": "Pentru un proiect, o conferință sau un curs, scrieți la <a href=\"mailto:matei.stefan@senecai.eu\">matei.stefan@senecai.eu</a>, pe <a href=\"https://www.linkedin.com/in/matei%C8%99tefan/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a> sau <a href=\"https://calendly.com/senecai-consulting/30min\" target=\"_blank\" rel=\"noopener\">programați o discuție introductivă</a>. Pentru un preț, <a href=\"/ro/get-a-quote\">cereți o ofertă</a>."
+}

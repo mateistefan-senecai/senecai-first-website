@@ -120,4 +120,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/academy"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/academy"/>
   </url>
+  <url>
+    <loc>https://www.senecai.eu/matei-stefan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/matei-stefan"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/matei-stefan"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/ro/matei-stefan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/matei-stefan"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/matei-stefan"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/global-ai-policy-report</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/global-ai-policy-report"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/raport-global-politici-ai"/>
+  </url>
+  <url>
+    <loc>https://www.senecai.eu/ro/raport-global-politici-ai</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/global-ai-policy-report"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/raport-global-politici-ai"/>
+  </url>
 </urlset>
