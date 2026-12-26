@@ -3,12 +3,12 @@
   <url>
     <loc>https://www.senecai.eu/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro"/>
   </url>
   <url>
-    <loc>https://www.senecai.eu/ro/</loc>
+    <loc>https://www.senecai.eu/ro</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.senecai.eu/"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.senecai.eu/ro"/>
   </url>
   <url>
     <loc>https://www.senecai.eu/regulations-covered</loc>

@@ -22,8 +22,8 @@ Plain static HTML. No build step, no framework; the only dependencies are `nodem
   from this site at `/actum-landing` and `/actum-landing/ro` (rewrites in vercel.json; the app also
   passes `/assets/*` through to this site). So every path in the page is absolute: `/assets/...`,
   `/login` and `/request-demo` (the app's own pages), `/` and `/ro` for itself, and
-  `https://www.senecai.eu/...` for the rest of the site (`own_host_links` in
-  `tools/i18n/build_ro.py`, which also sets the canonical URL through `OWN_HOST`).
+  `https://www.senecai.eu/...` for the rest of the site (`OWN_HOST` in
+  `tools/i18n/build_ro.py` sets its canonical URL and leaves its links alone).
   `www.senecai.eu/governance-hub` redirects to actum.senecai.eu permanently (vercel.json).
   `middleware.js` served the page on actum.senecai.eu while the domain was on this project; it
   does nothing once the domain is on the platform. "Your AI Act compliance workspace" (the EU AI
@@ -47,7 +47,7 @@ Plain static HTML. No build step, no framework; the only dependencies are `nodem
 - Compliance checkers — three rules-based decision trees: general applicability (AI Act,
   GDPR, NIS2, DORA, CRA), AI Act risk class & role (AI systems only; GPAI models are
   deliberately out of scope), and NIS2 essential / important. Trees, rules and the UI engine
-  live in `assets/checkers.v4.js`, their styles in `assets/checkers.v1.css` (both versioned
+  live in `assets/checkers.v5.js`, their styles in `assets/checkers.v1.css` (both versioned
   like the dot wave — rename on change). Each checker runs on a page of its own, to share
   directly: `/eu-compliance-checker`, `/ai-act-checker`, `/nis2-checker` (and `/ro/…`); the
   engine's `PAGES` map lists them, and each page has a "Copy link" button.
@@ -67,11 +67,11 @@ Plain static HTML. No build step, no framework; the only dependencies are `nodem
   not an option), renders the result with `pdfkit` (`api/_lib/report-pdf.js`, Archivo
   embedded from `api/_lib/fonts/`, logo from `assets/`) and emails it to the visitor, with a
   copy to `LEADS_TO` (default `hello@senecai.eu`) saying who asked and whether they agreed to a follow-up. Nothing is
-  stored. Same SMTP environment variables as the contact form. When `checkers.v4.js` or
-  `checkers.ro.v3.js` is renamed, update `ENGINES` in `api/checker-report.js` and
+  stored. Same SMTP environment variables as the contact form. When `checkers.v5.js` or
+  `checkers.ro.v4.js` is renamed, update `ENGINES` in `api/checker-report.js` and
   `includeFiles` in `vercel.json`. The PDF and email text lives in the engine's `UI` object,
   so the Romanian build translates it like everything else.
-- Quote questionnaires — two forms rendered by `assets/quote.v7.js` (data + engine, versioned
+- Quote questionnaires — two forms rendered by `assets/quote.v8.js` (data + engine, versioned
   like the checkers) and emailed through `api/quote.js` to `LEADS_TO` (default `hello@senecai.eu`; same SMTP variables as the contact form;
   nothing is stored, progress is kept in the visitor's browser until they submit):
   - `get-a-quote.html` — Tier 1, "Get a quote in 24 hours", the lead magnet linked from the hero
@@ -122,7 +122,8 @@ Plain static HTML. No build step, no framework; the only dependencies are `nodem
   (`assets/dot-wave.v1.js`, from the design handoff). The file name is versioned because
   `/assets/*` is cached as immutable: rename it (v2, …) whenever it changes.
 - `assets/` — product screenshots and the logo used on the page.
-- `vercel.json` — long-lived cache headers for `/assets/*`, the files the checker-report
+- `vercel.json` — a permanent redirect from `senecai-first-website.vercel.app` to
+  www.senecai.eu, long-lived cache headers for `/assets/*`, the files the checker-report
   function reads at run time (`includeFiles`), and permanent redirects from the
   old site's URLs (`/blog/*` → the matching Substack posts, `/compliance`, `/eu-ai-act`,
   `/global-ai-policy-study`).
@@ -132,22 +133,24 @@ Plain static HTML. No build step, no framework; the only dependencies are `nodem
 The Romanian site lives in `ro/` (served at `/ro/…`) and is **generated** from the English
 pages: `python3 tools/i18n/build_ro.py` translates every text node and attribute using the
 dictionaries in `tools/i18n/ro_pages.py` (pages) and `tools/i18n/ro_checkers.py` (compliance
-checkers → `assets/checkers.ro.v3.js`) and `tools/i18n/ro_quote.py` (quote questionnaires →
-`assets/quote.ro.v7.js`), rewrites asset paths and wires the EN/RO switch.
+checkers → `assets/checkers.ro.v4.js`) and `tools/i18n/ro_quote.py` (quote questionnaires →
+`assets/quote.ro.v8.js`), rewrites asset paths and wires the EN/RO switch.
 The same script writes the SEO head block of every page (both languages) and `sitemap.xml`;
-to add a page, append it to `PAGE_FILES`.
-After editing any English page or `assets/checkers.v4.js`, re-run the script: it fails and
+to add a page, append it to `PAGE_FILES`. In the English pages, write links as `/page` and
+`/#section`; the script turns them into `/ro/page` and `/ro#section`. The Romanian homepage is
+`/ro` without a trailing slash, since `trailingSlash: false` redirects `/ro/`.
+After editing any English page or `assets/checkers.v5.js`, re-run the script: it fails and
 lists every string that has no Romanian translation yet, so add those to the dictionaries.
 Never edit `ro/*.html`, `assets/checkers.ro.*.js` or `assets/quote.ro.*.js` by hand.
 
 ## Local preview
 
-Open `index.html` directly in a browser, or serve it locally:
+Links are extensionless and root-absolute (`/resources`, `/#faq`), so use a server that maps
+`/resources` to `resources.html`; opening the files from disk or `python3 -m http.server` will not
+follow them:
 
 ```bash
-python3 -m http.server 8000
-# then open http://localhost:8000  (fonts and the policy map use root-absolute paths, so
-# opening the files directly from disk shows fallback fonts and no map)
+npx serve .
 ```
 
 ## Deploying to Vercel

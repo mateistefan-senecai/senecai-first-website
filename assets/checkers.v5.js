@@ -1148,9 +1148,9 @@
 
   var TOOLS = { general: general, aiact: aiact, nis2: nis2 };
 
-  /* Each checker also has a page of its own, to share directly; resources.html shows all
+  /* Each checker also has a page of its own, to share directly; /resources shows all
      three as tabs. */
-  var PAGES = { general: "eu-compliance-checker.html", aiact: "ai-act-checker.html", nis2: "nis2-checker.html" };
+  var PAGES = { general: "eu-compliance-checker", aiact: "ai-act-checker", nis2: "nis2-checker" };
 
   var STATUS_LABEL = { applies: "Applies", likely: "Likely", indirect: "Indirect", review: "Review", no: "Does not apply", prohibited: "Prohibited", high: "High-risk", essential: "Essential", important: "Important" };
 
@@ -1397,7 +1397,7 @@
     html += "</div>";
     html += '<label class="ck-consent"><input type="checkbox" name="consent" value="yes"><span>' + esc(UI.consent) + "</span></label>";
     html += '<div class="ck-hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>';
-    html += '<p class="ck-mail-note">' + esc(UI.privacy) + ' <a href="privacy-policy.html">' + esc(UI.privacyLink) + "</a>.</p>";
+    html += '<p class="ck-mail-note">' + esc(UI.privacy) + ' <a href="privacy-policy">' + esc(UI.privacyLink) + "</a>.</p>";
     html += '<div class="ck-nav"><button type="submit" class="ck-btn ck-primary" data-ck-send>' + esc(UI.send) + " →</button>";
     html += '<button type="button" class="ck-btn ck-ghost" data-ck-back>← Change last answer</button>';
     html += "</div>";
@@ -1485,7 +1485,7 @@
     /* Copy-link buttons: the clean URL of a checker's own page, in the page's language. */
     document.querySelectorAll("[data-ck-copy]").forEach(function (b) {
       b.addEventListener("click", function () {
-        var url = new URL(PAGES[b.getAttribute("data-ck-copy")].replace(/\.html$/, ""), location.href).href;
+        var url = new URL(PAGES[b.getAttribute("data-ck-copy")], location.href).href;
         var label = b.textContent;
         var done = function () { b.textContent = UI.copied; setTimeout(function () { b.textContent = label; }, 2000); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt("", url); });

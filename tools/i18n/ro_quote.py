@@ -1,5 +1,5 @@
-# English -> Romanian strings for the quote questionnaires (assets/quote.v7.js ->
-# assets/quote.ro.v7.js). Same register and terms as ro_checkers.py: formal ("dvs."),
+# English -> Romanian strings for the quote questionnaires (assets/quote.v8.js ->
+# assets/quote.ro.v8.js). Same register and terms as ro_checkers.py: formal ("dvs."),
 # regulation names kept in English as on the rest of the Romanian site.
 QUOTE = {
     # ---- engine UI ----

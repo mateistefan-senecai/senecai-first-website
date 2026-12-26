@@ -1,5 +1,5 @@
-# English -> Romanian strings for the compliance checkers (assets/checkers.v4.js ->
-# assets/checkers.ro.v3.js). Terminology follows the official Romanian texts: furnizor /
+# English -> Romanian strings for the compliance checkers (assets/checkers.v5.js ->
+# assets/checkers.ro.v4.js). Terminology follows the official Romanian texts: furnizor /
 # implementator (AI Act), operator / persoană împuternicită (GDPR), entitate esențială /
 # importantă (NIS2), entitate financiară, TIC (DORA), produse cu elemente digitale (CRA).
 import re

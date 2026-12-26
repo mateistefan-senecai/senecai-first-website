@@ -76,7 +76,7 @@
   .faq-item ul, .faq-item ol { margin: 0 0 10px; padding-left: 20px; }
   .faq-item a { color: #d5aa4b; font-weight: 700; }
 
-  /* ---- Quote questionnaires (assets/quote.v7.js renders into [data-quote], api/quote.js emails it) ---- */
+  /* ---- Quote questionnaires (assets/quote.v8.js renders into [data-quote], api/quote.js emails it) ---- */
   .q-wrap { max-width: 920px; scroll-margin-top: 170px; }
   .q-steps { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 10px; font: 700 10.5px/1.4 Archivo, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(250,243,227,.4); }
   .q-step.is-done { color: rgba(213,170,75,.75); }
@@ -185,25 +185,25 @@
   })();
 </script>
 <script src="../assets/dot-wave.v1.js" defer></script>
-<script src="../assets/quote.ro.v7.js" defer></script>
+<script src="../assets/quote.ro.v8.js" defer></script>
 </head>
 <body>
 <div style="background: #17160f;">
 
   <!-- ================= NAV ================= -->
   <div id="top" style="position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 16px clamp(20px, 4vw, 56px); border-bottom: 1px solid rgba(250,243,227,.16); background: #17160f;">
-    <a href="index.html" style="display: flex; align-items: center; gap: 10px;">
+    <a href="/ro" style="display: flex; align-items: center; gap: 10px;">
       <img src="../assets/senecai-compliance-logo-light.png" alt="SenecAI Compliance" style="display: block; height: 50px; width: auto;">
     </a>
     <div data-nav-links="true" style="display: flex; flex-wrap: wrap; gap: 22px; font: 700 12.5px/1 Archivo, sans-serif; letter-spacing: .09em; text-transform: uppercase;">
-      <a class="ink-nav-link ink-focus" href="index.html#actum" style="display: inline-flex; align-items: center; gap: 7px; color: rgba(250,243,227,.82);">Actum <span style="padding: 3px 5px; background: #d5aa4b; color: #17160f; font: 800 9.5px/1 Archivo, sans-serif; letter-spacing: .08em;">Nou</span></a>
-      <a class="ink-nav-link ink-focus" href="index.html#services" style="color: rgba(250,243,227,.82);">Ce putem face pentru dvs.</a>
-      <a class="ink-nav-link ink-focus" href="regulations-covered.html" style="color: rgba(250,243,227,.82);">Reglementări acoperite</a>
-      <a class="ink-nav-link ink-focus" href="resources.html" style="color: rgba(250,243,227,.82);">Resurse</a>
+      <a class="ink-nav-link ink-focus" href="/ro#actum" style="display: inline-flex; align-items: center; gap: 7px; color: rgba(250,243,227,.82);">Actum <span style="padding: 3px 5px; background: #d5aa4b; color: #17160f; font: 800 9.5px/1 Archivo, sans-serif; letter-spacing: .08em;">Nou</span></a>
+      <a class="ink-nav-link ink-focus" href="/ro#services" style="color: rgba(250,243,227,.82);">Ce putem face pentru dvs.</a>
+      <a class="ink-nav-link ink-focus" href="/ro/regulations-covered" style="color: rgba(250,243,227,.82);">Reglementări acoperite</a>
+      <a class="ink-nav-link ink-focus" href="/ro/resources" style="color: rgba(250,243,227,.82);">Resurse</a>
     </div>
     <div style="display: flex; align-items: center; gap: 16px; margin-left: auto;">
       <div style="display: flex; border: 1px solid rgba(250,243,227,.5); font: 700 12px/1 Archivo, sans-serif; letter-spacing: .08em;">
-        <a class="ink-focus" href="../scoping-cyber.html" hreflang="en" lang="en" style="padding: 7px 12px; color: #faf3e3;">EN</a>
+        <a class="ink-focus" href="/scoping-cyber" hreflang="en" lang="en" style="padding: 7px 12px; color: #faf3e3;">EN</a>
         <span style="padding: 7px 12px; background: #faf3e3; color: #17160f;" aria-current="true">RO</span>
       </div>
       <a href="https://calendly.com/senecai-consulting/30min" target="_blank" rel="noopener" class="ink-nav-cta ink-focus" style="display: flex; align-items: center; padding: 12px 18px; background: #d5aa4b; color: #17160f; font: 800 12.5px/1 Archivo, sans-serif; letter-spacing: .07em; text-transform: uppercase;" data-nav-cta="true">
@@ -213,7 +213,7 @@
   </div>
 
   <div class="bg-gold" data-screen-label="Cybersecurity scoping" style="padding-bottom: clamp(28px, 3.4vw, 40px);">
-    <div style="padding: 20px clamp(20px, 4vw, 64px) 0;"><a href="index.html" style="font: 700 13px/1.4 Archivo, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8a6a1f;">← Înapoi la pagina principală</a></div>
+    <div style="padding: 20px clamp(20px, 4vw, 64px) 0;"><a href="/ro" style="font: 700 13px/1.4 Archivo, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8a6a1f;">← Înapoi la pagina principală</a></div>
     <div style="display: flex; flex-direction: column; gap: 16px; padding: clamp(40px, 5vw, 72px) clamp(20px, 4vw, 64px) 0;">
       <div style="font: 700 12px/1 Archivo, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #8a6a1f;">Evaluare securitate cibernetică</div>
       <h1 style="margin: 0; max-width: 26ch; font: 900 clamp(32px, 3.8vw, 48px)/1.02 Archivo, sans-serif; letter-spacing: -.03em; text-transform: uppercase;">Chestionar de evaluare pentru securitate cibernetică</h1>
@@ -230,18 +230,18 @@
   <div data-screen-label="Footer" style="background: #17160f; color: #faf3e3; border-top: 1px solid rgba(250,243,227,.16);">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; padding: 44px clamp(20px, 4vw, 64px);">
       <div style="min-width: 0; display: flex; flex-direction: column; gap: 14px;">
-        <a href="index.html" style="display: flex; align-items: center; gap: 10px;">
+        <a href="/ro" style="display: flex; align-items: center; gap: 10px;">
           <img src="../assets/senecai-compliance-logo-light.png" alt="SenecAI Compliance" style="display: block; height: auto; width: clamp(200px, 18vw, 280px);">
         </a>
         <div style="font: 400 14px/1.55 Archivo, sans-serif; color: rgba(250,243,227,.6); max-width: 30ch;">Conformitate digitală UE pentru startup-uri și IMM-uri.</div>
       </div>
       <div style="min-width: 0; display: flex; flex-direction: column; gap: 12px;">
         <div style="font: 700 11px/1 Archivo, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #d5aa4b;">Navigare</div>
-        <a class="footer-link" href="index.html#method">Metoda noastră</a>
-        <a class="footer-link" href="index.html#services">Ce facem</a>
-        <a class="footer-link" href="index.html#support">Colaborare</a>
-        <a class="footer-link" href="index.html#team">Echipa</a>
-        <a class="footer-link" href="index.html#faq">Întrebări frecvente</a>
+        <a class="footer-link" href="/ro#method">Metoda noastră</a>
+        <a class="footer-link" href="/ro#services">Ce facem</a>
+        <a class="footer-link" href="/ro#support">Colaborare</a>
+        <a class="footer-link" href="/ro#team">Echipa</a>
+        <a class="footer-link" href="/ro#faq">Întrebări frecvente</a>
       </div>
       <div style="min-width: 0; display: flex; flex-direction: column; gap: 12px;">
         <div style="font: 700 11px/1 Archivo, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #d5aa4b;">Contact</div>
@@ -255,9 +255,9 @@
       </div>
       <div style="min-width: 0; display: flex; flex-direction: column; gap: 12px;">
         <div style="font: 700 11px/1 Archivo, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #d5aa4b;">Juridic</div>
-        <a class="footer-link" href="legal-notice.html">Mențiuni legale</a>
-        <a class="footer-link" href="privacy-policy.html">Politica de confidențialitate</a>
-        <a class="footer-link" href="terms-of-use.html">Termeni de utilizare</a>
+        <a class="footer-link" href="/ro/legal-notice">Mențiuni legale</a>
+        <a class="footer-link" href="/ro/privacy-policy">Politica de confidențialitate</a>
+        <a class="footer-link" href="/ro/terms-of-use">Termeni de utilizare</a>
       </div>
     </div>
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 16px clamp(20px, 4vw, 64px); border-top: 1px solid rgba(250,243,227,.12); font: 600 11px/1.5 Archivo, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: rgba(250,243,227,.5);"><span>SenecAI – marcă înregistrată la OSIM cu nr. 055263/15.07.2026</span><span>SenecAI Compliance S.R.L. · CUI 55377157</span></div>

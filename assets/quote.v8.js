@@ -13,7 +13,7 @@
  * Progress is kept in the visitor's own browser (localStorage) until they submit.
  *
  * Code strings use single quotes; every double-quoted string is visitor-facing text, which
- * tools/i18n/build_ro.py translates into assets/quote.ro.v7.js. The file name is versioned
+ * tools/i18n/build_ro.py translates into assets/quote.ro.v8.js. The file name is versioned
  * because /assets/* is cached as immutable: rename it (v2, …) whenever it changes.
  */
 (function () {
@@ -1231,7 +1231,7 @@
       h += st.items.filter(function (q) { return visible(q, A); }).map(qHtml).join('');
       if (st.final) {
         h += '<input class="q-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" data-hp>' +
-          '<p class="q-note">' + esc(tool.dataNote || UI.dataNote) + ' <a href="privacy-policy.html">' + esc(UI.privacy) + '</a>.</p>';
+          '<p class="q-note">' + esc(tool.dataNote || UI.dataNote) + ' <a href="privacy-policy">' + esc(UI.privacy) + '</a>.</p>';
       }
       if (errors) h += '<p class="q-error" role="alert">' + esc(errors === 'send' ? UI.sendError : UI.missing) + '</p>';
       h += '<div class="q-nav">' + (stepIx > 0 ? '<button type="button" class="q-btn q-ghost" data-back>' + esc(UI.back) + '</button>' : '') +

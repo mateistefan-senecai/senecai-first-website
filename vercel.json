@@ -3,7 +3,7 @@
   "cleanUrls": true,
   "functions": {
     "api/checker-report.js": {
-      "includeFiles": "{api/_lib/fonts/**,assets/senecai-compliance-logo-light.png,assets/checkers.v4.js,assets/checkers.ro.v3.js}"
+      "includeFiles": "{api/_lib/fonts/**,assets/senecai-compliance-logo-light.png,assets/checkers.v5.js,assets/checkers.ro.v4.js}"
     }
   },
   "trailingSlash": false,
@@ -33,6 +33,17 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "senecai-first-website.vercel.app"
+        }
+      ],
+      "destination": "https://www.senecai.eu/$1",
+      "permanent": true
+    },
     {
       "source": "/governance-hub",
       "has": [
