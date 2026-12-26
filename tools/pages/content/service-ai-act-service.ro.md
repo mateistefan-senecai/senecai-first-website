@@ -1,4 +1,4 @@
-title: Consultanță AI Act pentru companii din România | SenecAI Compliance
+title: Consultanță și audit AI Act în România | SenecAI Compliance
 description: Consultanță AI Act pentru startup-uri și IMM-uri: aflați dacă regulamentul vi se aplică, ce obligații și ce termene aveți și ce documente vă trebuie.
 h1: Conformitate AI Act pentru companii
 crumb: AI Act
@@ -31,6 +31,10 @@ Un magazin online cu chatbot, o agenție care generează imagini cu AI sau o fir
 
 În toate categoriile, furnizorii și implementatorii trebuie să ia măsuri pentru a sprijini alfabetizarea personalului în domeniul AI (articolul 4). GDPR se aplică în paralel, ori de câte ori sunt prelucrate date cu caracter personal.
 
+## Avem obligații dacă folosim doar ChatGPT sau Copilot? {#assistants}
+
+Da, dar de obicei puține. Firma este implementator și trebuie să ia măsuri pentru a sprijini alfabetizarea personalului în domeniul AI (articolul 4). Unele utilizări adaugă obligații: ierarhizarea candidaților la un post, de exemplu, poate atrage regulile pentru risc ridicat.
+
 ## Care sunt termenele? {#dates}
 
 | Data | Ce se aplică |
@@ -60,6 +64,10 @@ Guvernul a propus ANCOM ca autoritate națională de supraveghere a pieței și 
 - **Instruirea echipei.** Sesiuni practice care susțin obligația de alfabetizare în domeniul AI.
 
 În proiectele AI Act aveți acces la [Actum](https://actum.senecai.eu/), platforma noastră de conformitate, unde rămân inventarul, clasificările și planul de lucru.
+
+## Faceți audit AI Act înainte de lansarea unui produs? {#audit}
+
+Da. Auditul AI Act realizat de SenecAI Compliance stabilește rolul dumneavoastră și nivelul de risc al fiecărui sistem, verifică documentele și controalele față de articolele aplicabile și arată ce trebuie corectat înainte de lansare, de către cine și până când. Lucrăm în platforma Actum, iar rezultatul este validat de un consultant. O analiză a lacunelor durează, de regulă, de la câteva săptămâni la câteva luni, la un preț fix stabilit înainte de începerea lucrului.
 
 ## Cum lucrăm? {#process}
 

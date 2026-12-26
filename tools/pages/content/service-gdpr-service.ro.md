@@ -73,6 +73,10 @@ De acum. Termenele practice sunt cele scurte: o lună pentru cererea unei persoa
 
 Puteți începe cu o consultație plătită pe oră, cu un proiect cu perimetru fix sau cu un abonament lunar.
 
+## Suntem un startup fără echipă de privacy. Ne puteți ajuta? {#startups}
+
+Da. SenecAI Compliance lucrează în principal cu startup-uri și IMM-uri. Puteți începe cu o întrebare facturată pe oră, cu un proiect la preț fix pentru documentele GDPR sau cu un abonament lunar. Cea mai mare parte a muncii ne revine nouă. De echipa dumneavoastră avem nevoie mai ales la început, ca să înțelegem ce date aveți și de ce.
+
 ## Cât costă consultanța GDPR? {#price}
 
 Prețul depinde de:

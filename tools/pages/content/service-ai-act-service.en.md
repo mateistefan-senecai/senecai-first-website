@@ -31,6 +31,10 @@ Companies outside the EU are covered too, when they place AI systems on the EU m
 
 In every category, providers and deployers must take measures to support AI literacy among their staff (Article 4). The GDPR applies in parallel wherever personal data is involved.
 
+## Do we have obligations if we only use ChatGPT or Copilot? {#assistants}
+
+Yes, but usually few. Your company is a deployer and must take measures to support AI literacy among its staff (Article 4). Some uses add more: ranking job applicants, for example, can bring the high-risk rules into play.
+
 ## By when? {#dates}
 
 | Date | What applies |
@@ -56,6 +60,10 @@ In practice, customers and investors often ask for AI Act answers well before th
 - **Team training.** Practical sessions that support the AI literacy duty.
 
 For AI Act projects you get access to [Actum](https://actum.senecai.eu/), our compliance workspace, where the inventory, classifications and roadmap are kept.
+
+## Can you audit our AI product before launch? {#audit}
+
+Yes. An AI Act audit with SenecAI Compliance establishes your role and the risk level of each system, tests your documents and controls against the articles that apply, and lists what to fix before launch, by whom and by when. The work runs in Actum and is signed off by a consultant. A gap assessment typically takes a few weeks to a few months, at a fixed price agreed before work starts.
 
 ## How does the work run? {#process}
 

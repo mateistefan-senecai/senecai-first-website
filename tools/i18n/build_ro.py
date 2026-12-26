@@ -101,12 +101,11 @@ def relink(s, name):
         s = s.replace("assets/actum-in-motion-en", "assets/actum-in-motion-ro")
         assert n == 2, "Actum spot: expected a poster and a video to swap to Romanian"
     if name == "index.html":
-        s = re.sub(r'(<h1 class="ink-h1"[^>]*>)\s*Conformitate <span style="color: #d5aa4b;">digitală UE</span><br class="hero-break"> pentru startup-uri și IMM-uri',
-                   r'\1\n        <span style="color: #d5aa4b;">Conformitate</span> digitală UE<br class="hero-break"> pentru startup-uri și <span style="white-space: nowrap;">IMM-uri</span>', s)
-        assert '<span style="color: #d5aa4b;">Conformitate</span>' in s, "hero headline not rewritten"
-        # Romanian headline is ~40% longer: slightly smaller type so it sets in two lines on desktop.
-        s = s.replace('<h1 class="ink-h1" style="margin: 0; font: 900 clamp(40px, min(7vw, 11vh), 108px)/0.92 Archivo',
-                      '<h1 class="ink-h1" style="margin: 0; font: 900 clamp(34px, min(5.6vw, 9vh), 88px)/0.95 Archivo', 1)
+        old = ('Consultanță AI Act, GDPR<br class="hero-break"> și <span style="color: #d5aa4b;">securitate cibernetică</span><br class="hero-break">'
+               ' pentru startup-uri și IMM-uri')
+        assert old in s, "hero headline not rewritten"
+        s = s.replace(old, '<span style="color: #d5aa4b;">Consultanță</span> <span style="white-space: nowrap;">AI Act</span>, GDPR<br class="hero-break"> și securitate cibernetică'
+                           '<br class="hero-break"> pentru <span style="white-space: nowrap;">startup-uri</span> și <span style="white-space: nowrap;">IMM-uri</span>')
     return s
 
 def lang_switch(s, name, lang):

@@ -67,6 +67,10 @@ Now. The practical deadlines are shorter ones: one month for a request from a pe
 
 You can start with hourly consulting for one question, a fixed-scope project, or a monthly retainer.
 
+## We are a startup without a privacy team. Can you help? {#startups}
+
+Yes. SenecAI Compliance works mostly with startups and SMEs. You can start with one question billed by the hour, a fixed-price project for your GDPR documents, or a monthly retainer. We do most of the work and need your team mainly at the start, to explain what data you hold and why.
+
 ## What affects the price? {#price}
 
 - how many products, processing activities and vendors you have;
