@@ -1,7 +1,7 @@
 # Activity tracking (Plausible, switched off)
 
 The code is `assets/analytics.v1.js`, loaded by every public page. It loads and sends nothing until
-`PLAUSIBLE_SRC` is filled in, which happens only together with the approved privacy policy text below.
+`PLAUSIBLE_SRC` is filled in, which happens only together with the privacy policy text below.
 
 Not deployed: `tools/` is in `.vercelignore`. Facts checked on the providers' own pages on 26 December 2026.
 
@@ -51,9 +51,10 @@ In Plausible, open Sources and filter by source for `chatgpt.com`, `perplexity.a
 "AI assistants". Once a month note visitors, top landing pages and events for that segment. Many AI
 visits arrive without a referrer, so treat the figure as a minimum.
 
-## Privacy policy: proposed changes for Matei's approval
+## Privacy policy: changes approved by Matei on 26 December 2026
 
-Only new or changed text is shown. "Last updated" becomes the release date.
+Now in `privacy-policy.html` and its Romanian build. Release it together with the switch-on, and set
+"Last updated" to the release date (English page and `tools/i18n/ro_pages.py`).
 
 ### English
 
